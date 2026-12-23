@@ -53,3 +53,7 @@ The Next.js (discovery) route group shares navigation and dialogs. features/disc
 ## Vehicle showrooms · 2026-12-23
 
 The shared showroom server module validates kind and slug, requests the public FastAPI projection, and memoizes the result per render for both metadata and page content. The sitemap pages through published inventory. The browser reuses the existing Zustand store, comparison controls, TanStack Query client and related-vehicle endpoint. Ownership, dimensions, units and rider inputs are component-local. Specification search never sends queries to third parties.
+
+## Yamaha archive and studio · 2026-12-24
+
+The archive joins published vehicle rows to one release document each. Next renders the market and edition facets on the server and sends the displayed entries, initially twelve. Family pages use scoped reads and a 60-second revalidation window. The initial manufacturer index supports 100 releases. Extend the page fetch before importing another large batch. The comparison picker uses paged requests and cancellation. Shared comparisons validate the ID list before server rendering, hydrate the query cache and keep private inputs in the browser.

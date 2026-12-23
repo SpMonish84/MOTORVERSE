@@ -60,3 +60,7 @@ The manifest tracks outstanding vehicle-specific sets. Other cards reuse labelle
 ## Vehicle showrooms · 2026-12-23
 
 The showroom uses the three catalogue references above. Each has a single-image presentation and fullscreen native dialog. Other vehicles show a typographic placeholder. The engineering and parking schematics are original inline SVG and are illustrative. No new third-party images, audio, videos or manufacturer logos were acquired. No authenticated audio recording or licensed finish preview is enabled. The illustrative colour palette has no price effect.
+
+## Yamaha archive and studio · 2026-12-24
+
+[Yamaha and MotoGP photo register](YAMAHA_ASSETS.csv) covers 17 WebP files. [Attribution and share-alike terms](../frontend/public/images/heritage/CREDITS.md) travel with the assets. No model-specific imagery is inferred for unpictured editions.

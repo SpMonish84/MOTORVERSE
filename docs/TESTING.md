@@ -62,3 +62,7 @@ Seed the development database, configure MOTORVERSE_API_ORIGIN and MOTORVERSE_SI
 The browser suite includes 21 deterministic cost tests, five showroom flows and eleven existing home and discovery tests. It checks nine viewport widths, links, 404s, modal keyboard handling, diagrams, units, evidence, recovery, ownership and saved state. The local review directory .cache/review/prompt-06 contains screenshots, printable examples and Lighthouse JSON. All 40 inventory slugs were additionally compared with sitemap.xml, HTTP status and title uniqueness. Manual screen-reader and physical device checks remain outstanding.
 
 The backend suite now expects a single query for populated pages. Empty out-of-range pages retain exact totals. Additional coverage includes wrong kind, unknown slugs, invalid input, unpublished inventory, source separation, missing evidence and the one-query showroom budget.
+
+## Yamaha archive and studio · 2026-12-24
+
+Run the development seed after migration, then start the frontend with MOTORVERSE_API_ORIGIN pointing at the local backend. Set TEST_URL to the web origin. From frontend, npm.cmd test -- archive.spec runs both new browser scenarios. Leave MV_BROWSER unset for Chrome and set it to firefox or webkit for each other run. Chromium screenshots go to .cache/review/prompt-07. The isolated backend test verifies import idempotence, stable release and edition counts, race eligibility, ordering and rejected selections.

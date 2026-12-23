@@ -30,3 +30,9 @@ Both catalogues and the guided finder now use the public API. Detail pages suppo
 ## Vehicle showrooms · 2026-12-23
 
 The two detail routes now use a shared showroom system for all 40 published vehicles. Reviewed 59 distinct model and specification pairs across eight models. Added local ownership estimates, rider and parking comparisons, print output, gallery dialogs, interactive engineering sections and source-specific calculations. Backend tests passed 63 cases at 96.77% coverage. All 37 frontend tests passed on each of Chrome, WebKit and Firefox. Reviewed 22 screenshots and generated two printable examples. Median catalogue mobile LCP is under 2.5 seconds. The 50-worker p95 still exceeds the target. Next address missing evidence, review licensed assets and investigate longer-duration API workloads. No deployment.
+
+## Yamaha archive and studio · 2026-12-24
+
+The local catalogue now holds 105 vehicles including 65 Yamaha release and prototype records. Added filtered timelines, special edition links, two motorsport features, source-aware detail pages and four-way comparisons with local costs. See YAMAHA_COLLECTION.md for scope and exclusions.
+
+Migration checks and 64 backend tests passed at 96.72% coverage. The existing 37 frontend tests and two new browser scenarios passed in Chrome, Firefox and WebKit. Captured and inspected 20 screens in .cache/review/prompt-07. Frontend build, lint, TypeScript, npm audit, pip check, Ruff and Pyright passed. The local mixed workload still has a 1.28 s p95 at 50 clients. Next review primary evidence, expand edition imagery and measure the API under sustained load. No public deployment.

@@ -97,3 +97,26 @@ The previous Prompt 05 catalogue readings were 2.604 and 2.696 seconds. The new 
 | BMW S 1000 RR | New showroom / 93 | New showroom / 100 | 1.435 | 0.353 | 0.0011 |
 
 Each measured route scored 100 for accessibility, SEO and best practices in the final lab profiles. The discovery score dipped two points. No conclusion about a sustained change follows from one navigation. The first showroom pass identified source link styling and accessible names that omitted visible labels. The rerun includes those fixes. Home was measured before the WebKit menu focus fix. The later share dismiss glyph change does not affect initial page content.
+
+## Yamaha archive and studio · 2026-12-24
+
+Local Chrome Lighthouse on the production build at port 3105. Single runs per profile, with a populated four-ID comparison. Accessibility, best practices and SEO scored 100 in all six runs. These are lab observations on one Windows host.
+
+| Route | Mobile performance / LCP ms / CLS | Desktop performance / LCP ms / CLS |
+|---|---|---|
+| Yamaha | 98 / 1971 / .001 | 100 / 655 / .001 |
+| Rossi | 99 / 1668 / .003 | 100 / 577 / .002 |
+| Compare | 96 / 942 / .002 | 100 / 267 / .001 |
+
+The initial mobile comparison scored 68 with .406 CLS. Rendering the shared selection on the server removed the large shift. The final interaction guard disables controls during hydration.
+
+Local HTTPX load used one Uvicorn worker, a warm connection pool and 16 requests per client against eight equally weighted routes. These covered two archive queries, car list and brand list, facets, Porsche detail, BMW related machines and the four-ID studio. Each archive read and studio batch uses one SQL query. No new secondary index was justified at this size.
+
+| Clients | Requests | Requests/s | Median ms | p95 ms |
+|---|---:|---:|---:|---:|
+| 1 | 16 | 56.43 | 16.52 | 25.01 |
+| 10 | 160 | 132.19 | 69.17 | 112.06 |
+| 25 | 400 | 128.02 | 179.44 | 314.44 |
+| 50 | 800 | 101.97 | 325.88 | 1281.11 |
+
+The first 50-client run with full showroom archive responses reached 2569 ms p95. The lighter card response reduced payload and validation. Local build and browser work overlapped parts of these short tests. Repeat with an idle host and longer measurement window before drawing capacity conclusions.

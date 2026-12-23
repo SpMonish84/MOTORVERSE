@@ -12,13 +12,15 @@ Comparisons can mislead when one motorcycle reports dry weight, another reports 
 
 | Working today | Scope |
 |---|---|
-| Catalogue | 40 development entries across 16 categories, with filters, search and deterministic pagination |
+| Catalogue | 105 development entries across 16 categories, with filters, search and deterministic pagination |
 | Comparison | Two to four vehicles, normalized units, missing values and separate weight bases |
 | Price preview | Server-calculated demo prices for two vehicles, with defaults and incompatible option checks |
 | Database integrity | One active reservation per slot and driver-hour, tested with concurrent PostgreSQL transactions |
-| Quality | 63 backend tests passed locally with 96.77% statement coverage on 2026-12-23 |
+| Quality | 64 backend tests passed locally with 96.72% statement coverage on 2026-12-24 |
 
-Eight entries have partial manufacturer evidence. The other 32 await specification research. All prices are simulated. Authentication, synced garages, bookings and 3D rendering are planned.
+Explore the [Yamaha archive](docs/YAMAHA_COLLECTION.md), [Rossi and MotoGP history](docs/YAMAHA_MOTORSPORT.md) and [comparison studio](docs/COMPARISON_ENGINE.md).
+
+Fifty entries have partial technical sheets. Another 55 await specification research. Configurator prices are simulated. Archive launch prices are historical. Authentication, synced garages, bookings and 3D rendering are planned.
 
 ## Architecture
 

@@ -83,3 +83,9 @@ The finder adds 5 for preferred category, 4 for purpose category, 3 for a matchi
 ## Vehicle showrooms · 2026-12-23
 
 GET /api/v1/showrooms/{kind}/{slug} accepts car or bike and a canonical catalogue slug. The server returns vehicle and sheets. Each sheet contains title, market, nullable year, HTTPS source, checked date and a fields object with unit-qualified keys. No sheets means no applicable evidence. Wrong kind, archived, unpublished and unknown vehicles return 404. Malformed path parameters return 422. The public join reads vehicle and specification columns together. The existing detail, comparison and similar routes retain their contracts.
+
+## Yamaha archive and studio · 2026-12-24
+
+GET /api/v1/heritage/yamaha returns up to 100 published archive cards in slug order. Optional family=r15 selects a family. Offset accepts 0–10000. Cards omit the metrics map and expose power separately in kW. GET /api/v1/showrooms/bike/yamaha-r15m includes the full archive and source sheet. Older records have archive set to null.
+
+POST /api/v1/compare/studio accepts the existing comparison request body with two to four distinct UUIDs under ids. It returns ordered showroom objects, 422 on duplicates or bad cardinality, and 404 for unavailable records. No user estimates are sent.

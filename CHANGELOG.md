@@ -1,4 +1,11 @@
-﻿# Changelog
+# Changelog
+
+## 2026-12-24
+
+- Added 65 Yamaha releases and seasons, 14 edition references, three racing photographs and 14 motorcycle images. Preserved the original 40 vehicle IDs.
+- Added the Yamaha archive, Rossi history, MotoGP and family pages with source links, market filters and image licences.
+- Added a four-column comparison studio with shared links, private costs, CSV and print output. Kept the existing quick pair view.
+- Added PostgreSQL migration and import tests plus browser coverage. See docs/KNOWN_ISSUES.md for research gaps.
 
 ## 2026-12-23
 

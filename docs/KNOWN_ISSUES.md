@@ -24,3 +24,7 @@ No entry has full market and model-year verification. Missing values restrict av
 ## Vehicle showrooms · 2026-12-23
 
 Model-specific imagery covers three vehicles. No authenticated engine recordings, videos or factory paint images are enabled. Lower-seat suggestions currently check the S 1000 RR reference. Some road-eligible vehicles, including the 911 GT3 RS, have no compatible public alternative. Source coverage remains partial and calculator inputs are user estimates. Automated checks do not establish physical fit, field performance or full assistive-technology conformance.
+
+## Yamaha archive and studio · 2026-12-24
+
+The timeline is selective. 55 vehicles lack technical sheets and no sheet is complete. Exact R15M, team-edition and many track photographs remain outstanding. The release register separates regional variants and years. Current pricing, complete race telemetry and registration status remain unverified. Recommendations abstain on missing measures. Archive UI supports the first 100 records per query. The 50-client mixed workload reached 1281 ms p95. The legacy homepage still reads the full summary list. See YAMAHA_COLLECTION.md.
