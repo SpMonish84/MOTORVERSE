@@ -16,7 +16,7 @@ npm.cmd --prefix frontend ci
 ```
 Then follow [startup](../README.md). npm exact pins and package-lock.json include UI, 3D, forms, state and Pyright. Python requirements.lock is the pip freeze snapshot of the dedicated Windows environment. Validate Linux in CI. No lock regeneration without validation. Use TypeScript 5.9.3 and ESLint 9.39.5 for peer compatibility. shadcn uses components.json, Tailwind 4 and cn helper. No component templates installed. Use system font fallbacks pending licensed assets.
 
-Health uses sync SQLAlchemy in FastAPI worker threads, with bounded pool and lifespan cleanup. Revisit async I/O with domain repositories. Alembic metadata is empty until domain models arrive. No seed or business schema yet. Next proxies local /api/v1 to port 8000. Change internal destination before containerizing web. Development only.
+Health uses sync SQLAlchemy in FastAPI worker threads, with bounded pool and lifespan cleanup. Revisit async I/O with domain repositories. Alembic now imports app.models.catalog.metadata. Revision mv0001 adds 19 tables. Core expressions keep joins explicit. Configuration exclusions are symmetric pairs stored once by sorted UUID. Test sessions use a private random database and override only the Alembic connection URL and in-process database name. No seed or business schema yet. Next proxies local /api/v1 to port 8000. Change internal destination before containerizing web. Development only.
 
 ## Installed versions
 - @hookform/resolvers 7.0.26

@@ -15,3 +15,6 @@ Initial budgets 250 KiB compressed route JS excluding deferred viewer, hero <=35
 Target 60 FPS where capable, Lighthouse performance >=90, accessibility/SEO >=95, best practices >=95 proposed. LCP <=2.5s, INP <=200ms, CLS <=0.1 at p75 where field samples exist. Separate lab proxies. API p95 <300ms under documented baseline. See TESTING.
 
 _MOTORVERSE / Foundation_
+
+## 2026-12-23 local snapshot
+PostgreSQL 17.12, 40 vehicles. Single EXPLAIN ANALYZE runs on the development database measured 0.261 ms execution for the ordered public 12-item join (catalog_public, category composite key, brand PK, sort) and 0.022 ms for the slug lookup (uq_vehicles_slug). These exclude HTTP and planning. The planner estimated one public row versus 40 actual. Retest with fresh statistics and realistic volume. Tests counted two SQL statements for a 40-item list and two for comparison, with no per-row fetches. Local HTTPX measured 6003 uncompressed body bytes for the default page and 4451 for the featured pair comparison. Full text contains search and exact counts may become expensive. No load or scalability claim.

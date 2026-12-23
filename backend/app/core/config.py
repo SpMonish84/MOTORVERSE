@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=Path(__file__).resolve().parents[3] / ".env", extra="ignore"
     )
+    environment: str = "development"
     postgres_user: str
     postgres_password: SecretStr
     postgres_db: str = "motorverse_db"

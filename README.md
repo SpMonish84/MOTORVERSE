@@ -1,6 +1,6 @@
 # MOTORVERSE — Two Wheels. Four Wheels. One Passion.
 
-Independent portfolio demonstration. No manufacturer affiliation. All prices and reservations simulated. Local foundation only. See setup for fresh installs.
+Independent portfolio demonstration. No manufacturer affiliation. All prices and reservations simulated. Local foundation and read-only catalogue with simulated configuration previews. See setup for fresh installs.
 
 Start with [scope](docs/PROJECT_BLUEPRINT.md), [setup](docs/DECISIONS.md), [schedule](docs/ROADMAP.md) and [status](docs/PROGRESS.md).
 Engineering references cover [architecture](docs/ARCHITECTURE.md), [storage](docs/DATABASE.md), [API](docs/API.md), [security](docs/SECURITY.md) and [operations](docs/DEPLOYMENT.md).
@@ -15,6 +15,7 @@ Set-Location 'E:\Projects\Web Development Projects\Python Full Stack Projects\MO
 & 'C:\Program Files\Docker\Docker\resources\bin\docker.exe' compose up -d --wait
 Set-Location backend
 .\.venv\Scripts\python.exe -m alembic upgrade head
+.\.venv\Scripts\python.exe -m app.seed --development
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 In terminal 2 run

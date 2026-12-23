@@ -1,10 +1,11 @@
 from alembic import context
-from sqlalchemy import MetaData, create_engine, pool
+from sqlalchemy import create_engine, pool
 
 from app.core.config import Settings
+from app.models.catalog import metadata
 
-url = Settings().url  # pyright: ignore[reportCallIssue]
-metadata = MetaData()
+url = context.config.attributes.get("url") or Settings().url  # pyright: ignore[reportCallIssue]
+
 
 if context.is_offline_mode():
     context.configure(url=url, target_metadata=metadata, literal_binds=True)

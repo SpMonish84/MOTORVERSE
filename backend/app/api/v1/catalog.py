@@ -1,0 +1,113 @@
+from typing import Annotated, Any
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.models import catalog as m
+from app.repositories import catalog as repo
+from app.schemas import catalog as s
+from app.services import catalog as service
+
+router = APIRouter(prefix="/api/v1", tags=["catalogue"])
+DB = Annotated[Session, Depends(repo.session)]
+Paging = Annotated[s.Page, Query()]
+Filtering = Annotated[s.Filters, Query()]
+
+
+@router.get("/brands", response_model=s.Results[s.Named])
+def brands(db: DB, p: Paging) -> Any:
+    return repo.paginate(db, select(m.brands).order_by(repo.b.slug), p)
+
+
+@router.get("/brands/{slug}", response_model=s.Named)
+def brand(db: DB, slug: s.Slug) -> Any:
+    return repo.one(db, select(m.brands).where(repo.b.slug == slug.lower()))
+
+
+@router.get("/categories", response_model=s.Results[s.Category])
+def categories(db: DB, p: Paging) -> Any:
+    return repo.paginate(db, select(m.categories).order_by(repo.c.slug), p)
+
+
+@router.get("/vehicles", response_model=s.Results[s.Vehicle])
+@router.get("/search", response_model=s.Results[s.Vehicle])
+def vehicles(db: DB, p: Filtering) -> Any:
+    """Published machines only. Example: ?brand=porsche&sort=-power"""
+    return repo.listing(db, p)
+
+
+@router.get("/vehicles/featured", response_model=s.Results[s.Vehicle])
+def featured(db: DB, p: Filtering) -> Any:
+    if p.featured is False:
+        raise HTTPException(422, "Featured route requires featured=true")
+    return repo.listing(db, p.model_copy(update={"featured": True}))
+
+
+@router.get("/vehicles/{slug}", response_model=s.Detail)
+def detail(db: DB, slug: s.Slug) -> Any:
+    return repo.one(db, repo.public.where(repo.v.slug == slug.lower()))
+
+
+@router.get("/vehicles/{slug}/specifications", response_model=s.Specs)
+def specifications(db: DB, slug: s.Slug) -> Any:
+    """Null denotes unavailable evidence."""
+    vid = detail(db, slug)["id"]
+    return (
+        db.execute(select(m.specs).where(repo.s.vehicle_id == vid)).mappings().one_or_none() or {}
+    )
+
+
+@router.get("/vehicles/{slug}/media", response_model=list[s.Asset])
+def media(db: DB, slug: s.Slug) -> Any:
+    col = m.media.c
+    return (
+        db.execute(
+            select(m.media)
+            .where(col.vehicle_id == detail(db, slug)["id"], col.available)
+            .order_by(col.position, col.id)
+        )
+        .mappings()
+        .all()
+    )
+
+
+@router.get("/vehicles/{slug}/options", response_model=s.Choices)
+def options(db: DB, slug: s.Slug) -> Any:
+    vehicle = detail(db, slug)
+    data = (
+        repo.choices(db, vehicle["id"])
+        if vehicle["configurable"]
+        else {"options": [], "conflicts": []}
+    )
+    return {**vehicle, **data}
+
+
+@router.post("/compare", response_model=s.Comparison)
+def compare(db: DB, p: s.Compare) -> Any:
+    """Compare two to four distinct public vehicles in request order."""
+    return service.compare(db, p)
+
+
+@router.post("/configurations/preview", response_model=s.Quote)
+def preview(db: DB, p: s.Preview) -> Any:
+    """Use option_ids=[] for defaults. Seed prices are simulated USD cents."""
+    return service.quote(db, p)
+
+
+@router.get("/dealerships", response_model=s.Results[s.Dealer])
+def dealerships(db: DB, p: Paging) -> Any:
+    d = m.dealers.c
+    return repo.paginate(
+        db, select(m.dealers).where(d.archived_at.is_(None)).order_by(d.name, d.id), p
+    )
+
+
+@router.get("/motorsport/series", response_model=s.Results[s.Named])
+def series(db: DB, p: Paging) -> Any:
+    return repo.paginate(db, select(m.series).order_by(m.series.c.slug), p)
+
+
+@router.get("/motorsport/circuits", response_model=s.Results[s.Circuit])
+def circuits(db: DB, p: Paging) -> Any:
+    return repo.paginate(db, select(m.circuits).order_by(m.circuits.c.slug), p)

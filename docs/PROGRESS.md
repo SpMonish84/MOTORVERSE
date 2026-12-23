@@ -11,3 +11,8 @@ Planning completed previously. Foundation implemented locally. Copied 17 documen
 
 No remote CI, browser matrix, load, Lighthouse, recovery drill or release security signoff. Day 1 business migrations, demo fixtures and rights review remain. Next define initial catalog migration and test seed boundaries before homepage work, subject to next prompt.
 Verified 17 active documents, all local Markdown links resolved, zero legacy name, path or tagline matches. Git ignored .env, virtual environment and node_modules.
+
+## Prompt 03 • Database and business foundation
+Foundation checkpoint 9c32230. PostgreSQL 17.12 migration mv0001 applied and matched head, Alembic check clean. 19 domain tables including series_circuits and option_conflicts. Seed counts 40 then 0 additional. Cars 20, motorcycles 20, 16 categories. Fully verified 0, partial 3, incomplete 37. Two simulated builders. See DATABASE, API and ASSETS for inventory.
+
+37 tests passed with 96.73% app coverage (444/459 statements). Existing Starlette TestClient deprecation remains. Isolated upgrade/downgrade/upgrade, concurrent capacity race, cancellation reuse, driver overlap, eligibility rejection, default pricing, incompatibility, publication and two-query budgets passed. Ruff, Pyright, pip check and Next production build passed. All 17 OpenAPI paths returned 200 on valid smoke requests, including the two POST operations. Next proxy returned 200 for vehicles. Fixed SQLAlchemy type imports and lint findings. No dependency or frontend changes. No remote CI or load run. Next review licensed assets and catalogue evidence, then connect the frontend to public endpoints.

@@ -7,3 +7,6 @@
 - High • Free hosts may sleep, lose data or cap bandwidth. Verify persistent storage, restore, TLS and egress before selecting. Keep local demonstration viable.
 
 _MOTORVERSE / Foundation_
+
+## Catalogue limitations
+No fully verified machine, no market prices or licensed vehicle files. Only two simulated USD price previews. Transmission and mass filters or comparison cells lack source data. Circuits and media lists intentionally empty. No admin or booking routes. Before public exposure add rate limiting, credential boundaries, ingress size enforcement and audited changes to slot availability. Local tests require database creation privileges. Demo seed is local-only and does not update existing fixtures.

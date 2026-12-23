@@ -26,3 +26,6 @@ Pop-Location
 - Scan locks and images, triage findings. Rehearse restore per DEPLOYMENT. Record observed results and skipped checks in PROGRESS.
 
 _MOTORVERSE / Foundation_
+
+## Database isolation
+Run the commands at the top with local Compose running. The test role needs CREATEDB. Pytest creates a unique mv_test_<uuid> database, upgrades, checks table creation, downgrades to base, verifies removal, upgrades again and seeds. It drops only that temporary database after sessions close. Never run downgrade against the main database. The development seed command from backend is .\.venv\Scripts\python.exe -m app.seed --development. It inserts missing fixtures in one transaction and skips existing vehicle slugs.

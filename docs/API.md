@@ -1,6 +1,24 @@
 # REST contract • /api/v1
 
-Only the two health endpoints are live. Other contracts are planned. JSON, UUID ids, RFC3339 UTC timestamps, integer cents in USD. Public by default. M requires session, A requires admin. All unsafe methods require trusted Origin and CSRF token. Never accept owner, computed totals or signup role. Reject unknown fields. Lists use page >=1 and size 1–48 default 12, return {items,page,size,total}. Stable id tie-break. GET/PATCH 200, create 201, DELETE 204 unless noted.
+## Live routes
+
+GET /health and /health/ready retain their original contracts. GET /brands, /categories, /vehicles, /vehicles/featured, /search, /dealerships, /motorsport/series and /motorsport/circuits return {items,total,page,size}. GET /brands/{slug} returns one brand. GET /vehicles/{slug} returns public vehicle details. Append /specifications, /media or /options for separate technical data, available assets or active options and exclusion pairs. Unknown specifications are null. Configurable means the price preview is available. No model files are served yet.
+
+Lists default to 12, maximum 48, pages 1–10000. Vehicles and search share q, brand and category slugs, kind (car/bike), fuel, transmission, min_cents, max_cents, min_power, max_power (kW), min_cc, max_cc, year, road_legal, configurable and featured. Sort by name, year, price or power with optional minus prefix. Missing values last, UUID tie-break. GET /search?q=911&sort=-power is a demo query.
+
+POST /compare takes {ids} with 2–4 unique UUIDs and returns ordered vehicles and metric rows. Each row reports key, unit, values, comparable and different. Only populated cells participate. Different range standards suppress range comparison. POST /configurations/preview takes vehicle_id, revision and option_ids. Omitted groups get defaults. Same group, inactive, foreign and excluded choices fail. Returns base_cents, lines, total_cents, currency, demo_price and revision. Both POST operations are stateless, HTTP 200.
+
+```powershell
+$api='http://localhost:8000/api/v1'
+$machines=(Invoke-RestMethod "$api/vehicles/featured").items
+Invoke-RestMethod "$api/compare" -Method Post -ContentType application/json -Body (@{ids=@($machines.id)} | ConvertTo-Json)
+Invoke-RestMethod "$api/configurations/preview" -Method Post -ContentType application/json -Body (@{vehicle_id=$machines[0].id;revision=$machines[0].revision;option_ids=@()} | ConvertTo-Json)
+```
+
+Errors carry error.code, message and request_id. Missing records 404, obsolete revision 409, missing Content-Length or >64 KiB POST 413, query >4096 bytes 414, validation 422. See [OpenAPI](http://localhost:8000/docs). No authentication, admin, saved configurations or booking operations are exposed.
+
+## Original release plan
+The following design is a backlog. The live routes above supersede earlier method, path and response proposals. JSON, UUID ids, RFC3339 UTC timestamps, integer cents in USD. Public by default. M requires session, A requires admin. All unsafe methods require trusted Origin and CSRF token. Never accept owner, computed totals or signup role. Reject unknown fields. Lists use page >=1 and size 1–48 default 12, return {items,page,size,total}. Stable id tie-break. GET/PATCH 200, create 201, DELETE 204 unless noted.
 
 |Method and path|Input → response|
 |---|---|

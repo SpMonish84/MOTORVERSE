@@ -6,9 +6,12 @@ from time import perf_counter
 from uuid import uuid4
 
 from fastapi import FastAPI, Request, Response
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException
 
+from app.api.v1.catalog import router as catalog
 from app.api.v1.health import router
 from app.core.config import Settings
 from app.core.database import open_engine
@@ -32,6 +35,42 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title="MOTORVERSE", version="1.0.0", lifespan=lifespan)
 app.include_router(router)
+app.include_router(catalog)
+
+
+def failure(request: Request, status: int, message: str) -> JSONResponse:
+    return JSONResponse(
+        {
+            "error": {
+                "code": f"http_{status}",
+                "message": message,
+                "request_id": request.state.request_id,
+            }
+        },
+        status_code=status,
+    )
+
+
+@app.exception_handler(HTTPException)
+async def http_error(request: Request, exc: HTTPException) -> JSONResponse:
+    return failure(request, exc.status_code, str(exc.detail))
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid(request: Request, exc: RequestValidationError) -> JSONResponse:
+    return failure(request, 422, "Invalid request parameters")
+
+
+async def bounded(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    if len(request.scope["query_string"]) > 4096:
+        return failure(request, 414, "Query too long")
+    if request.method == "POST":
+        length = request.headers.get("content-length", "")
+        if not length.isdecimal() or len(length) > 8 or int(length) > 65536:
+            return failure(request, 413, "Supply a body up to 64 KiB")
+    return await call_next(request)
 
 
 @app.middleware("http")
@@ -40,7 +79,7 @@ async def trace(request: Request, call_next: Callable[[Request], Awaitable[Respo
     request.state.request_id = trace_id = uuid4().hex
     event = {"request_id": trace_id, "method": request.method, "path": request.url.path}
     try:
-        response = await call_next(request)
+        response = await bounded(request, call_next)
     except Exception as exc:  # noqa: BLE001 - redact errors at the HTTP boundary
         event["exception"] = type(exc).__name__
         response = JSONResponse(
@@ -71,6 +110,6 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[settings.frontend_origin],
     allow_credentials=True,
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     expose_headers=["X-Request-ID"],
 )

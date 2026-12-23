@@ -13,7 +13,7 @@ flowchart TD
  Auth & Builds & Slots & Catalog & Admin --> U[SQLAlchemy unit of work and audit]
  U --> PG[(PostgreSQL)]
 ```
-One backend artifact. Feature routers own Pydantic DTOs, services own transactions, repositories own SQL. One async session per request, bounded pool per process. No shared mutable user state in workers. Public SSR uses internal base URL. Forward cookies only to trusted internal origin on private reads. Browser writes directly through same origin. No Redis, workers, sockets or AI in P0. Keep module calls in process.
+One backend artifact. Feature routers own Pydantic DTOs, services own transactions, repositories own SQL. One synchronous SQLAlchemy Session per catalogue request in a FastAPI worker thread, REPEATABLE READ snapshot for consistent multi-query reads, context-managed close on all paths, bounded pool per process. No shared mutable user state in workers. Public SSR uses internal base URL. Forward cookies only to trusted internal origin on private reads. Browser writes directly through same origin. No Redis, workers, sockets or AI in P0. Keep module calls in process.
 
 ## Component ownership
 ```mermaid
