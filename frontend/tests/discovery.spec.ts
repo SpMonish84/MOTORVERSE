@@ -141,7 +141,9 @@ test("finder and restart", async ({ page }) => {
 });
 test("invalid links and retry", async ({ page }) => {
   await page.goto("/motorcycles?size=999");
-  await expect(page.getByRole("alert")).toContainText("Invalid");
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+    "Invalid",
+  );
   await page.route(
     "**/api/v1/vehicles?**",
     (route) => route.fulfill({ status: 503 }),

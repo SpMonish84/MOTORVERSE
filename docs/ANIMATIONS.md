@@ -14,3 +14,7 @@ Hero uses a nine-second CSS progress animation, crossfades, masked heading entra
 ## Discovery · 2026-12-23
 
 Low-data preferences and browser data-saving signals limit decorative imagery and motion. Reduced motion avoids reveal choreography. Check dialog focus restoration and keyboard search after changes to transitions.
+
+## Vehicle showrooms · 2026-12-23
+
+Showroom type and figures use brief opacity and vertical entrance transitions. The hero image paints independently. The existing reduced-motion and low-data settings suppress transitions. No scroll interception or persistent animation loop is required. The catalogue mobile poster starts through a preference-aware parser-time script before the rest of React hydrates.

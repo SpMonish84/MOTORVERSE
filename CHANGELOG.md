@@ -31,3 +31,7 @@ Validation for Prompt 04 passed five Chrome tests, 37 backend tests and the fron
 ## Discovery · 2026-12-23
 
 Added separate catalogues, shareable filters, keyboard search, list and grid views, guided recommendations, related models and lightweight profiles. Shared garage selections, recent views and comparison state stay in the browser. Added five partial specification records and three licensed model references.
+
+## Vehicle showrooms · 2026-12-23
+
+Upgraded the two vehicle routes to server-validated showrooms. Added the sitemap, source-specific technical sheets, engineering diagrams, gallery controls, Performance Lab, rider measurements, parking comparison and an INR ownership calculator. Moved mobile catalogue imagery earlier in rendering. Shortened database session lifetimes for read operations.

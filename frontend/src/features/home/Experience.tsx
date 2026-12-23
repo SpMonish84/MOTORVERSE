@@ -75,11 +75,14 @@ function Home() {
     window.addEventListener("scroll", scroll, { passive: true });
     return () => window.removeEventListener("scroll", scroll);
   }, []);
-  function open(name: string) {
+  function open(name: string, trigger?: HTMLButtonElement) {
     setPanel(name);
     setText("");
     const dialog = modal.current!;
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      trigger?.focus({ preventScroll: true });
+      dialog.showModal();
+    }
     dialog.scrollTop = 0;
     requestAnimationFrame(() => {
       (
@@ -161,13 +164,16 @@ function Home() {
         </a>
         <nav aria-label="Main">{links}</nav>
         <div className="tools">
-          <button aria-label="Search" onClick={() => open("search")}>
+          <button
+            aria-label="Search"
+            onClick={(event) => open("search", event.currentTarget)}
+          >
             <Search />
           </button>
           <button
             className="desktop"
             aria-label="Garage"
-            onClick={() => open("garage")}
+            onClick={(event) => open("garage", event.currentTarget)}
           >
             <Warehouse />
             {saved.length > 0 && <i />}
@@ -175,14 +181,14 @@ function Home() {
           <button
             className="desktop"
             aria-label="Account"
-            onClick={() => open("account")}
+            onClick={(event) => open("account", event.currentTarget)}
           >
             <UserRound />
           </button>
           <button
             className="mobile"
             aria-label="Open menu"
-            onClick={() => open("menu")}
+            onClick={(event) => open("menu", event.currentTarget)}
           >
             <Menu />
           </button>
@@ -232,7 +238,10 @@ function Home() {
             Keep a shortlist in this browser. Saved builds and test experiences
             are planned.
           </p>
-          <button className="cta" onClick={() => open("garage")}>
+          <button
+            className="cta"
+            onClick={(event) => open("garage", event.currentTarget)}
+          >
             Open garage <ArrowRight size={18} />
           </button>
         </section>
@@ -279,8 +288,12 @@ function Home() {
             <a href="#compare" onClick={close}>
               Compare
             </a>
-            <button onClick={() => open("garage")}>Garage</button>
-            <button onClick={() => open("account")}>Account</button>
+            <button onClick={(event) => open("garage", event.currentTarget)}>
+              Garage
+            </button>
+            <button onClick={(event) => open("account", event.currentTarget)}>
+              Account
+            </button>
           </nav>
         ) : panel === "account" ? (
           <>
@@ -288,7 +301,10 @@ function Home() {
               Accounts are in development. You can already save machines on this
               device without signing in.
             </p>
-            <button className="cta" onClick={() => open("garage")}>
+            <button
+              className="cta"
+              onClick={(event) => open("garage", event.currentTarget)}
+            >
               Open garage <ArrowRight />
             </button>
           </>
@@ -297,7 +313,9 @@ function Home() {
             <Link href={href(current)}>Full details</Link>
             <Detail vehicle={current} choose={choose} />
             {control(current)}
-            <button onClick={() => open("search")}>Browse all</button>
+            <button onClick={(event) => open("search", event.currentTarget)}>
+              Browse all
+            </button>
           </>
         ) : (
           panel &&
@@ -347,7 +365,10 @@ function Home() {
                 </div>
               ))}
               {panel !== "search" && (
-                <button className="cta" onClick={() => open("search")}>
+                <button
+                  className="cta"
+                  onClick={(event) => open("search", event.currentTarget)}
+                >
                   Browse all <ArrowRight />
                 </button>
               )}

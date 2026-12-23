@@ -424,23 +424,24 @@ export default function Catalogue({ kind }: { kind: Kind }) {
         }}
       />
       <section className={"showroom " + kind}>
+        <span
+          aria-hidden="true"
+          suppressHydrationWarning
+          className={ready && !low ? "poster visiblePoster" : "poster"}
+        />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(() => {
-          try {
-            if (!matchMedia("(max-width: 650px)").matches || navigator.connection?.saveData || localStorage.getItem("mv-low") === "true") return;
-            const hero = new Image();
-            hero.fetchPriority = "high";
-            hero.src = "/images/hero/${car ? "tunnel" : "rider"}-mobile.webp";
-          } catch { /* Storage unavailable. Wait for preference hydration. */ }
-        })()`,
+            __html: `try {
+        if (!navigator.connection?.saveData && localStorage.getItem("mv-low") !== "true")
+          document.currentScript.previousElementSibling.classList.add("visiblePoster");
+        } catch {}`,
           }}
         />
         {!low && ready && (
           <picture>
             <source
               media="(max-width: 650px)"
-              srcSet={`/images/hero/${car ? "tunnel" : "rider"}-mobile.webp`}
+              srcSet="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
             />
             <Image
               src={car ? "/images/hero/tunnel.webp" : "/images/hero/rider.webp"}

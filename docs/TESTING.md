@@ -54,3 +54,11 @@ npm.cmd test
 ```
 
 Playwright Firefox and WebKit binaries must be available in the configured browser cache. Chrome runs the five home tests plus six discovery tests. Each catalogue checks 320, 375, 390, 430, 768, 1024, 1366, 1440 and 1920 CSS pixels. The 320 px pass checks drawer focus restoration and axe violations. The suite also checks history, persistence, search, recommendations, failure recovery and comparison. Screenshots and Lighthouse JSON stay in .cache/review/prompt-05. These are local browser checks with emulated viewport sizes.
+
+## Vehicle showrooms · 2026-12-23
+
+Seed the development database, configure MOTORVERSE_API_ORIGIN and MOTORVERSE_SITE_ORIGIN for the production build as above, and start the API and UI. Run npm.cmd test from frontend for Chrome and repeat with MV_BROWSER set to firefox and webkit. Chromium uses native CDP touch injection for the homepage swipe. The other engines use synthetic touch events with the same travel and timing. The tests still assert the resulting slide and studio transition.
+
+The browser suite includes 21 deterministic cost tests, five showroom flows and eleven existing home and discovery tests. It checks nine viewport widths, links, 404s, modal keyboard handling, diagrams, units, evidence, recovery, ownership and saved state. The local review directory .cache/review/prompt-06 contains screenshots, printable examples and Lighthouse JSON. All 40 inventory slugs were additionally compared with sitemap.xml, HTTP status and title uniqueness. Manual screen-reader and physical device checks remain outstanding.
+
+The backend suite now expects a single query for populated pages. Empty out-of-range pages retain exact totals. Additional coverage includes wrong kind, unknown slugs, invalid input, unpublished inventory, source separation, missing evidence and the one-query showroom budget.

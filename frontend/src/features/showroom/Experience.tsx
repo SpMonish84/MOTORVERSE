@@ -1,0 +1,167 @@
+"use client";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useQuery } from "@tanstack/react-query";
+import { remember, usePrefs } from "@/stores/preferences";
+import { request, title } from "@/services/catalog";
+import { route, label, price, matches } from "@/services/discovery";
+import { Card, Controls, Failure, Loading } from "../discovery/Shared";
+import type { Data } from "./server";
+import Ownership from "./Ownership";
+import { Lab, Specs, display, field, citation } from "./Specifications";
+import Practical from "./Practical";
+import Engineering from "./Engineering";
+import { photos } from "./media";
+import { Gallery } from "./InteractiveMedia";
+export default function Experience({ data }: { data: Data }) {
+  const { vehicle: v, sheets } = data,
+    bike = v.kind === "bike",
+    name = title(v),
+    group = bike ? "Motorcycles" : "Cars";
+  const [message, set] = useState(""),
+    [imperial, change] = useState(false);
+  const low = usePrefs((s) => s.low);
+  useEffect(() => remember(v.id), [v.id]);
+  const other = useQuery({
+    queryKey: ["similar", v.slug],
+    queryFn: ({ signal }) =>
+      request("vehicles/" + v.slug + "/similar", matches, undefined, signal),
+  });
+  async function share() {
+    const url = location.origin + location.pathname;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: name, url });
+        return;
+      }
+    } catch (e) {
+      if ((e as Error).name === "AbortError") return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      set("Link copied");
+    } catch {
+      set(url);
+    }
+  }
+  const units = { bike, sheets, imperial, toggle: () => change(!imperial) };
+  const keys = [
+    "power_kw",
+    "torque_nm",
+    "zero_100_s",
+    "top_kmh",
+    "displacement_cc",
+    "engine_configuration",
+    "kerb_kg",
+    "seat_height_mm",
+    "battery_kwh",
+    "range_km",
+    "charge_min",
+    "din_kg",
+    "dry_kg",
+    "wet_no_fuel_kg",
+    "gears",
+  ];
+  return (
+    <article className="vehicle">
+      <div className="detailHead">
+        <div className="heroGrid">
+          <div className="headline">
+            <nav aria-label="Breadcrumb">
+              <Link href="/">Home</Link> /{" "}
+              <Link href={route(v.kind)}>{group}</Link> / {label(v.brand)}
+            </nav>
+            <small>
+              {label(v.brand)} · {label(v.category)}{" "}
+              {v.model_year ? " · MY " + v.model_year : ""}
+            </small>
+            <h1>{v.name}</h1>
+            {v.variant && v.variant !== v.name && <p>{v.variant}</p>}
+            <p>
+              {v.competition_only
+                ? "Competition only"
+                : v.road_legal
+                  ? "Road eligible · demonstration"
+                  : "Road classification unconfirmed"}
+            </p>
+            <p>{price(v) || "Market price unavailable"}</p>
+            <a href="#performance">Explore specifications ↓</a>
+          </div>
+          <Gallery items={photos[v.slug] || []} low={low} />
+        </div>
+        <div className="actions">
+          <Controls v={v} />
+          <button onClick={share}>Share</button>
+          <a href="#similar">Similar ↓</a>
+          <a href="#ownership">Costs</a>
+          <a href="#specifications">Specs</a>
+          {message && (
+            <output>
+              {message}{" "}
+              <button
+                aria-label="Dismiss share message"
+                onClick={() => set("")}
+              >
+                ×
+              </button>
+            </output>
+          )}
+        </div>
+        <div className="overview" id="performance">
+          <small>
+            01 / Performance ·{" "}
+            {sheets.length ? "Partial evidence" : "Research pending"}
+          </small>
+          {sheets.length ? (
+            sheets.map((s) => (
+              <div key={s.source}>
+                <p>
+                  {citation(s)}
+                  {s.title.includes("296 GTB")
+                    ? " · Qualify mode system power"
+                    : ""}
+                </p>
+                <dl>
+                  {keys
+                    .filter((k) => s.fields[k] != null)
+                    .map((k) => (
+                      <div key={k}>
+                        <dt>{field(k)}</dt>
+                        <dd>{display(k, s.fields[k])}</dd>
+                      </div>
+                    ))}
+                </dl>
+              </div>
+            ))
+          ) : (
+            <p>
+              Verified performance figures are unavailable for this variant.
+            </p>
+          )}
+        </div>
+      </div>
+      <Engineering sheets={sheets} />
+      <Lab {...units} />
+      <Practical bike={bike} sheets={sheets} />
+      <Ownership />
+      <Specs {...units} />
+      <section id="similar">
+        <small>07 / Explore</small>
+        <h2>Similar machines</h2>
+        {other.error ? (
+          <Failure retry={other.refetch} />
+        ) : !other.data ? (
+          <Loading />
+        ) : other.data.length ? (
+          <div className="machines">
+            {other.data.map((r) => (
+              <Card key={r.vehicle.id} v={r.vehicle} reasons={r.reasons} />
+            ))}
+          </div>
+        ) : (
+          <p>No matching alternatives with compatible eligibility.</p>
+        )}
+      </section>
+    </article>
+  );
+}

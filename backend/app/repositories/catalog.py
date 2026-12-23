@@ -33,8 +33,11 @@ def one(db: Session, query: sa.Select) -> dict[str, Any]:
 
 
 def paginate(db: Session, query: sa.Select, p: Page) -> dict[str, Any]:
-    total = db.scalar(sa.select(sa.func.count()).select_from(query.order_by(None).subquery()))
-    rows = db.execute(query.limit(p.size).offset((p.page - 1) * p.size)).mappings().all()
+    window = query.add_columns(sa.func.count().over().label("_total"))
+    rows = db.execute(window.limit(p.size).offset((p.page - 1) * p.size)).mappings().all()
+    total = rows[0]["_total"] if rows else 0
+    if not rows and p.page > 1:
+        total = db.scalar(sa.select(sa.func.count()).select_from(query.order_by(None).subquery()))
     return {"total": total, "page": p.page, "size": p.size, "items": rows}
 
 

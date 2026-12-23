@@ -1,6 +1,7 @@
+from contextlib import contextmanager
 from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -8,12 +9,22 @@ from app.models import catalog as m
 from app.repositories import catalog as repo
 from app.schemas import catalog as s
 from app.services import catalog as service
-from app.services import discovery
+from app.services import discovery, showroom
+
+read_session = contextmanager(repo.session)
 
 router = APIRouter(prefix="/api/v1", tags=["catalogue"])
-DB = Annotated[Session, Depends(repo.session)]
+DB = Annotated[Session, Depends(repo.session, scope="function")]
 Paging = Annotated[s.Page, Query()]
 Filtering = Annotated[s.Filters, Query()]
+
+
+@router.get("/showrooms/{kind}/{slug}")
+def vehicle_showroom(
+    request: Request, kind: Literal["car", "bike"], slug: s.Slug
+) -> showroom.Showroom:
+    with read_session(request) as db:
+        return showroom.read(db, kind, slug)
 
 
 @router.get("/brands", response_model=s.Results[s.Named])
@@ -33,9 +44,10 @@ def categories(db: DB, p: Paging) -> Any:
 
 @router.get("/vehicles", response_model=s.Results[s.Vehicle])
 @router.get("/search", response_model=s.Results[s.Vehicle])
-def vehicles(db: DB, p: Filtering) -> Any:
+def vehicles(request: Request, p: Filtering) -> Any:
     """Published machines only. Example: ?brand=porsche&sort=-power"""
-    return repo.listing(db, p)
+    with read_session(request) as db:
+        return repo.listing(db, p)
 
 
 @router.get("/vehicles/featured", response_model=s.Results[s.Vehicle])
@@ -115,18 +127,21 @@ def circuits(db: DB, p: Paging) -> Any:
 
 
 @router.get("/discovery/facets")
-def facets(db: DB, kind: Literal["car", "bike"]) -> discovery.Facets:
-    return discovery.facets(db, kind)
+def facets(request: Request, kind: Literal["car", "bike"]) -> discovery.Facets:
+    with read_session(request) as db:
+        return discovery.facets(db, kind)
 
 
 @router.post("/discovery/recommend")
-def recommendations(db: DB, p: discovery.Preferences) -> list[discovery.Match]:
-    return discovery.recommend(db, p)
+def recommendations(request: Request, p: discovery.Preferences) -> list[discovery.Match]:
+    with read_session(request) as db:
+        return discovery.recommend(db, p)
 
 
 @router.get("/vehicles/{slug}/similar")
-def similar(db: DB, slug: s.Slug) -> list[discovery.Match]:
-    return discovery.similar(db, slug)
+def similar(request: Request, slug: s.Slug) -> list[discovery.Match]:
+    with read_session(request) as db:
+        return discovery.similar(db, slug)
 
 
 @router.post("/discovery/selection", response_model=list[s.Vehicle])

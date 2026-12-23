@@ -26,3 +26,7 @@ Implemented eight homepage sections, responsive navigation, original branding, c
 ## Discovery · 2026-12-23
 
 Both catalogues and the guided finder now use the public API. Detail pages support local history and related vehicles. The development database has eight partially sourced entries after enrichment. See SPECIFICATIONS.csv for outstanding gaps.
+
+## Vehicle showrooms · 2026-12-23
+
+The two detail routes now use a shared showroom system for all 40 published vehicles. Reviewed 59 distinct model and specification pairs across eight models. Added local ownership estimates, rider and parking comparisons, print output, gallery dialogs, interactive engineering sections and source-specific calculations. Backend tests passed 63 cases at 96.77% coverage. All 37 frontend tests passed on each of Chrome, WebKit and Firefox. Reviewed 22 screenshots and generated two printable examples. Median catalogue mobile LCP is under 2.5 seconds. The 50-worker p95 still exceeds the target. Next address missing evidence, review licensed assets and investigate longer-duration API workloads. No deployment.

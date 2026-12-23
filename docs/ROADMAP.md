@@ -18,3 +18,7 @@ _MOTORVERSE / Foundation_
 ## Discovery · 2026-12-23
 
 Dedicated catalogue routes and the finder are implemented. Next, expand profiles with licensed model and year imagery, market-specific specifications and comparable prices. Profile queries on a larger dataset before expanding traffic. Keep account sync and 3D work separate.
+
+## Vehicle showrooms · 2026-12-23
+
+Next collect licensed model galleries and exact market-year evidence, add a reviewed evidence import workflow and measure the API on a larger representative inventory. Introduce configurator or booking links only alongside functional workflows.

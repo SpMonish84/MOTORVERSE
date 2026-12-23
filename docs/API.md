@@ -79,3 +79,7 @@ Under /api/v1 the vehicles collection accepts model slug, sourced and track flag
 - GET /vehicles/{slug}/similar excludes the source, retains kind and competition status, and preserves confirmed road eligibility.
 
 The finder adds 5 for preferred category, 4 for purpose category, 3 for a matching budget, 2 for priority category and 1 for required road eligibility. See PURPOSE and PRIORITY in app/services/discovery.py for exact category sets. Similarity adds 5 for category, 3 for brand and 2 each for fuel, power and price. Numeric proximity means within 20% of the source. Price also requires matching currency and simulation status. Both endpoints return up to six positive matches with reasons, ordered by descending points then slug. Missing evidence earns no points.
+
+## Vehicle showrooms · 2026-12-23
+
+GET /api/v1/showrooms/{kind}/{slug} accepts car or bike and a canonical catalogue slug. The server returns vehicle and sheets. Each sheet contains title, market, nullable year, HTTPS source, checked date and a fields object with unit-qualified keys. No sheets means no applicable evidence. Wrong kind, archived, unpublished and unknown vehicles return 404. Malformed path parameters return 422. The public join reads vehicle and specification columns together. The existing detail, comparison and similar routes retain their contracts.

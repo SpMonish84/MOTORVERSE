@@ -1,0 +1,165 @@
+import Image from "next/image";
+import { useRef, useState } from "react";
+import type { Photo } from "./media";
+export function Gallery({ items, low }: { items: Photo[]; low: boolean }) {
+  const [i, set] = useState(0),
+    [error, fail] = useState(false);
+  const modal = useRef<HTMLDialogElement>(null),
+    trigger = useRef<HTMLButtonElement>(null),
+    touch = useRef(0);
+  const current = items[i],
+    many = items.length > 1;
+  function move(delta: number) {
+    set((i + items.length + delta) % items.length);
+  }
+  if (!current || error)
+    return (
+      <div className="noPhoto">
+        <span>MV</span>Model imagery unavailable
+      </div>
+    );
+  const credit = current.group + " · " + current.credit + " / Unsplash";
+  return (
+    <div className="vehicleArt">
+      <button
+        className="zoom"
+        aria-label={
+          "Open gallery · ↗ View " +
+          current.group.toLowerCase() +
+          " · " +
+          (i + 1) +
+          "/" +
+          items.length +
+          " · " +
+          current.alt
+        }
+        ref={trigger}
+        onClick={() => {
+          trigger.current?.focus();
+          modal.current?.showModal();
+        }}
+      >
+        <Image
+          src={current.src}
+          alt={current.alt}
+          fill
+          loading="eager"
+          fetchPriority="high"
+          sizes={low ? "360px" : "(max-width: 800px) 100vw, 58vw"}
+          onError={() => fail(true)}
+        />
+        <span>
+          ↗ View {current.group.toLowerCase()} · {i + 1}/{items.length}
+        </span>
+      </button>
+      <small>{credit}</small>
+      <dialog
+        ref={modal}
+        aria-label="Vehicle gallery"
+        onClose={() => trigger.current?.focus()}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") move(-1);
+          if (e.key === "ArrowRight") move(1);
+        }}
+        onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
+        onTouchEnd={(e) => {
+          const d = touch.current - e.changedTouches[0].clientX;
+          if (Math.abs(d) > 50) move(Math.sign(d));
+        }}
+      >
+        <button onClick={() => modal.current?.close()}>Close gallery ×</button>
+        <div className="fullPhoto">
+          <Image fill sizes="100vw" src={current.src} alt={current.alt} />
+        </div>
+        <p aria-live="polite">
+          {i + 1} / {items.length} · {current.alt} · {credit}
+        </p>
+        {many && (
+          <div>
+            {items.map((item, j) => (
+              <button
+                key={item.src}
+                aria-pressed={i === j}
+                onClick={() => set(j)}
+              >
+                <Image src={item.src} width={60} height={42} alt={item.alt} />
+                {item.group}
+              </button>
+            ))}
+          </div>
+        )}
+      </dialog>
+    </div>
+  );
+}
+type Finish = { name: string; hex: string; preview?: Photo };
+export function Finishes({ options = [] }: { options?: Finish[] }) {
+  const [i, pick] = useState(0);
+  const choices = options.length
+    ? options
+    : [
+        { name: "Graphite", hex: "#55585e" },
+        { name: "Chalk", hex: "#e1ded2" },
+        { name: "Scarlet", hex: "#e43732" },
+      ];
+  const selected: Finish = choices[i];
+  return (
+    <fieldset className="finish">
+      <legend>
+        {options.length
+          ? "Manufacturer finishes"
+          : "Illustrative palette · no factory availability or price implied"}
+      </legend>
+      {choices.map((c, j) => (
+        <label key={c.name}>
+          <input
+            type="radio"
+            name="finish"
+            checked={i === j}
+            onChange={() => pick(j)}
+          />
+          <span style={{ backgroundColor: c.hex }} />
+          {c.name}
+        </label>
+      ))}
+      <p aria-live="polite">Selected · {selected.name}</p>
+      {selected.preview && (
+        <Image
+          width={480}
+          height={300}
+          src={selected.preview.src}
+          alt={selected.preview.alt}
+        />
+      )}
+    </fieldset>
+  );
+}
+export function Recording({ file }: { file?: string }) {
+  const player = useRef<HTMLAudioElement>(null);
+  return file && /^[a-z0-9-]+\.(mp3|ogg)$/.test(file) ? (
+    <div>
+      <audio
+        aria-label="Engine recording"
+        ref={player}
+        onPlay={(e) => {
+          for (const a of document.querySelectorAll("audio"))
+            if (a !== e.currentTarget) a.pause();
+        }}
+        controls
+        preload="none"
+        src={"/audio/" + file}
+      />
+      <button
+        onClick={() => {
+          const a = player.current;
+          if (a) {
+            a.pause();
+            a.currentTime = 0;
+          }
+        }}
+      >
+        Stop recording
+      </button>
+    </div>
+  ) : null;
+}

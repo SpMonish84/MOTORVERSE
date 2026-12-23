@@ -1,4 +1,4 @@
-﻿import { test, expect } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const path = "../.cache/review/";
@@ -119,7 +119,10 @@ test("pause and swipe controls", async ({ browser }) => {
   await page.goto(process.env.TEST_URL || "http://127.0.0.1:3100");
   await page.getByLabel("Pause slideshow").tap();
   await expect(page.getByLabel("Play slideshow")).toBeVisible();
-  const cdp = await page.context().newCDPSession(page);
+  const cdp =
+    browser.browserType().name() === "chromium"
+      ? await page.context().newCDPSession(page)
+      : null;
   for (const [type, x] of [
     ["touchStart", 320],
     ["touchMove", 215],
@@ -128,10 +131,31 @@ test("pause and swipe controls", async ({ browser }) => {
     ["touchEnd", 60],
   ] as const) {
     await page.waitForTimeout(85); // Model finger travel, avoiding a synthetic zero-duration fling.
-    await cdp.send("Input.dispatchTouchEvent", {
-      type,
-      touchPoints: type === "touchEnd" ? [] : [{ x, y: 530 }],
-    });
+    if (cdp)
+      await cdp.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: type === "touchEnd" ? [] : [{ x, y: 530 }],
+      });
+    else
+      await page.locator(".heroCopy").evaluate(
+        (el, { type, x }) => {
+          // CDP is Chromium-only. Dispatch the same gesture to the React touch handlers.
+          const point = { clientX: x, clientY: 530 };
+          el.dispatchEvent(
+            Object.assign(
+              new Event(type.toLowerCase(), {
+                bubbles: true,
+                cancelable: true,
+              }),
+              {
+                touches: type === "touchEnd" ? [] : [point],
+                changedTouches: [point],
+              },
+            ),
+          );
+        },
+        { type, x },
+      );
   }
   await expect(page.locator("h1")).toContainText("Lean into");
   await page.locator(".heroCopy").evaluate(async (element) => {

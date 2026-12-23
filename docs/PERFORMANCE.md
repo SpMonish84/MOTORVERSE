@@ -56,3 +56,44 @@ One navigation per profile with Chrome and Lighthouse. The homepage was measured
 | home-mobile | 95 | 100 | 100 | 100 | 1.518 | 0.00134 | 840492 | 239 |
 | motorcycles-desktop | 100 | 100 | 100 | 100 | 0.634 | 0.00621 | 668096 | 1 |
 | motorcycles-mobile | 95 | 100 | 100 | 100 | 2.696 | 0.0053 | 659469 | 138 |
+
+## Vehicle showrooms · 2026-12-23
+
+### Backend measurements
+
+Local Uvicorn, one worker, PostgreSQL 17.12 and 40 vehicles. One shared HTTPX client with keep-alive. Each worker made 16 serial calls with no think time after a synchronized start. Each level warmed up with max(24, 2 × workers) calls. Equal shares of recommended cars, bikes, Ducati search, car facets, Porsche detail, BMW similar, weekend recommendations and Porsche filtering. All 1,376 measured requests in each pass returned success. Timings include the HTTP round trip. The earlier Prompt 05 run had a different request mix so compare these matched runs directly.
+
+| Workers | Requests | Duration s before / after | Requests/s before / after | Median ms before / after | p95 ms before / after |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 16 | 0.27 / 0.19 | 58.42 / 85.43 | 17.77 / 11.73 | 19.16 / 13.91 |
+| 10 | 160 | 1.18 / 0.95 | 135.93 / 169.06 | 69.47 / 55.77 | 102.10 / 81.45 |
+| 25 | 400 | 3.02 / 2.53 | 132.47 / 158.37 | 181.44 / 134.06 | 292.96 / 309.38 |
+| 50 | 800 | 6.82 / 5.53 | 117.32 / 144.60 | 294.00 / 225.02 | 989.07 / 827.08 |
+
+The 50-worker p95 fell 16.4%. The 25-worker p95 rose 5.6%. Neither the 500 ms aspiration at 50 workers nor the general 300 ms goal at 25 workers was met. These short, warm, single-host runs do not measure sustained traffic, CPU saturation or production capacity.
+
+A separate TestClient probe of 100 recommended-car reads at concurrency 25 used SQLAlchemy pool and cursor events. Median pool acquisition fell from 73.3 to 5.4 ms, checkout duration from 84.8 to 34.8 ms and statement count from 200 to 100. Per-statement median duration rose from 14.8 to 23.6 ms under contention. One standalone PostgreSQL EXPLAIN ANALYZE measured 0.333 ms execution for the window query and 0.070 ms for a slug lookup. The catalogue no longer needs a second round trip for populated pages. Read handlers release their session within the worker before serialization. No new pool slots or shared caches. Related vehicles load independently, and evidence JSON is parsed once per process.
+
+### Browser measurements
+
+Local Next production on port 3105. The earlier mobile hero waited for hydration to paint even when preloaded. A parser-time preference check enables a responsive background with the existing 35,432 and 37,750 byte mobile images. Desktop retains Next Image. No poster animation delays mobile paint. Cold navigation Lighthouse scores are laboratory samples. The catalogue medians use three runs per route under the same mobile profile. Other profiles have one run per build. Device load varies.
+
+| Route | Fresh mobile baseline LCP s | New mobile LCP s | Range s | Median mobile performance |
+| --- | ---: | ---: | --- | ---: |
+| Cars | 2.517 | 2.315 | 2.302–2.317 | 96 |
+| Motorcycles | 2.545 | 2.302 | 1.833–2.304 | 97 |
+
+The previous Prompt 05 catalogue readings were 2.604 and 2.696 seconds. The new medians meet the 2.5 s target. No field INP measurement.
+
+### Showroom and existing routes
+
+| Page | Mobile performance before / after | Desktop performance before / after | Mobile LCP s | Desktop LCP s | Mobile CLS |
+| --- | --- | --- | ---: | ---: | ---: |
+| Home | 91 / 96 | 100 / 100 | 1.511 | 0.532 | 0.0013 |
+| Discover | 96 / 94 | 100 / 100 | 2.294 | 0.578 | 0.0016 |
+| Cars | 96 / 96 | 100 / 100 | 2.315 | 0.627 | 0.0050 |
+| Motorcycles | 94 / 97 | 100 / 100 | 2.302 | 0.640 | 0.0053 |
+| Porsche 911 GT3 RS | New showroom / 95 | New showroom / 100 | 2.333 | 0.510 | 0.0006 |
+| BMW S 1000 RR | New showroom / 93 | New showroom / 100 | 1.435 | 0.353 | 0.0011 |
+
+Each measured route scored 100 for accessibility, SEO and best practices in the final lab profiles. The discovery score dipped two points. No conclusion about a sustained change follows from one navigation. The first showroom pass identified source link styling and accessible names that omitted visible labels. The rerun includes those fixes. Home was measured before the WebKit menu focus fix. The later share dismiss glyph change does not affect initial page content.

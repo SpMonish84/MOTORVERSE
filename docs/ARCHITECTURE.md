@@ -49,3 +49,7 @@ _MOTORVERSE / Foundation_
 ## Discovery · 2026-12-23
 
 The Next.js (discovery) route group shares navigation and dialogs. features/discovery owns the catalogue, finder and vehicle UI. services/discovery validates API responses. stores/preferences hydrates local selections and presentation choices. URL parameters represent catalogue queries. The API applies public visibility before aggregation and ranking in PostgreSQL.
+
+## Vehicle showrooms · 2026-12-23
+
+The shared showroom server module validates kind and slug, requests the public FastAPI projection, and memoizes the result per render for both metadata and page content. The sitemap pages through published inventory. The browser reuses the existing Zustand store, comparison controls, TanStack Query client and related-vehicle endpoint. Ownership, dimensions, units and rider inputs are component-local. Specification search never sends queries to third parties.

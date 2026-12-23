@@ -16,9 +16,9 @@ Comparisons can mislead when one motorcycle reports dry weight, another reports 
 | Comparison | Two to four vehicles, normalized units, missing values and separate weight bases |
 | Price preview | Server-calculated demo prices for two vehicles, with defaults and incompatible option checks |
 | Database integrity | One active reservation per slot and driver-hour, tested with concurrent PostgreSQL transactions |
-| Quality | 57 backend tests passed locally with 96.89% statement coverage on 2026-12-23 |
+| Quality | 63 backend tests passed locally with 96.77% statement coverage on 2026-12-23 |
 
-Eight entries have partial manufacturer evidence. The other 32 await specification research. All prices are simulated. Authentication, synced garages, bookings, 3D rendering and full vehicle profiles are planned.
+Eight entries have partial manufacturer evidence. The other 32 await specification research. All prices are simulated. Authentication, synced garages, bookings and 3D rendering are planned.
 
 ## Architecture
 
@@ -99,7 +99,7 @@ npm.cmd --prefix frontend run build
 
 - **Security** — Keep services on loopback. Public writes are limited to stateless comparison and preview requests. [Security plan](docs/SECURITY.md) and [known issues](docs/KNOWN_ISSUES.md) cover the work required before public access.
 - **Performance** — Targets include API p95 below 300 ms and LCP at or below 2.5 s. [Local measurements](docs/PERFORMANCE.md) cover a small catalogue. Production performance remains unverified.
-- **Roadmap** — Review sources and asset rights, expand vehicle profiles, then add configurators and authenticated workflows. See [milestones](docs/ROADMAP.md) and [progress](docs/PROGRESS.md).
+- **Roadmap** — Review sources and asset rights, extend verified vehicle evidence, then add configurators and authenticated workflows. See [milestones](docs/ROADMAP.md) and [progress](docs/PROGRESS.md).
 - **Attribution** — See the [rights register](docs/ASSETS.md) and [asset manifest](docs/ASSET_MANIFEST.csv). Includes editorial photos and concept artwork. No manufacturer campaign assets or 3D models.
 
 ## Homepage review
@@ -108,3 +108,7 @@ The hero, split discovery, featured rail, engineering panels, two-image studio, 
 ## Discovery · 2026-12-23
 
 Browse [cars](http://localhost:3000/cars), [motorcycles](http://localhost:3000/motorcycles) or [Find My Machine](http://localhost:3000/discover). Share filtered URLs or save vehicles locally. See [evidence by vehicle](docs/SPECIFICATIONS.csv) and [ranking rules](docs/API.md). Before a local production build set MOTORVERSE_API_ORIGIN to http://127.0.0.1:8000 for API rewrites and MOTORVERSE_SITE_ORIGIN to the frontend origin for absolute canonical and Open Graph URLs.
+
+## Vehicle showrooms · 2026-12-23
+
+Open the [911 GT3 RS](http://localhost:3000/cars/porsche-911-gt3-rs) or [S 1000 RR](http://localhost:3000/motorcycles/bmw-s-1000-rr) from a catalogue. Inspect manufacturer references, switch units, estimate ownership expenses or print specifications. Vehicle pages require a live FastAPI service. The shared showroom supports incomplete records. [Calculation methods](docs/OWNERSHIP.md) and [review limitations](docs/KNOWN_ISSUES.md) describe the evidence boundaries.

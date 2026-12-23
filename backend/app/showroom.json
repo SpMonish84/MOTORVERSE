@@ -1,0 +1,141 @@
+{
+  "R 1300 GS": {
+    "title": "R 1300 GS scheda tecnica",
+    "market": "Italy",
+    "year": null,
+    "source": "https://www.bmw-motorrad.it/it/models/adventure/r1300gs/technicaldata.html",
+    "fields": {
+      "power_kw": 107,
+      "torque_nm": 149,
+      "displacement_cc": 1300,
+      "seat_height_mm": 850,
+      "kerb_kg": 237,
+      "wheelbase_mm": 1518,
+      "front_disc_mm": 310,
+      "rear_disc_mm": 285
+    },
+    "base_title": "BMW Motorrad Italia MY25 price list",
+    "base_market": "Italy",
+    "base_source": "https://www.press.bmwgroup.com/italy/article/attachment/T0448265IT/630648",
+    "base_year": 2025
+  },
+  "S 1000 RR": {
+    "title": "S 1000 RR scheda tecnica",
+    "market": "Italy",
+    "year": null,
+    "source": "https://www.bmw-motorrad.it/it/models/sport/s1000rr/technicaldata.html",
+    "fields": {
+      "power_kw": 154,
+      "torque_nm": 113,
+      "displacement_cc": 999,
+      "seat_height_mm": 832,
+      "kerb_kg": 198,
+      "dry_kg": 185,
+      "wheelbase_mm": 1457,
+      "length_mm": 2073,
+      "front_disc_mm": 320,
+      "rear_disc_mm": 220
+    },
+    "base_title": "BMW Motorrad Italia MY25 price list",
+    "base_market": "Italy",
+    "base_source": "https://www.press.bmwgroup.com/italy/article/attachment/T0448265IT/630648",
+    "base_year": 2025
+  },
+  "Panigale V4": {
+    "title": "Panigale V4 EU technical specifications",
+    "market": "EU",
+    "year": 2025,
+    "source": "https://media.ducati.com/dam/MY25_Panigale_V4_EU_UC662332.pdf",
+    "fields": {
+      "seat_height_mm": 850,
+      "wet_no_fuel_kg": 191
+    },
+    "base_title": "Panigale V4 EU technical specifications",
+    "base_market": "EU",
+    "base_source": "https://media.ducati.com/dam/MY25_Panigale_V4_EU_UC662332.pdf",
+    "base_year": 2025
+  },
+  "Streetfighter V4": {
+    "title": "Streetfighter V4 MY25 Engine",
+    "market": "UK",
+    "year": 2025,
+    "source": "https://www.ducati.com/gb/en/bikes/streetfighter/streetfighter-v4/engine",
+    "fields": {
+      "displacement_cc": 1103,
+      "engine_configuration": "90° V4"
+    },
+    "base_title": "Streetfighter V4 MY25 Engine",
+    "base_market": "UK",
+    "base_source": "https://www.ducati.com/gb/en/bikes/streetfighter/streetfighter-v4/engine",
+    "base_year": 2025
+  },
+  "296 GTB": {
+    "title": "296 GTB Defining Fun to Drive",
+    "market": "International launch",
+    "year": null,
+    "source": "https://www.ferrari.com/content/dam/ferrari-fcom/old/pdf/CS_296_GTB_final_gbr.pdf",
+    "fields": {
+      "length_mm": 4565,
+      "width_mm": 1958,
+      "height_mm": 1187,
+      "wheelbase_mm": 2600
+    },
+    "base_title": "296 GTB Defining Fun to Drive",
+    "base_market": "International launch",
+    "base_source": "https://www.ferrari.com/content/dam/ferrari-fcom/old/pdf/CS_296_GTB_final_gbr.pdf",
+    "base_year": null
+  },
+  "SF90 Stradale": {
+    "title": "SF90 Stradale launch technical data",
+    "market": "International launch",
+    "year": null,
+    "source": "https://cdn.ferrari.com/cms/network/media/pdf/pr_ferrari_sf90_stradale_gbr.pdf",
+    "fields": {
+      "displacement_cc": 3990,
+      "length_mm": 4710,
+      "width_mm": 1972,
+      "height_mm": 1186,
+      "wheelbase_mm": 2650
+    },
+    "base_title": "SF90 Stradale launch technical data",
+    "base_market": "International launch",
+    "base_source": "https://cdn.ferrari.com/cms/network/media/pdf/pr_ferrari_sf90_stradale_gbr.pdf",
+    "base_year": null
+  },
+  "Revuelto": {
+    "title": "Revuelto technical specifications",
+    "market": "Global",
+    "year": null,
+    "source": "https://www.lamborghini.com/en-en/models/revuelto-models/revuelto",
+    "fields": {
+      "displacement_cc": 6498.5
+    },
+    "base_title": "Revuelto technical specifications",
+    "base_market": "Global",
+    "base_source": "https://www.lamborghini.com/en-en/models/revuelto-models/revuelto",
+    "base_year": null
+  },
+  "911 GT3 RS": {
+    "title": "911 GT3 RS Technical Data",
+    "market": "Germany EU",
+    "year": null,
+    "source": "https://newsroom.porsche.com/dam/jcr%3A1d390f77-93c3-49c0-89c7-634f5f02b26a/S22_3515_en.pdf",
+    "fields": {
+      "power_kw": 386,
+      "torque_nm": 465,
+      "displacement_cc": 3996,
+      "length_mm": 4572,
+      "width_mm": 1900,
+      "mirror_width_mm": 2027,
+      "height_mm": 1322,
+      "wheelbase_mm": 2457,
+      "din_kg": 1450,
+      "front_disc_mm": 408,
+      "rear_disc_mm": 380
+    },
+    "base_title": "911 GT3 RS world premiere",
+    "base_market": "International launch",
+    "base_source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+    "base_year": null
+  }
+}

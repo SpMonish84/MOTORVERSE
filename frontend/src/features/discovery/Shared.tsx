@@ -7,24 +7,12 @@ import {
   QueryClient,
   QueryClientProvider,
 } from "@tanstack/react-query";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, Menu, X, Warehouse, Scale } from "lucide-react";
 import { Wordmark } from "@/components/brand/Wordmark";
-import {
-  useLoadPrefs,
-  usePrefs,
-  remember,
-  toggleId,
-} from "@/stores/preferences";
-import { type Machine, title, request, machine } from "@/services/catalog";
-import {
-  href,
-  label,
-  selection,
-  price,
-  matches,
-  type Kind,
-} from "@/services/discovery";
+import { useLoadPrefs, usePrefs, toggleId } from "@/stores/preferences";
+import { type Machine, title } from "@/services/catalog";
+import { href, label, selection, price } from "@/services/discovery";
 import { Save, Comparison } from "../home/Collection";
 
 export function Loading() {
@@ -125,7 +113,7 @@ function Artwork({ v }: { v: Machine }) {
     </div>
   );
 }
-function Controls({ v }: { v: Machine }) {
+export function Controls({ v }: { v: Machine }) {
   const { selected, saved, update } = usePrefs();
   const on = selected.includes(v.id);
   return (
@@ -391,84 +379,5 @@ export function Shell({ children }: { children: ReactNode }) {
     <QueryClientProvider client={client}>
       <Frame>{children}</Frame>
     </QueryClientProvider>
-  );
-}
-export function Details({ kind, slug }: { kind: Kind; slug: string }) {
-  const path = "vehicles/" + encodeURIComponent(slug);
-  const q = useQuery({
-    queryKey: ["detail", slug],
-    queryFn: ({ signal }) => request(path, machine, undefined, signal),
-  });
-  const v = q.data;
-  const other = useQuery({
-    queryKey: ["similar", slug],
-    queryFn: ({ signal }) =>
-      request(path + "/similar", matches, undefined, signal),
-    enabled: v?.kind === kind,
-  });
-  useEffect(() => {
-    if (v?.kind === kind) remember(v.id);
-  }, [v, kind]);
-  if (q.error) return <Failure retry={q.refetch} message={q.error.message} />;
-  if (!v) return <Loading />;
-  if (v.kind !== kind) return <Link href={href(v)}>Open {title(v)}</Link>;
-  return (
-    <section className="detail">
-      <Link href={kind === "car" ? "/cars" : "/motorcycles"}>
-        ← {kind === "car" ? "Cars" : "Motorcycles"}
-      </Link>
-      <div className="detailHead">
-        <Artwork v={v} />
-        <div>
-          <small>
-            {v.category} / {v.verification}
-          </small>
-          <h1>{title(v)}</h1>
-          <p>
-            {v.competition_only
-              ? "Competition only"
-              : v.road_legal
-                ? "Road eligible in demo"
-                : "Road status unknown"}
-          </p>
-          <p>
-            {v.model_year} {v.fuel} {v.transmission} {price(v)}
-          </p>
-          {[
-            [v.power_kw, "kW"],
-            [v.torque_nm, "Nm"],
-            [v.zero_100_s, "s · 0–100 km/h"],
-            [v.displacement_cc, "cc"],
-          ].map(
-            ([n, unit]) =>
-              n != null && (
-                <p key={unit}>
-                  {n} {unit}
-                </p>
-              ),
-          )}
-          {v.source_url?.startsWith("https://") ? (
-            <a href={v.source_url}>Manufacturer source ↗</a>
-          ) : (
-            <p>Specifications await verification.</p>
-          )}
-          <Controls v={v} />
-        </div>
-      </div>
-      <h2>Similar machines</h2>
-      {other.error ? (
-        <Failure retry={other.refetch} />
-      ) : !other.data ? (
-        <Loading />
-      ) : other.data.length ? (
-        <div className="machines">
-          {other.data.map((r) => (
-            <Card key={r.vehicle.id} v={r.vehicle} reasons={r.reasons} />
-          ))}
-        </div>
-      ) : (
-        <p>No suitable alternatives with matching eligibility yet.</p>
-      )}
-    </section>
   );
 }

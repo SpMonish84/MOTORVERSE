@@ -304,3 +304,9 @@ CREATE INDEX ix_vehicles_series_id ON public.vehicles USING btree (series_id)
 ## Discovery · 2026-12-23
 
 No schema change or new index. Alembic remains at mv0001. The development seed applies app/evidence.py only to eligible untouched revision-one rows without existing evidence. A second run updated zero rows. The [40-row register](SPECIFICATIONS.csv) records individual values, market and access date. Eight entries have partial evidence and 32 are incomplete. The Ferrari 296 GTB power applies to Qualify mode. Two USD simulations remain separate from verified specifications. No Indian price conversion was made.
+
+## Vehicle showrooms · 2026-12-23
+
+No new tables, migration or seed writes. The public showroom query uses the existing one-to-one specification relationship. backend/app/showroom.json contains secondary evidence loaded once per application process. Only a matching variant, model year and original source unlock that evidence. Additional fields from the same source and year fill gaps. Other references remain separate.
+
+The register has 40 vehicle rows. Eight are partial and 32 have no verified fields. Full verification requires an exact variant, market and model year, a reviewed manufacturer source for every applicable technical group and no unresolved discrepancies. Zero entries meet this definition. The original 19 field observations plus 43 additional observations include three repeated power values. That gives 59 distinct model and field pairs. BMW Motorrad Italy's undated technical sheets remain separate from its MY25 price list. Porsche's German dimensions belong to the EU reference. Avoid attributing these figures to another market or year. Preserve both source contexts when reviewing later changes.

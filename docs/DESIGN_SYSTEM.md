@@ -25,3 +25,7 @@ The slanted M and custom letter paths have light and dark variants. Space Grotes
 ## Discovery · 2026-12-23
 
 Cars and motorcycles have distinct editorial headers. Shared controls expose grid and list views, active filters, a modal filter drawer and a comparison tray. Unknown specifications stay unavailable. Category illustrations carry context labels to distinguish them from vehicle references.
+
+## Vehicle showrooms · 2026-12-23
+
+Use the existing display face and charcoal backgrounds. A split hero places a model reference beside the name and classification. At 800 CSS pixels and below the image follows the title. The sticky action row shares the garage and two-vehicle comparison controls. Technical sections retain visible units, evidence links, and explicit unavailable states. Print styles remove navigation, artwork and interactive tools.

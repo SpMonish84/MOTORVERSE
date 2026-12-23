@@ -107,6 +107,7 @@ def test_visibility_and_seed(database: sa.Engine, client: TestClient):
         assert seed(db) == 0
     try:
         assert client.get("vehicles/lotus-evija").status_code == 404
+        assert client.get("showrooms/car/lotus-evija").status_code == 404
         assert client.get("vehicles/lotus-evija/options").status_code == 404
         assert client.get("search?q=private").json()["total"] == 0
     finally:
@@ -133,7 +134,7 @@ def test_query_budget_and_weight_bases(database: sa.Engine, client: TestClient):
     event.listen(engine, "before_cursor_execute", count)
     try:
         assert len(client.get("vehicles?size=48").json()["items"]) == 40
-        assert len(statements) == 2
+        assert len(statements) == 1
         statements.clear()
         result = client.post("compare", json={"ids": [car, bike]}).json()
         assert len(statements) == 2

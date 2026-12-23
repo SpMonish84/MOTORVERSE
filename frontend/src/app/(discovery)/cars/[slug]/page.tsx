@@ -1,17 +1,12 @@
-﻿import { Details } from "@/features/discovery/Shared";
-import { metadataFor } from "@/features/discovery/meta";
-import { notFound } from "next/navigation";
-type Props = { params: Promise<{ slug: string }> };
+﻿import {
+  renderVehicle,
+  vehicleMetadata,
+  type Props,
+} from "@/features/showroom/server";
+export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: Props) {
-  const { slug } = await params;
-  return metadataFor(
-    "/cars/" + encodeURIComponent(slug),
-    slug.replaceAll("-", " "),
-    "Review cars specifications, evidence and similar machines.",
-  );
+  return vehicleMetadata("car", (await params).slug);
 }
 export default async function Page({ params }: Props) {
-  const { slug } = await params;
-  if (!/^[a-z0-9-]{1,100}$/.test(slug)) notFound();
-  return <Details kind="car" slug={slug} />;
+  return renderVehicle("car", (await params).slug);
 }

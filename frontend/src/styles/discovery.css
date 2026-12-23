@@ -723,3 +723,22 @@ dialog .shelf {
     font-size: 12px;
   }
 }
+@media (max-width: 650px) {
+  .showroom picture {
+    display: none;
+  }
+  .showroom .poster {
+    position: absolute;
+    inset: auto 0 0;
+    height: 63%;
+    z-index: -2;
+    background: 95% 55% / cover no-repeat;
+    mask-image: linear-gradient(transparent, #000 28%, #000 88%, transparent);
+  }
+  .showroom.car .visiblePoster {
+    background-image: url(/images/hero/tunnel-mobile.webp);
+  }
+  .showroom.bike .visiblePoster {
+    background-image: url(/images/hero/rider-mobile.webp);
+  }
+}

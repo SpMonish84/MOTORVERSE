@@ -20,3 +20,7 @@ Chrome checks do not cover real iOS or Firefox, manual assistive technology test
 ## Discovery · 2026-12-23
 
 No entry has full market and model-year verification. Missing values restrict available filters, road matches and budget suggestions. Most vehicles use category artwork. Profiles are preliminary. Local storage does not sync across devices. Lab browser results do not cover physical devices or field interaction latency. Local API p95 exceeds 300 ms at 25 and 50 simultaneous workers.
+
+## Vehicle showrooms · 2026-12-23
+
+Model-specific imagery covers three vehicles. No authenticated engine recordings, videos or factory paint images are enabled. Lower-seat suggestions currently check the S 1000 RR reference. Some road-eligible vehicles, including the 911 GT3 RS, have no compatible public alternative. Source coverage remains partial and calculator inputs are user estimates. Automated checks do not establish physical fit, field performance or full assistive-technology conformance.

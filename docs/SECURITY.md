@@ -25,3 +25,7 @@ _MOTORVERSE / Foundation_
 ## Discovery · 2026-12-23
 
 Discovery uses public reads and bounded validated request bodies. SQL values are bound and ordering uses allowed fields. Responses omit hidden selections. Search URLs can appear in browser history and server logs. Saved UUIDs, recent views, comparisons, searches and display choices stay in local storage and can be cleared through site data. Blocked storage falls back to in-memory state. The frontend disables framing and MIME sniffing. Keep API origin configuration trusted.
+
+## Vehicle showrooms · 2026-12-23
+
+Only the configured API origin receives server requests. Slugs are constrained before fetching, public visibility is enforced in SQL, and wrong-kind records fail closed. Source links require HTTPS. JSON-LD escapes less-than signs before insertion. Image and recording paths are local. Form values remain in memory. Requests retain the API size limits, no-store policy and redacted failure response. A strict nonce-based CSP remains outstanding because the app uses inline initialization and framework scripts. Existing frame, MIME and referrer policies remain active.

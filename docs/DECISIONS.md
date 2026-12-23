@@ -77,3 +77,7 @@ The repository was public at inspection. No deployment. Next renders the initial
 ## Discovery · 2026-12-23
 
 Use deterministic SQL scoring with visible match reasons so sparse inventory remains auditable. Store filters in the URL and personal selections in the browser. Cap recently viewed vehicles at ten unique IDs and comparison at two. Preserve the existing garage key. Defer new indexes until plans at realistic inventory size justify them.
+
+## Vehicle showrooms · 2026-12-23
+
+Use a single window count with paginated rows. Empty later pages repeat the count within the same repeatable-read snapshot. Keep the pool at five plus five overflow connections. The busiest synchronous handlers now return connections before serialization. Separate source sheets protect year and market boundaries. Avoid deriving ratios from different sheets. See [ownership assumptions](OWNERSHIP.md).
