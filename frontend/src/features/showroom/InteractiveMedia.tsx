@@ -18,7 +18,11 @@ export function Gallery({ items, low }: { items: Photo[]; low: boolean }) {
         <span>MV</span>Model imagery unavailable
       </div>
     );
-  const credit = current.group + " · " + current.credit + " / Unsplash";
+  const credit =
+    current.group +
+    " · " +
+    current.credit +
+    (current.group === "Archive" ? " / Wikimedia Commons" : " / Unsplash");
   return (
     <div className="vehicleArt">
       <button

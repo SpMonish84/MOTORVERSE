@@ -1,4 +1,5 @@
-﻿export type Photo = { src: string; credit: string; alt: string; group: string };
+import { credits, photoIds, photoSrc } from "./archive";
+export type Photo = { src: string; credit: string; alt: string; group: string };
 const photo = (id: string, credit: string, alt: string, group: string) => ({
   src: "/images/catalogue/" + id + ".webp",
   credit,
@@ -6,6 +7,17 @@ const photo = (id: string, credit: string, alt: string, group: string) => ({
   group,
 });
 export const photos: Record<string, Photo[]> = {
+  ...Object.fromEntries(
+    Object.entries(photoIds).map(([slug, ids]) => [
+      slug,
+      ids.map((id) => ({
+        src: photoSrc(id),
+        alt: credits[id][0],
+        credit: credits[id][1],
+        group: "Archive",
+      })),
+    ]),
+  ),
   "porsche-911-gt3-rs": [
     photo(
       "eUDs6kqCxig",

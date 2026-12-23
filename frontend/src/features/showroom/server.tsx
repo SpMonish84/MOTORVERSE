@@ -1,4 +1,4 @@
-﻿import { cache } from "react";
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { z } from "zod";
@@ -9,7 +9,9 @@ import Experience from "./Experience";
 import { photos } from "./media";
 import "./showroom.css";
 export type Props = { params: Promise<{ slug: string }> };
+import { archive } from "./archive";
 const schema = z.object({
+  archive: archive.nullable(),
   vehicle: machine,
   sheets: z.array(
     z.object({

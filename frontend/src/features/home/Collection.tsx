@@ -265,7 +265,14 @@ export function Comparison({
               onChange={(e) => {
                 const next = i ? [a, e.target.value] : [e.target.value, b];
                 setPair(next);
-                update({ selected: next });
+                update({
+                  selected: [
+                    ...new Set([
+                      ...next,
+                      ...usePrefs.getState().selected.slice(2),
+                    ]),
+                  ],
+                });
               }}
             >
               {list.map((v) => (

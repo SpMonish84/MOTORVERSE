@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { create } from "zustand";
 import { useEffect } from "react";
 import { z } from "zod";
@@ -59,7 +59,7 @@ export function useLoadPrefs() {
           ),
         );
         values.recent = [...new Set(values.recent)].slice(0, 10);
-        values.selected = [...new Set(values.selected)].slice(0, 2);
+        values.selected = [...new Set(values.selected)].slice(0, 4);
         localStorage.getItem(keys.low);
         usePrefs.setState({
           ...values,

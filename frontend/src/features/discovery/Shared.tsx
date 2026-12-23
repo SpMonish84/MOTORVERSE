@@ -41,6 +41,7 @@ const images: Record<string, string> = {
   "bmw-s-1000-rr": "QrAHF1MMsW0",
   "ferrari-296-gtb": "HLWuzJQES8A",
 };
+import { photos } from "../showroom/media";
 function Artwork({ v }: { v: Machine }) {
   const [failed, set] = useState(false);
   const { low, ready } = usePrefs();
@@ -65,6 +66,24 @@ function Artwork({ v }: { v: Machine }) {
     "ktm-rc16": "motorsport/circuit",
     "demo-le-mans-hypercar": "motorsport/circuit",
   };
+  if (v.slug.startsWith("yamaha-")) {
+    const photo = photos[v.slug]?.[0];
+    return (
+      <div className="art">
+        {ready && !low && photo && !failed ? (
+          <Image
+            fill
+            sizes="33vw"
+            src={photo.src}
+            alt={photo.alt}
+            onError={() => set(true)}
+          />
+        ) : (
+          <span>{v.variant || v.name} · Archive</span>
+        )}
+      </div>
+    );
+  }
   const file = id
     ? "catalogue/" + id
     : accents[v.slug] ||
@@ -120,8 +139,14 @@ export function Controls({ v }: { v: Machine }) {
     <div className="cardActions">
       <button
         aria-pressed={on}
-        disabled={!on && selected.length >= 2}
-        onClick={() => update({ selected: toggleId(selected, v.id).reverse() })}
+        disabled={!on && selected.length >= 4}
+        onClick={() =>
+          update({
+            selected: on
+              ? selected.filter((id) => id !== v.id)
+              : [...selected, v.id],
+          })
+        }
       >
         <Scale size={17} />
         {on ? "Selected" : "Compare"}
@@ -237,6 +262,7 @@ function Tray() {
         ))}
       </div>
       {isError && <button onClick={() => refetch()}>Retry</button>}
+      <Link href="/compare">Studio {selected.length}/4</Link>
       <button onClick={() => update({ selected: [] })}>Clear</button>
       <button
         className="cta"
@@ -246,7 +272,9 @@ function Tray() {
           modal.current?.showModal();
         }}
       >
-        Compare {selected.length}/2
+        {selected.length <= 2
+          ? "Compare " + selected.length + "/2"
+          : "Pair only"}
       </button>
       <dialog aria-label="Side by side" ref={modal}>
         <button
@@ -338,7 +366,11 @@ function Frame({ children }: { children: ReactNode }) {
           <Shelf garage />
         ) : (
           <>
-            <nav onClick={() => modal.current?.close()}>{links}</nav>
+            <nav onClick={() => modal.current?.close()}>
+              {links}
+              <Link href="/compare">Compare</Link>
+              <Link href="/brands/yamaha">Yamaha</Link>
+            </nav>
             <button aria-pressed={low} onClick={() => update({ low: !low })}>
               Low data · {low ? "On" : "Off"}
             </button>
@@ -355,10 +387,12 @@ function Frame({ children }: { children: ReactNode }) {
         <Shelf />
       </main>
       <footer>
+        <Link href="/compare">Compare</Link>
+        <Link href="/brands/yamaha">Yamaha</Link>
         <nav aria-label="More">{links}</nav>
         <Link href="/">MOTORVERSE · Home</Link>
       </footer>
-      <Tray />
+      {path !== "/compare" && <Tray />}
     </div>
   );
 }

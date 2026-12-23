@@ -50,6 +50,20 @@ const groups: Record<string, string[]> = {
   "Technology and electronics": ["electronics"],
   "Safety and assistance": ["assistance"],
   Interior: ["interior"],
+  "Additional equipment": [
+    "bore_mm",
+    "stroke_mm",
+    "fuel_delivery",
+    "abs",
+    "traction_control",
+    "vva",
+    "quickshifter",
+    "instrumentation",
+    "clutch",
+    "connectivity",
+    "modes",
+    "power_ps",
+  ],
 };
 const names: Record<string, string> = {
   zero_100_s: "0–100 km/h",
@@ -65,6 +79,10 @@ const names: Record<string, string> = {
   front_disc_mm: "Front disc diameter",
   rear_disc_mm: "Rear disc diameter",
   max_rpm: "Maximum engine speed",
+  kerb_kw_per_t: "Power / kerb mass (kW/t)",
+  dry_kw_per_t: "Power / dry mass (kW/t)",
+  kerb_nm_per_t: "Torque / kerb mass (Nm/t)",
+  specific_kw_per_litre: "Specific power (kW/L)",
 };
 export const field = (k: string) =>
   names[k] ||
@@ -90,7 +108,10 @@ export function display(key: string, value: string | number, imperial = false) {
   const unit = c
     ? c[imperial ? 2 : 0]
     : (
-        { s: "s", rpm: "rpm", kwh: "kWh", min: "min" } as Record<string, string>
+        { ps: "PS", s: "s", rpm: "rpm", kwh: "kWh", min: "min" } as Record<
+          string,
+          string
+        >
       )[tag] || "";
   return Number((imperial && c ? value * c[1] : value).toFixed(3)) + " " + unit;
 }

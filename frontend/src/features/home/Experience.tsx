@@ -98,7 +98,9 @@ function Home() {
     open("detail");
   }
   function choose(v: Machine) {
-    update({ selected: [v.id] });
+    update({
+      selected: [v.id, ...selected.filter((id) => id !== v.id)].slice(0, 4),
+    });
     setFirst(v);
     close();
     location.hash = "compare";
@@ -218,6 +220,8 @@ function Home() {
           <h2>
             Side by side<em>.</em>
           </h2>
+          <Link href="/compare">Four-vehicle studio →</Link>{" "}
+          <Link href="/brands/yamaha">Yamaha heritage →</Link>
           {status(
             <Comparison
               key={first?.id}

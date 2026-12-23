@@ -1,17 +1,20 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import { estimate, inputs, keys, money, type Values } from "./cost";
-export default function Ownership() {
+export default function Ownership({
+  onCost,
+}: { onCost?: (n?: number) => void } = {}) {
   const [electric, set] = useState(false),
     [error, fail] = useState(""),
     [result, show] = useState<ReturnType<typeof estimate>>();
   const unit = electric ? "kWh/100 km" : "km/L";
   function clear() {
     show(undefined);
+    onCost?.();
     fail("");
   }
   return (
-    <section id="ownership">
+    <section id={onCost ? undefined : "ownership"}>
       <small>05 / India · Personal estimate</small>
       <h2>Cost of ownership</h2>
       <p>
@@ -34,7 +37,9 @@ export default function Ownership() {
             if (value !== null && value !== "") x[key] = Number(value);
           }
           try {
-            show(estimate(x, unit));
+            const result = estimate(x, unit);
+            show(result);
+            onCost?.(result.annual);
           } catch (err) {
             fail((err as Error).message);
           }

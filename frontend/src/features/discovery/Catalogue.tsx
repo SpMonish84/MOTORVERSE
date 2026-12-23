@@ -473,6 +473,7 @@ export default function Catalogue({ kind }: { kind: Kind }) {
             )}
             <em>.</em>
           </h1>
+          {!car && <Link href="/brands/yamaha">Explore Yamaha R-Series →</Link>}
           <a href="#results" className="cta">
             Explore {name.toLowerCase()} <ArrowDown size={18} />
           </a>

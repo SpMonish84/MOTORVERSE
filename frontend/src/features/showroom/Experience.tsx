@@ -73,9 +73,38 @@ export default function Experience({ data }: { data: Data }) {
             </nav>
             <small>
               {label(v.brand)} · {label(v.category)}{" "}
-              {v.model_year ? " · MY " + v.model_year : ""}
+              {v.model_year
+                ? (data.archive ? " · Reference " : " · MY ") + v.model_year
+                : ""}
             </small>
             <h1>{v.name}</h1>
+            {v.brand === "yamaha" && (
+              <Link
+                href={
+                  "/brands/yamaha/" + (data.archive?.family.toLowerCase() ?? "")
+                }
+              >
+                Explore Yamaha heritage →
+              </Link>
+            )}
+            {data.archive && (
+              <>
+                <p>{data.archive.story}</p>
+                <a href={data.archive.source}>Release evidence</a> ·{" "}
+                <a href="/images/heritage/CREDITS.md">
+                  Photo credits and licences
+                </a>
+                {data.archive.editions.map((e) => (
+                  <p key={e.id}>
+                    <Link
+                      href={"/brands/yamaha/special-editions?edition=" + e.id}
+                    >
+                      {e.year} · {e.name}
+                    </Link>
+                  </p>
+                ))}
+              </>
+            )}
             {v.variant && v.variant !== v.name && <p>{v.variant}</p>}
             <p>
               {v.competition_only
@@ -93,7 +122,7 @@ export default function Experience({ data }: { data: Data }) {
           <Controls v={v} />
           <button onClick={share}>Share</button>
           <a href="#similar">Similar ↓</a>
-          <a href="#ownership">Costs</a>
+          {!v.competition_only && <a href="#ownership">Costs</a>}
           <a href="#specifications">Specs</a>
           {message && (
             <output>
@@ -143,7 +172,7 @@ export default function Experience({ data }: { data: Data }) {
       <Engineering sheets={sheets} />
       <Lab {...units} />
       <Practical bike={bike} sheets={sheets} />
-      <Ownership />
+      {!v.competition_only && <Ownership />}
       <Specs {...units} />
       <section id="similar">
         <small>07 / Explore</small>

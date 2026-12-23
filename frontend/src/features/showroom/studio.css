@@ -1,0 +1,359 @@
+.mvStudio {
+  --ice: #96ceff;
+  --panel: #101d31;
+  --label: 15%;
+  --cell: 198px;
+  padding: 3vw var(--pad) 7rem;
+  background: linear-gradient(155deg, #101e38, transparent 55rem);
+  overflow-wrap: anywhere;
+}
+.mvStudio.doctor {
+  --ice: #e0fa41;
+}
+.discovery .mvStudio h1 {
+  font-size: clamp(3rem, 7vw, 8rem);
+  letter-spacing: -0.065em;
+  line-height: 1;
+  margin: 12px 0;
+  color: white;
+}
+.mvStudio h2 {
+  font-size: clamp(2rem, 4vw, 4rem);
+  letter-spacing: -0.05em;
+  margin: 4rem 0 1rem;
+}
+.mvStudio h3 {
+  font-size: clamp(1.5rem, 3vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin: 1rem 0;
+}
+.mvStudio p {
+  line-height: 1.65;
+  color: #c7d1e0;
+  margin: 1rem 0;
+  max-width: 74ch;
+}
+.mvStudio small,
+.mvStudio label {
+  color: var(--ice);
+  font: 600 0.78rem/1.5 monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.mvStudio a {
+  color: var(--ice);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.mvStudio :is(h3, nav) a,
+.mvHead a {
+  color: white;
+  text-decoration: none;
+}
+.mvStudio a:hover,
+.mvStudio a[aria-current] {
+  color: var(--ice);
+  text-decoration: underline;
+}
+.mvStudio figure {
+  margin: 0;
+  position: relative;
+}
+.mvStudio figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mvStudio figcaption {
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  background: #071120;
+  color: #ccd9ed;
+}
+.mvCover {
+  position: relative;
+  isolation: isolate;
+  margin: -3vw calc(-1 * var(--pad)) 0;
+  min-height: clamp(400px, 65vh, 770px);
+  display: flex;
+  align-items: end;
+  padding: 4rem var(--pad);
+  background: #07152e;
+}
+.mvCover figure,
+.mvCover:after {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.mvCover figure img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 46%;
+}
+.mvCover:after {
+  content: "";
+  background: linear-gradient(
+    25deg,
+    #03112a 5%,
+    #03112ac7 30%,
+    transparent 70%
+  );
+  bottom: 42px;
+  z-index: -1;
+  pointer-events: none;
+}
+.mvCover figcaption {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+.mvCover > div {
+  max-width: 78%;
+}
+.mvStudio nav,
+.mvTools {
+  display: flex;
+  align-items: end;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 1rem 0;
+}
+.mvStudio nav {
+  border-bottom: 1px solid #40506e;
+  gap: 0 1.4rem;
+}
+.mvStudio nav a {
+  display: flex;
+  align-items: center;
+  font: 600 0.85rem monospace;
+}
+.mvStudio :is(input, select, button, summary) {
+  border: 1px solid #506786;
+  background: #102038;
+  color: white;
+  max-width: 100%;
+  border-radius: 6px;
+  padding: 0.7rem;
+  min-height: 44px;
+  cursor: pointer;
+  font: 500 0.875rem/1.35 sans-serif;
+}
+.mvStudio :is(input, select) {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  font: 400 15px sans-serif;
+}
+.mvStudio label {
+  display: block;
+  max-width: min(100%, 19rem);
+}
+.mvStudio :is(button:hover, button[aria-pressed="true"]) {
+  color: #041431;
+  background: var(--ice);
+}
+.mvRelease {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 5vw;
+  padding: 4vw 0;
+  border-top: 1px solid #425377;
+}
+.mvBlank {
+  background: linear-gradient(120deg, #142749, #081221);
+  font: bold 4vw monospace;
+  color: #8aabdf;
+  text-align: center;
+  padding: 4rem 0;
+}
+.mvBlank small {
+  display: block;
+  margin-top: 1rem;
+}
+.chronicle {
+  max-width: 880px;
+  margin: auto;
+  font-size: 1.2rem;
+}
+.chronicle h3 {
+  margin-top: 4rem;
+}
+.mvScroll {
+  max-height: 80dvh;
+  overflow: auto;
+  border: 1px solid #40516d;
+}
+.mvGrid {
+  display: grid;
+  font-size: 0.925rem;
+  line-height: 1.45;
+  background: #354660;
+  gap: 1px;
+}
+.mvGrid :is(.mvHead, strong, .mvParts > div:not(.mvParts), .mvWide),
+.mvGrid > div:not(.mvParts) {
+  background: #0a1220;
+  padding: 14px;
+  min-width: 0;
+}
+.mvGrid .mvHead {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--panel);
+  font-weight: bold;
+}
+.mvHead img {
+  display: block;
+  width: 100%;
+  height: 9vw;
+  max-height: 154px;
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+.mvHead button {
+  padding: 6px;
+  margin: 6px 4px 0 0;
+  font-size: 13px;
+}
+.mvGrid strong {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+.mvGrid .mvParts > div.mvDelta {
+  color: var(--ice);
+  background: #11243b;
+}
+.mvParts {
+  display: contents;
+}
+.mvWide {
+  grid-column: 1/-1;
+  text-align: left;
+  position: sticky;
+  left: 0;
+  max-width: 89vw;
+}
+.mvStudio meter {
+  display: block;
+  width: 100%;
+  accent-color: #69adff;
+}
+.mvStudio meter::-webkit-meter-optimum-value {
+  background: #69adff;
+}
+.mvGrid details h2 {
+  font-size: 1.3rem;
+}
+.mvGrid details h3 {
+  font-size: 1.05rem;
+}
+.mvGrid details label {
+  margin: 12px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mvCover > div {
+    animation: mvEnter 0.65s ease-out;
+  }
+  @keyframes mvEnter {
+    from {
+      opacity: 0.2;
+      transform: translateY(16px);
+    }
+  }
+  .mvStudio button {
+    transition: background 0.18s;
+  }
+}
+@media (max-width: 760px) {
+  .mvStudio {
+    --label: 22vw;
+    --cell: 33vw;
+  }
+  .mvRelease {
+    grid-template-columns: 1fr;
+    padding: 36px 0;
+  }
+  .mvCover {
+    min-height: 0;
+    padding: 68vw var(--pad) 4.5rem;
+  }
+  .mvCover figure img {
+    height: 75vw;
+    object-position: center;
+  }
+  .mvCover:after {
+    background: linear-gradient(transparent 48vw, #07152e 75vw);
+  }
+  .mvCover > div {
+    max-width: 100%;
+  }
+  .mvCover figcaption {
+    font-size: 11px;
+  }
+  .mvCover:after {
+    bottom: 3.5rem;
+  }
+  .mvGrid {
+    font-size: 0.8rem;
+  }
+  .mvGrid :is(.mvHead, strong, .mvParts > div:not(.mvParts), .mvWide),
+  .mvGrid > div:not(.mvParts) {
+    padding: 6px;
+  }
+  .mvHead img {
+    height: 18vw;
+  }
+  .mvHead button {
+    font-size: 0.72rem;
+    padding: 4px;
+  }
+  .mvWide {
+    max-width: 86vw;
+    justify-content: flex-start;
+  }
+  .mvGrid label {
+    max-width: 100%;
+  }
+  .mvStudio .mvTools {
+    align-items: stretch;
+  }
+  .mvTools label {
+    width: 100%;
+  }
+  .mvBlank {
+    font-size: 2rem;
+  }
+}
+@media print {
+  .discovery
+    :is(header, footer, .tray, .mvTools, details, .mvHead button, .mvHead img) {
+    display: none !important;
+  }
+  .mvScroll {
+    overflow: visible;
+    max-height: none;
+  }
+  .mvStudio {
+    --cell: 0px;
+    --label: 17%;
+    padding: 0;
+  }
+  .mvGrid {
+    font-size: 8pt;
+  }
+  .mvGrid * {
+    position: static !important;
+    color: black !important;
+    background: white !important;
+    padding: 2px !important;
+  }
+  .mvStudio h1 {
+    color: black !important;
+  }
+}
