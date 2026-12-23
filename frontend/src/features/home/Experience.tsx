@@ -1,0 +1,350 @@
+"use client";
+import { useEffect, useState, useRef, type ReactNode } from "react";
+import {
+  QueryClient,
+  QueryClientProvider,
+  useQuery,
+} from "@tanstack/react-query";
+import {
+  ArrowRight,
+  Search,
+  UserRound,
+  Menu,
+  X,
+  Warehouse,
+} from "lucide-react";
+import { Hero } from "./Hero";
+import { Split, Engineering, Studio, Racing } from "./Editorial";
+import { Featured, Comparison, Save, Detail } from "./Collection";
+import { Wordmark } from "@/components/brand/Wordmark";
+import { useReveals } from "@/animations/useReveals";
+import { catalogue, type Machine, title } from "@/services/catalog";
+
+const names: Record<string, string> = {
+  car: "Cars",
+  bike: "Motorcycles",
+  search: "Search",
+  garage: "Garage",
+  account: "Account",
+  menu: "Menu",
+  detail: "Machine",
+  hypercar: "Hypercars",
+  "formula-1": "Formula 1",
+  motogp: "MotoGP",
+  worldsbk: "World Superbike",
+  endurance: "Endurance",
+};
+function Home() {
+  useReveals();
+  const modal = useRef<HTMLDialogElement>(null),
+    header = useRef<HTMLElement>(null);
+  const [panel, setPanel] = useState(""),
+    [text, setText] = useState(""),
+    [current, setCurrent] = useState<Machine>(),
+    [first, setFirst] = useState<Machine>();
+  const [saved, setSaved] = useState<string[]>([]),
+    [temporary, setTemporary] = useState(false);
+  const { data, isError, refetch } = useQuery({
+    queryKey: ["catalogue"],
+    queryFn: catalogue,
+  });
+  const list = data?.items ?? [];
+  useEffect(() => {
+    function scroll() {
+      const head = header.current!;
+      head.classList.toggle("solid", scrollY > 32);
+      for (const a of head.querySelectorAll<HTMLAnchorElement>("nav a")) {
+        const section = document.querySelector(a.hash)?.getBoundingClientRect();
+        if (section && section.top < 130 && section.bottom > 130)
+          a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      }
+    }
+    scroll();
+    window.addEventListener("scroll", scroll, { passive: true });
+    const frame = requestAnimationFrame(() => {
+      try {
+        const previous = JSON.parse(localStorage.getItem("mv-saved") || "[]");
+        if (Array.isArray(previous)) setSaved(previous);
+      } catch {
+        setTemporary(true);
+      }
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scroll);
+    };
+  }, []);
+  function open(name: string) {
+    setPanel(name);
+    setText("");
+    const dialog = modal.current!;
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    requestAnimationFrame(() => {
+      (
+        dialog.querySelector<HTMLInputElement>("input") ||
+        dialog.querySelector("button")
+      )?.focus();
+    });
+  }
+  const close = () => modal.current?.close();
+  function inspect(v: Machine) {
+    setCurrent(v);
+    open("detail");
+  }
+  function choose(v: Machine) {
+    setFirst(v);
+    close();
+    location.hash = "compare";
+    document.getElementById("compare")?.focus({ preventScroll: true });
+  }
+  function save(v: Machine) {
+    const next = saved.includes(v.id)
+      ? saved.filter((id) => id !== v.id)
+      : [...saved, v.id];
+    setSaved(next);
+    try {
+      localStorage.setItem("mv-saved", JSON.stringify(next));
+    } catch {
+      setTemporary(true);
+    }
+  }
+  function control(v: Machine) {
+    return <Save saved={saved.includes(v.id)} toggle={() => save(v)} />;
+  }
+  function status(content: ReactNode) {
+    if (isError)
+      return (
+        <div role="alert">
+          Catalogue unavailable.{" "}
+          <button className="retry" onClick={() => refetch()}>
+            Try again
+          </button>
+        </div>
+      );
+    if (!data)
+      return (
+        <p role="status" className="loading">
+          Loading machines…
+        </p>
+      );
+    if (!list.length) return <p>No machines published yet.</p>;
+    return content;
+  }
+  const matches = list.filter(
+    (v) =>
+      (panel === "search" ||
+        panel === v.kind ||
+        panel === v.category ||
+        (panel === "garage" && saved.includes(v.id))) &&
+      [title(v), v.category]
+        .join(" ")
+        .toLowerCase()
+        .includes(text.trim().toLowerCase()),
+  );
+  const links = (
+    <>
+      <button onClick={() => open("car")}>Cars</button>
+      <button onClick={() => open("bike")}>Motorcycles</button>
+      <a href="#motorsport" onClick={close}>
+        Motorsport
+      </a>
+      <a href="#compare" onClick={close}>
+        Compare
+      </a>
+    </>
+  );
+  return (
+    <>
+      <a className="skip" href="#home">
+        Skip to content
+      </a>
+      <header ref={header}>
+        <a href="#home" aria-label="Motorverse home">
+          <Wordmark />
+        </a>
+        <nav aria-label="Main">{links}</nav>
+        <div className="tools">
+          <button aria-label="Search" onClick={() => open("search")}>
+            <Search />
+          </button>
+          <button
+            className="desktop"
+            aria-label="Garage"
+            onClick={() => open("garage")}
+          >
+            <Warehouse />
+            {saved.length > 0 && <i />}
+          </button>
+          <button
+            className="desktop"
+            aria-label="Account"
+            onClick={() => open("account")}
+          >
+            <UserRound />
+          </button>
+          <button
+            className="mobile"
+            aria-label="Open menu"
+            onClick={() => open("menu")}
+          >
+            <Menu />
+          </button>
+        </div>
+      </header>
+      <main>
+        <Hero browse={open} />
+        <Split browse={open} />
+        <section id="featured" className="featured blockSpace">
+          <p className="eyebrow">From the catalogue</p>
+          {status(
+            <Featured
+              featured={data?.featured ?? []}
+              list={list}
+              inspect={inspect}
+              choose={choose}
+            />,
+          )}
+        </section>
+        <Engineering />
+        <Studio />
+        <Racing browse={open} />
+        <section className="compare blockSpace" id="compare" tabIndex={-1}>
+          <p className="eyebrow">Compare</p>
+          <h2>
+            Side by side<em>.</em>
+          </h2>
+          {status(<Comparison key={first?.id} initial={first} list={list} />)}
+        </section>
+        <section className="garage blockSpace">
+          <p className="eyebrow">Personal garage</p>
+          <h2>
+            Your machines.
+            <br />
+            Your garage<em>.</em>
+          </h2>
+          <p>
+            Keep a shortlist in this browser. Saved builds and test experiences
+            are planned.
+          </p>
+          <button className="cta" onClick={() => open("garage")}>
+            Open garage <ArrowRight size={18} />
+          </button>
+        </section>
+      </main>
+      <footer>
+        <Wordmark />
+        <div className="between">
+          <strong>Two Wheels. Four Wheels. One Passion.</strong>
+          <nav aria-label="Footer">{links}</nav>
+        </div>
+        <div className="between">
+          <p>© 2026 MOTORVERSE · Independent portfolio demonstration</p>
+          <div>
+            <a href="https://github.com/SpMonish84/MOTORVERSE#readme">
+              About on GitHub ↗
+            </a>
+            <a href="https://github.com/SpMonish84/MOTORVERSE/blob/main/docs/ASSETS.md">
+              Asset credits ↗
+            </a>
+          </div>
+        </div>
+      </footer>
+      <dialog
+        ref={modal}
+        aria-labelledby="dialog-title"
+        onClose={() => setPanel("")}
+      >
+        <div className="between">
+          <h2 id="dialog-title">{names[panel]}</h2>
+          <button aria-label="Close" onClick={close}>
+            <X />
+          </button>
+        </div>
+        {panel === "menu" ? (
+          <nav aria-label="Mobile">
+            {links}
+            <button onClick={() => open("garage")}>Garage</button>
+            <button onClick={() => open("account")}>Account</button>
+          </nav>
+        ) : panel === "account" ? (
+          <>
+            <p>
+              Accounts are in development. You can already save machines on this
+              device without signing in.
+            </p>
+            <button className="cta" onClick={() => open("garage")}>
+              Open garage <ArrowRight />
+            </button>
+          </>
+        ) : panel === "detail" && current ? (
+          <>
+            <Detail vehicle={current} choose={choose} />
+            {control(current)}
+            <button onClick={() => open("search")}>Browse all</button>
+          </>
+        ) : (
+          panel &&
+          status(
+            <>
+              {panel === "garage" && (
+                <p>
+                  {temporary
+                    ? "Shortlist available for this session only."
+                    : "Saved on this device."}
+                </p>
+              )}
+              <input
+                aria-label="Filter machines"
+                placeholder="Search by brand, model or category"
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+              />
+              {!matches.length && (
+                <p>
+                  {panel === "garage" && !text
+                    ? "Choose the bookmark beside a machine to save it."
+                    : "No matching machines."}
+                </p>
+              )}
+              {matches.map((v) => (
+                <div className="result" key={v.id}>
+                  <button onClick={() => inspect(v)}>
+                    {title(v)}
+                    <small>{v.category}</small>
+                  </button>
+                  {control(v)}
+                </div>
+              ))}
+              {panel !== "search" && (
+                <button className="cta" onClick={() => open("search")}>
+                  Browse all <ArrowRight />
+                </button>
+              )}
+            </>,
+          )
+        )}
+      </dialog>
+    </>
+  );
+}
+export default function Experience() {
+  const [client] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: {
+            retry: false,
+            staleTime: 60000,
+            refetchOnWindowFocus: false,
+          },
+        },
+      }),
+  );
+  return (
+    <QueryClientProvider client={client}>
+      <Home />
+    </QueryClientProvider>
+  );
+}

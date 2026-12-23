@@ -1,5 +1,5 @@
 # Open risks
-- High • No licensed model pair or imagery yet. Decide by day 1 whether to author original low-poly models or source redistributable assets. Missing clearance blocks publication.
+- High • Flagship models remain uncleared. Decide by day 1 whether to author original low-poly models or source redistributable assets. Missing clearance blocks publication.
 - High • Seven days compresses identity, admin and bookings. Define service tests on day 1 and prioritize the end-to-end path. No release claim with failing gates.
 - High • [Docker support](https://docs.docker.com/desktop/setup/install/windows-install/) requires a newer Windows build. Engine works locally via absolute path. No host modifications.
 - Medium • ESLint 9 is deprecated. Next import plugin rejected newer ESLint. Recheck on upgrade. Starlette warns about future HTTPX TestClient compatibility. Installed wheels and tests work.
@@ -12,4 +12,7 @@ _MOTORVERSE / Foundation_
 No fully verified machine, no market prices or licensed vehicle files. Only two simulated USD price previews. Transmission and mass filters or comparison cells lack source data. Circuits and media lists intentionally empty. No admin or booking routes. Before public exposure add rate limiting, credential boundaries, ingress size enforcement and audited changes to slot availability. Local tests require database creation privileges. Demo seed is local-only and does not update existing fixtures.
 
 ## Repository access
-GitHub CLI is installed outside the default Windows PATH on the original workstation. Git Credential Manager provides the existing GitHub identity. Verify it before every push. Never persist tokens in project files or remotes. Hosted CI depends on private repository Actions availability.
+GitHub CLI is installed outside the default Windows PATH on the original workstation. Git Credential Manager provides the existing GitHub identity. Verify it before every push. Never persist tokens in project files or remotes. Use GitHub noreply for new commits to the public repository. Historical metadata is preserved.
+
+## Homepage limits
+Chrome checks do not cover real iOS or Firefox, manual assistive technology testing or field performance. Showcase images are category art. No approved model-specific galleries, true 3D controls, bookings or account sync. If browser storage is disabled the shortlist is session-only. Earlier commits carry their original author email metadata in public history.

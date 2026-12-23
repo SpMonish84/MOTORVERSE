@@ -1,8 +1,8 @@
-﻿# MOTORVERSE
+# MOTORVERSE
 
 **Two Wheels. Four Wheels. One Passion.**
 
-MOTORVERSE is an independent automotive and motorsport portfolio project by [S P Monish](https://github.com/SpMonish84). Its working core is a vehicle discovery and comparison API backed by PostgreSQL, with a minimal Next.js landing page. No public deployment or manufacturer affiliation.
+MOTORVERSE is an independent automotive and motorsport portfolio project by [S P Monish](https://github.com/SpMonish84). Its working core is a vehicle discovery and comparison API backed by PostgreSQL, with a cinematic Next.js homepage, searchable discovery, comparison table and browser-local garage. No public deployment or manufacturer affiliation.
 
 [API guide](docs/API.md) · [Database diagram](docs/DATABASE.md) · [Test strategy](docs/TESTING.md) · [Changelog](CHANGELOG.md)
 
@@ -18,7 +18,7 @@ Comparisons can mislead when one motorcycle reports dry weight, another reports 
 | Database integrity | One active reservation per slot and driver-hour, tested with concurrent PostgreSQL transactions |
 | Quality | 37 backend tests passed locally with 96.73% statement coverage on 2026-12-23 |
 
-Three entries have partial manufacturer evidence. The other 37 await specification research. All prices are simulated. Authentication, saved garages, booking endpoints, full 3D rendering and the catalogue UI are planned.
+Three entries have partial manufacturer evidence. The other 37 await specification research. All prices are simulated. Authentication, synced garages, bookings, 3D rendering and dedicated catalogue routes are planned.
 
 ## Architecture
 
@@ -47,7 +47,7 @@ Use PowerShell, Git, Python 3.14, Node.js 24, npm 11 and a running Docker engine
 
 ### First checkout
 
-Repository access is required. Run once with a fresh database volume. The setup generates a random local database password from [.env.example](.env.example) and preserves an existing .env.
+The source repository is public. Run once with a fresh database volume. The setup generates a random local database password from [.env.example](.env.example) and preserves an existing .env.
 
 ```powershell
 git clone https://github.com/SpMonish84/MOTORVERSE.git
@@ -100,4 +100,7 @@ npm.cmd --prefix frontend run build
 - **Security** — Keep services on loopback. Public writes are limited to stateless comparison and preview requests. [Security plan](docs/SECURITY.md) and [known issues](docs/KNOWN_ISSUES.md) cover the work required before public access.
 - **Performance** — Targets include API p95 below 300 ms and LCP at or below 2.5 s. [Local measurements](docs/PERFORMANCE.md) cover a small catalogue. Production performance remains unverified.
 - **Roadmap** — Review sources and asset rights, build the responsive catalogue, then add configurators and authenticated workflows. See [milestones](docs/ROADMAP.md) and [progress](docs/PROGRESS.md).
-- **Attribution** — See the [rights register](docs/ASSETS.md) and [asset manifest](docs/ASSET_MANIFEST.csv). No manufacturer imagery or models are bundled.
+- **Attribution** — See the [rights register](docs/ASSETS.md) and [asset manifest](docs/ASSET_MANIFEST.csv). Includes editorial photos and concept artwork. No manufacturer campaign assets or 3D models.
+
+## Homepage review
+The hero, split discovery, featured rail, engineering panels, two-image studio, race series, comparison and garage work without WebGL. Category imagery is separate from vehicle evidence. See [production browser checks](docs/TESTING.md). Production builds use MOTORVERSE_API_ORIGIN if set or expect same-origin routing. Set MOTORVERSE_SITE_ORIGIN only for an approved canonical website.

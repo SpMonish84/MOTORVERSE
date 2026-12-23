@@ -7,3 +7,6 @@ Use CSS and IntersectionObserver first. Default visible without JS. Standard eas
 - Reduced motion removes transforms, masks, parallax, interpolation and smooth scroll. Disable costly effects on slow frames, disconnect observers on unmount. Add GSAP or Motion only for proven unmet sequencing needs.
 
 _MOTORVERSE / Foundation_
+
+## Homepage implementation
+Hero uses a nine-second CSS progress animation, crossfades, masked heading entrance, arrow keys and horizontal touch gestures. Visibility and intersection pause the clock. Manual navigation pauses rotation. Reduced motion starts paused and uses discrete changes on explicit resume. Motion handles editorial image changes. useReveals dynamically imports GSAP and ScrollTrigger for headings and 24px engineering plate travel. Cleanup reverts triggers on unmount.

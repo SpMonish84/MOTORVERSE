@@ -1,11 +1,11 @@
 # Rights register
-No files acquired or cleared. References for conceptual review only include [Porsche](https://www.porsche.com/), [Ducati](https://www.ducati.com/), [F1](https://www.formula1.com/) and [Linear](https://linear.app/). Explore product-first hierarchy and compact race navigation with independent layouts. No source reuse.
+See the homepage inventory below. References for conceptual review only include [Porsche](https://www.porsche.com/), [Ducati](https://www.ducati.com/), [F1](https://www.formula1.com/) and [Linear](https://linear.app/). Explore product-first hierarchy and compact race navigation with independent layouts. No source reuse.
 
 |Planned ID|Required evidence|Status|
 |---|---|---|
 |CAR01, BIKE01|original GLB source, artist grant, node map and posters|blocked|
-|HOME, TRACK, GALLERY|original or generated stills and provenance|pending|
-|FONT, ICON|package license, version and notices|pending|
+|HOME, TRACK, GALLERY|original or generated stills and provenance|homepage complete, galleries pending|
+|FONT, ICON|package license, version and notices|OFL notices in public/fonts and original brand icon|
 
 Before inclusion split into one row per file with local path, SHA256, creator, source URL or generation record, date, license version, redistribution/modification rights, modifications, attribution location and reviewer. Reject ambiguous rights, marks and unverified real specs. Validate paint, finish and wheel/component nodes, two environments, legal redistribution of derivatives and equivalent rendered fallback combinations before exposing options.
 
@@ -18,3 +18,29 @@ Require separate paint or fairing material, individual wheel pivots, fixed brake
 
 ## Specification provenance
 Checked 2026-12-23. [Porsche launch article](https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html) supports 386 kW, 296 km/h and 3.2 s. Model year remains unknown. [Ducati EU MY25 base V4](https://media.ducati.com/dam/MY25_Panigale_V4_EU_UC662332.pdf) supports 158.9 kW, 1103 cm³, 14:1 and V4. [BMW Italy MY25](https://www.press.bmwgroup.com/italy/article/attachment/T0448265IT/630648) supports 154 kW for S 1000 RR. All three are partial. The other 37 names and category placements come from the requested demo catalogue. Check market, variant, model year, homologation, test conditions and every missing metric before upgrading status. Test eligibility and road flags are simulation policy, not jurisdictional advice.
+
+## Prompt 04 • Homepage editorial assets
+
+Paths relative to frontend/public/images. The first eleven rows are local WebP conversions from the linked individual Unsplash pages, each marked free under the [Unsplash Licence](https://unsplash.com/license) when checked on 2026-12-23. Attribution is optional and provided here. Use as integrated website editorial context only. No endorsement or trademark rights implied. These category images do not establish model identity. Vehicle-specific manifest requirements remain open.
+
+| File | Creator and source | Pixels | Bytes | Use |
+|---|---|---|---:|---|
+| motorcycles/apex.webp | [Oskar Kadaksoo](https://unsplash.com/photos/man-riding-sports-bike-near-tires--y5BFKWDvkY) | 1600×1067 | 193024 | Bike discovery and racing |
+| motorcycles/street.webp | [karthegan Padmanaban](https://unsplash.com/photos/black-and-white-sports-bike-JNrqiBkxQ7Q) | 1067×1600 | 178982 | Suspension |
+| cars/twilight.webp | [m shots](https://unsplash.com/photos/a-dark-porsche-sports-car-parked-at-sunset-4bP1RE8c7YQ) | 1067×1600 | 119286 | Lightweight materials |
+| cars/road.webp | [KC Shum](https://unsplash.com/photos/a-dark-sports-car-parked-on-a-road-at-sunset-Dozbm3myUmc) | 1600×1200 | 244730 | Car discovery |
+| engineering/brakes.webp | [Ronnzy Moto](https://unsplash.com/photos/close-up-of-a-motorcycles-front-brake-system-8ZAzxp8mT4g) | 1067×1600 | 287136 | Braking |
+| motorsport/formula.webp | [Talon-Kai Honeyman](https://unsplash.com/photos/formula-1-race-car-speeds-around-a-track-9mPO2Rf3ryg) | 1600×900 | 229756 | Single-seater racing |
+| motorsport/circuit.webp | [Jo Raymaekers](https://unsplash.com/photos/an-aerial-view-of-a-race-track-with-cars-on-it-uvNm--huV48) | 1600×1067 | 365556 | Endurance circuit |
+| garage/studio.webp | [Georgi Kalaydzhiev](https://unsplash.com/photos/a-dark-luxury-car-parked-in-a-dimly-lit-garage-ST8HqA1VcZA) | 1600×1067 | 74660 | Garage |
+| cars/electric.webp | [Jack White](https://unsplash.com/photos/white-electric-car-driving-on-a-dark-city-street-15VnE6i7XNY) | 1067×1600 | 73088 | Electric performance |
+| motorsport/rider.webp | [Muyenda Burnett](https://unsplash.com/photos/motorcycle-racer-leaning-on-track-FXzxbQo-7Gg) | 1280×1600 | 226462 | Motorcycle racing |
+| engineering/engine.webp | [Tim Bernhard](https://unsplash.com/photos/a-close-up-of-the-engine-of-a-car-nJl34obC1HM) | 1067×1600 | 250850 | Engine |
+| hero/scarlet.webp | MOTORVERSE original AI concept | 1774×887 | 90584 | Sports car hero and studio |
+| hero/rider.webp | MOTORVERSE original AI concept | 1774×887 | 98580 | Superbike hero and studio |
+| hero/tunnel.webp | MOTORVERSE original AI concept | 1774×887 | 99558 | Hypercar hero and aero |
+| backgrounds/opengraph-image.jpg | Scarlet derivative | 1200×630 | 70258 | Social preview |
+
+The last four are generated concept artwork made for this project with OpenAI image generation, with no external source URL or third-party attribution requirement. No claim of exclusive rights. The geometric wordmark, M icon and 180px Apple icon are project artwork. Space Grotesk, Inter and JetBrains Mono are self-hosted through Fontsource variable packages under SIL OFL 1.1. Retain each package licence. No GLB, manufacturer campaign creative or race timing data added.
+
+The mobile variants hero/scarlet-mobile.webp (34,098 bytes), hero/rider-mobile.webp (37,750 bytes) and hero/tunnel-mobile.webp (35,432 bytes) are 1050 × 525 derivatives of the corresponding generated artwork. See [SHA-256 inventory](homepage.sha256). All local conversions omit source EXIF. The homepage uses the road and racing photography as category context only.

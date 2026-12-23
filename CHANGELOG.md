@@ -19,3 +19,11 @@
 
 - Created the private SpMonish84/MOTORVERSE repository and preserved both local checkpoints. Documented the ongoing review, push and CI process.
 - Extended ignore rules and reviewed current files and historical blobs for credentials and generated content. Local lint, type checks, migration consistency, tests and frontend production build passed. Starlette still warns about the TestClient dependency.
+
+### 2026-12-23 • Cinematic homepage
+- Added custom SVG branding, responsive navigation, three concept heroes and eleven credited photographs.
+- Connected typed catalogue search, evidence details, featured browsing and two-machine comparison. Garage bookmarks stay in the browser. Studio and racing previews work without WebGL.
+- Corrected car framing on portrait and laptop screens. Added mobile WebP sources, keyboard and touch checks, reduced motion and API retry tests.
+- Confirmed the repository was already public. The application remains local. No backend schema changes.
+
+Validation for Prompt 04 passed five Chrome tests, 37 backend tests and the frontend production build. Final local Lighthouse performance was 92 mobile and 100 desktop. Mobile total blocking time remains a follow-up.

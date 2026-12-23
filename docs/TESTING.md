@@ -29,3 +29,12 @@ _MOTORVERSE / Foundation_
 
 ## Database isolation
 Run the commands at the top with local Compose running. The test role needs CREATEDB. Pytest creates a unique mv_test_<uuid> database, upgrades, checks table creation, downgrades to base, verifies removal, upgrades again and seeds. It drops only that temporary database after sessions close. Never run downgrade against the main database. The development seed command from backend is .\.venv\Scripts\python.exe -m app.seed --development. It inserts missing fixtures in one transaction and skips existing vehicle slugs.
+
+## Production browser checks
+Start the seeded FastAPI service. In frontend with Google Chrome installed run
+```powershell
+$env:MOTORVERSE_API_ORIGIN="http://127.0.0.1:8000"
+npm.cmd run build
+npm.cmd run start -- -p 3100
+```
+In a second frontend terminal run npm.cmd test. Playwright uses Chrome with WebGL disabled for the responsive and accessibility pass. Screenshots remain under .cache/review at the root. Run npx.cmd --no-install lighthouse http://127.0.0.1:3100/ --chrome-flags=--headless=new --output=json --output-path=../.cache/review/mobile.json and repeat with --preset=desktop and desktop.json. Browser tests require the seeded local API.

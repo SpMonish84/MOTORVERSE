@@ -12,7 +12,7 @@ Use frontend and backend as package roots. Read docs/DECISIONS.md before depende
 
 ## Permanent GitHub workflow
 
-The owner authorizes routine pushes after every development prompt that changes MOTORVERSE. This supersedes earlier no-push instructions. Verify the authenticated account is SpMonish84, origin is https://github.com/SpMonish84/MOTORVERSE.git and visibility is private before publishing. Keep main as default. No change to visibility without separate approval.
+The owner authorizes routine pushes after every development prompt that changes MOTORVERSE. This supersedes earlier no-push instructions. Verify the authenticated account is SpMonish84, origin is https://github.com/SpMonish84/MOTORVERSE.git and visibility is public before publishing. Keep main as default and the repository public. Publish reviewed source only. Do not deploy without separate approval.
 
 1. Complete the implementation. Inspect all modified files and preserve unrelated changes. Run relevant tests, lint, type checks and builds. Fix recoverable failures and rerun checks.
 2. Update affected documentation, docs/PROGRESS.md, docs/KNOWN_ISSUES.md and CHANGELOG.md with actual results, dates and limitations.

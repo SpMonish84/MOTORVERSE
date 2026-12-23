@@ -18,3 +18,6 @@ Self-host licensed WOFF2 subsets. Space Grotesk headings clamp 40–112px with 1
 Catalog uses persistent URL filters, mobile disclosure and result count. Detail uses thumbnail buttons and descriptive alternatives. Compare via semantic table with sticky row names and contained scrolling. Mark differences in text. Show kW, Nm, kg and km/h, missing as unavailable, separate battery from displacement and wet from dry mass. Builder pairs stage with right rail, stacked below tablet. Include keyboard camera controls and live price. Forms use explicit labels, inline errors and focus summary. Confirm booking with zone, dealer and simulation notice. Admin tables collapse to labeled rows.
 
 _MOTORVERSE / Foundation_
+
+## Homepage implementation
+The slanted M and custom letter paths have light and dark variants. Space Grotesk, Inter and JetBrains Mono load locally via Fontsource variable CSS with unicode ranges. Masks preserve vehicle framing below the headline on narrow screens. Header tools collapse below 951px. Native modal navigation retains focus and scroll. The light studio and alternating machine sheets separate category photography from named records without matching photos.
