@@ -1,0 +1,1314 @@
+[
+  {
+    "slug": "yamaha-r15-v1",
+    "family": "R15",
+    "generation": "V1",
+    "year": 2008,
+    "market": "India",
+    "source": "https://global.yamaha-motor.com/news/2011/0907/yzf-r15.html",
+    "story": "The original Indian R15 brought a liquid-cooled, injected supersport to the 150 class. Yamaha dates its introduction to 2008.",
+    "metrics": {
+      "cooling": "Liquid",
+      "fuel_delivery": "Injection"
+    },
+    "photos": [
+      "r15"
+    ],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production"
+  },
+  {
+    "slug": "yamaha-r15-v2",
+    "family": "R15",
+    "generation": "V2",
+    "year": 2011,
+    "market": "India",
+    "source": "https://global.yamaha-motor.com/news/2011/0907/yzf-r15.html",
+    "story": "Released in September 2011 as the 2012 model. Revised ECU settings, a longer aluminium swingarm and a radial rear tyre changed the chassis package.",
+    "metrics": {
+      "cooling": "Liquid",
+      "fuel_delivery": "Injection",
+      "tyres": "Radial rear"
+    },
+    "photos": [
+      "r15v2",
+      "r15blue"
+    ],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "launch": "\u20b91,07,000 \u00b7 launch MSRP"
+  },
+  {
+    "slug": "yamaha-r15-id-2014",
+    "family": "R15",
+    "generation": "2014 Indonesia",
+    "year": 2014,
+    "market": "Indonesia",
+    "source": "https://global.yamaha-motor.com/news/2014/0416/yzf-r15.html",
+    "story": "The R15 reached Indonesia before the introduction of the variable-valve successor.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production"
+  },
+  {
+    "slug": "yamaha-r15-id-2017",
+    "family": "R15",
+    "generation": "VVA Indonesia",
+    "year": 2017,
+    "market": "Indonesia",
+    "source": "https://global.yamaha-motor.com/jp/news/2017/0331/yzf-r15.html",
+    "story": "Yamaha paired a variable-valve engine with an inverted fork and twin LED lights for Indonesia.",
+    "metrics": {
+      "displacement_cc": 155,
+      "vva": "Equipped",
+      "cooling": "Liquid",
+      "front_suspension": "Inverted fork"
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production"
+  },
+  {
+    "slug": "yamaha-r15-v3",
+    "family": "R15",
+    "generation": "V3",
+    "year": 2018,
+    "market": "India",
+    "source": "https://www.autocarindia.com/bike-news/yamaha-yzf-r15-v30-407353",
+    "story": "The Indian V3 introduced a larger four-valve engine. This launch reference is separate from the later single-seat variant.",
+    "metrics": {
+      "displacement_cc": 155,
+      "cooling": "Liquid",
+      "fuel_delivery": "Injection",
+      "compression_ratio": 11.6,
+      "gears": 6,
+      "engine_configuration": "SOHC \u00b7 4 valves"
+    },
+    "photos": [
+      "r15v3"
+    ],
+    "editions": [
+      {
+        "name": "Movistar MotoGP",
+        "colour": "Yamaha Racing Blue",
+        "year": 2018,
+        "source": "https://www.autocarindia.com/bike-news-amp/2018-yamaha-r15-version-30-motogp-edition-launched-409371",
+        "id": "yamaha-r15-v3-2018-movistar-motogp"
+      }
+    ],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": true,
+    "launch": "\u20b91,25,000 \u00b7 launch report",
+    "intro": "https://global.yamaha-motor.com/news/2019/0402/yzfr15-imark.html"
+  },
+  {
+    "slug": "yamaha-r15s-v3",
+    "family": "R15",
+    "generation": "R15S V3",
+    "year": 2021,
+    "market": "India",
+    "source": "https://www.autocarpro.in/news-national/yamaha-launches-new-singleseat-yzfr15s-v30-at-rs-157-600-80472?amp=1",
+    "story": "The R15S retained the V3 platform with a continuous seat and sold alongside the new V4.",
+    "metrics": {
+      "displacement_cc": 155,
+      "torque_nm": 14.1,
+      "power_ps": 18.6,
+      "cooling": "Liquid",
+      "engine_configuration": "SOHC \u00b7 4 valves"
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": true,
+    "launch": "\u20b91,57,600 \u00b7 Delhi launch",
+    "colours": [
+      "Yamaha Racing Blue"
+    ]
+  },
+  {
+    "slug": "yamaha-r15-v4",
+    "family": "R15",
+    "generation": "V4",
+    "year": 2021,
+    "market": "India",
+    "source": "https://www.yamaha-motor-india.com/theme/v4/pdfs/brochure/r15.pdf?v=60#page=1",
+    "story": "The Indian V4 introduced an inverted fork. Figures here refer to Yamaha\u2019s later 2025 brochure, not every launch specification.",
+    "metrics": {
+      "displacement_cc": 155,
+      "bore_mm": 58,
+      "stroke_mm": 58.7,
+      "power_kw": 13.5,
+      "torque_nm": 14.2,
+      "compression_ratio": 11.6,
+      "engine_configuration": "SOHC \u00b7 4 valves",
+      "cooling": "Liquid",
+      "fuel_delivery": "Injection",
+      "gears": 6,
+      "clutch": "Wet multi-disc",
+      "front_suspension": "Inverted fork",
+      "rear_suspension": "Linked Monocross",
+      "front_brakes": "282 mm disc",
+      "rear_brakes": "220 mm disc",
+      "abs": "Dual channel",
+      "tyres": "100/80-17 \u00b7 140/70 R17",
+      "length_mm": 1990,
+      "width_mm": 725,
+      "height_mm": 1135,
+      "wheelbase_mm": 1325,
+      "seat_height_mm": 815,
+      "clearance_mm": 170,
+      "kerb_kg": 141,
+      "tank_l": 11,
+      "vva": "Equipped",
+      "traction_control": "Equipped",
+      "connectivity": "Y-Connect",
+      "modes": "Track / Street"
+    },
+    "photos": [
+      "r15v4"
+    ],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "intro": "https://global.yamaha-motor.com/jp/news/2021/0922/yzf-r15.html",
+    "sheetYear": 2025,
+    "colours": [
+      "Dark Knight",
+      "Racing Blue",
+      "Matte Pearl White",
+      "Intensity White"
+    ]
+  },
+  {
+    "slug": "yamaha-r15m",
+    "family": "R15",
+    "generation": "R15M",
+    "year": 2021,
+    "market": "India",
+    "source": "https://www.yamaha-motor-india.com/theme/v4/pdfs/brochure/r15.pdf?v=60#page=1",
+    "story": "The M variant adds a standard upshift quickshifter in this brochure. The later TFT console is documented separately from its original launch.",
+    "metrics": {
+      "displacement_cc": 155,
+      "bore_mm": 58,
+      "stroke_mm": 58.7,
+      "power_kw": 13.5,
+      "torque_nm": 14.2,
+      "compression_ratio": 11.6,
+      "engine_configuration": "SOHC \u00b7 4 valves",
+      "cooling": "Liquid",
+      "fuel_delivery": "Injection",
+      "gears": 6,
+      "clutch": "Wet multi-disc",
+      "front_suspension": "Inverted fork",
+      "rear_suspension": "Linked Monocross",
+      "front_brakes": "282 mm disc",
+      "rear_brakes": "220 mm disc",
+      "abs": "Dual channel",
+      "tyres": "100/80-17 \u00b7 140/70 R17",
+      "length_mm": 1990,
+      "width_mm": 725,
+      "height_mm": 1135,
+      "wheelbase_mm": 1325,
+      "seat_height_mm": 815,
+      "clearance_mm": 170,
+      "kerb_kg": 141,
+      "tank_l": 11,
+      "vva": "Equipped",
+      "traction_control": "Equipped",
+      "connectivity": "Y-Connect",
+      "modes": "Track / Street",
+      "quickshifter": "Standard \u00b7 upshift",
+      "instrumentation": "Colour TFT"
+    },
+    "photos": [],
+    "editions": [
+      {
+        "name": "Monster Energy Yamaha MotoGP",
+        "colour": "Team graphics",
+        "year": 2025,
+        "source": "https://www.yamaha-motor-india.com/theme/v4/pdfs/brochure/r15.pdf?v=60#page=1",
+        "id": "yamaha-r15m-2025-monster-energy-yamaha-motogp"
+      },
+      {
+        "name": "World GP 60th Anniversary",
+        "colour": "Anniversary livery",
+        "year": 2022,
+        "source": "https://www.moneycontrol.com/news/technology/auto/india-yamaha-motor-launches-anniversary-edition-of-yzf-r15m-at-rs-1-88-lakh-8345051.html",
+        "id": "yamaha-r15m-2022-world-gp-60th-anniversary"
+      }
+    ],
+    "status": "Historical",
+    "classification": "Production",
+    "intro": "https://global.yamaha-motor.com/jp/news/2021/0922/yzf-r15.html",
+    "sheetYear": 2025,
+    "colours": [
+      "Metallic Grey",
+      "Icon Performance",
+      "Carbon Fibre Pattern"
+    ]
+  },
+  {
+    "slug": "yamaha-r15-jp-2023",
+    "family": "R15",
+    "generation": "ABS Japan",
+    "year": 2023,
+    "market": "Japan",
+    "source": "https://global.yamaha-motor.com/jp/news/2023/0921/yzf-r15.html",
+    "story": "Japanese introduction with variable inlet valve timing and liquid cooling.",
+    "metrics": {
+      "displacement_cc": 155,
+      "engine_configuration": "SOHC \u00b7 4 valves",
+      "cooling": "Liquid",
+      "vva": "Equipped",
+      "abs": "Equipped"
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production"
+  },
+  {
+    "slug": "yamaha-r125-jp-2023",
+    "family": "R125",
+    "generation": "ABS Japan",
+    "year": 2023,
+    "market": "Japan",
+    "source": "https://global.yamaha-motor.com/jp/news/2023/0921/yzf-r15.html",
+    "story": "Japanese introduction with variable inlet valve timing and liquid cooling.",
+    "metrics": {
+      "displacement_cc": 124,
+      "engine_configuration": "SOHC \u00b7 4 valves",
+      "cooling": "Liquid",
+      "vva": "Equipped",
+      "abs": "Equipped"
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production"
+  },
+  {
+    "slug": "yamaha-r25-2014",
+    "family": "R25",
+    "generation": "First release",
+    "year": 2014,
+    "market": "Indonesia",
+    "source": "https://global.yamaha-motor.com/jp/news/2014/0520/yzf-r25.html",
+    "story": "A new twin-cylinder sports model for Indonesia. The 250 designation describes the class.",
+    "metrics": {
+      "cylinders": 2
+    },
+    "photos": [
+      "r25"
+    ],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production"
+  },
+  {
+    "slug": "yamaha-r25-jp-2016",
+    "family": "R25",
+    "generation": "Japan 2016",
+    "year": 2016,
+    "market": "Japan",
+    "source": "https://global.yamaha-motor.com/jp/news/2016/0609/yzf-r25-movistar.html",
+    "story": "The Japanese MotoGP edition celebrated Yamaha\u2019s triple crown.",
+    "metrics": {
+      "displacement_cc": 249,
+      "cylinders": 2,
+      "cooling": "Liquid"
+    },
+    "photos": [],
+    "editions": [
+      {
+        "name": "Movistar Yamaha MotoGP",
+        "colour": "Team graphics",
+        "year": 2016,
+        "source": "https://global.yamaha-motor.com/jp/news/2016/0609/yzf-r25-movistar.html",
+        "id": "yamaha-r25-jp-2016-2016-movistar-yamaha-motogp"
+      }
+    ],
+    "status": "Historical",
+    "classification": "Production"
+  },
+  {
+    "slug": "yamaha-r25-2019",
+    "family": "R25",
+    "generation": "R25 2019",
+    "year": 2019,
+    "market": "Indonesia",
+    "source": "https://global.yamaha-motor.com/news/2018/1015/yzf-r3-r25.html",
+    "story": "A redesigned fairing and revised front end marked the 2019 update.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production"
+  },
+  {
+    "slug": "yamaha-r25-abs-2019",
+    "family": "R25",
+    "generation": "R25 ABS 2019",
+    "year": 2019,
+    "market": "Indonesia",
+    "source": "https://global.yamaha-motor.com/news/2018/1015/yzf-r3-r25.html",
+    "story": "A redesigned fairing and revised front end marked the 2019 update.",
+    "metrics": {
+      "abs": "Equipped"
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production"
+  },
+  {
+    "slug": "yamaha-r3-2019",
+    "family": "R3",
+    "generation": "R3 2019",
+    "year": 2019,
+    "market": "USA",
+    "source": "https://global.yamaha-motor.com/news/2018/1015/yzf-r3-r25.html",
+    "story": "A redesigned fairing and revised front end marked the 2019 update.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production"
+  },
+  {
+    "slug": "yamaha-r3-2015",
+    "family": "R3",
+    "generation": "First release",
+    "year": 2015,
+    "market": "Global",
+    "source": "https://global.yamaha-motor.com/news/2014/1017/yzf-r3.html",
+    "story": "Yamaha developed the R3 from the R25 platform for a wider international audience.",
+    "metrics": {},
+    "photos": [
+      "r3"
+    ],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production"
+  },
+  {
+    "slug": "yamaha-r3-jp-2019",
+    "family": "R3",
+    "generation": "ABS Japan 2019",
+    "year": 2019,
+    "market": "Japan",
+    "source": "https://global.yamaha-motor.com/jp/news/2019/0905/r3r25.html",
+    "story": "The road model also received factory MotoGP team graphics.",
+    "metrics": {
+      "displacement_cc": 320,
+      "cylinders": 2,
+      "abs": "Equipped"
+    },
+    "photos": [],
+    "editions": [
+      {
+        "name": "Monster Energy Yamaha MotoGP",
+        "colour": "Team graphics",
+        "year": 2019,
+        "source": "https://global.yamaha-motor.com/jp/news/2019/0905/r3r25.html",
+        "id": "yamaha-r3-jp-2019-2019-monster-energy-yamaha-motogp"
+      }
+    ],
+    "status": "Historical",
+    "classification": "Production"
+  },
+  {
+    "slug": "yamaha-r3-jp-2025",
+    "family": "R3",
+    "generation": "ABS Japan 2025",
+    "year": 2025,
+    "market": "Japan",
+    "source": "https://global.yamaha-motor.com/jp/news/2025/0318/yzf-r3.html",
+    "story": "The redesign brought an assist and slipper clutch and connected instruments.",
+    "metrics": {
+      "displacement_cc": 320,
+      "abs": "Equipped",
+      "clutch": "Assist and slipper"
+    },
+    "photos": [],
+    "editions": [
+      {
+        "name": "70th Anniversary",
+        "colour": "White / red",
+        "year": 2026,
+        "source": "https://global.yamaha-motor.com/jp/news/2026/0115/yzf70th.html",
+        "id": "yamaha-r3-jp-2025-2026-70th-anniversary"
+      }
+    ],
+    "status": "Recent release",
+    "classification": "Production"
+  },
+  {
+    "slug": "yamaha-r25-jp-2019",
+    "family": "R25",
+    "generation": "ABS Japan 2019",
+    "year": 2019,
+    "market": "Japan",
+    "source": "https://global.yamaha-motor.com/jp/news/2019/0905/r3r25.html",
+    "story": "The road model also received factory MotoGP team graphics.",
+    "metrics": {
+      "displacement_cc": 249,
+      "cylinders": 2,
+      "abs": "Equipped"
+    },
+    "photos": [],
+    "editions": [
+      {
+        "name": "Monster Energy Yamaha MotoGP",
+        "colour": "Team graphics",
+        "year": 2019,
+        "source": "https://global.yamaha-motor.com/jp/news/2019/0905/r3r25.html",
+        "id": "yamaha-r25-jp-2019-2019-monster-energy-yamaha-motogp"
+      }
+    ],
+    "status": "Historical",
+    "classification": "Production"
+  },
+  {
+    "slug": "yamaha-r25-jp-2025",
+    "family": "R25",
+    "generation": "ABS Japan 2025",
+    "year": 2025,
+    "market": "Japan",
+    "source": "https://global.yamaha-motor.com/jp/news/2025/0318/yzf-r3.html",
+    "story": "The redesign brought an assist and slipper clutch and connected instruments.",
+    "metrics": {
+      "displacement_cc": 249,
+      "abs": "Equipped",
+      "clutch": "Assist and slipper"
+    },
+    "photos": [],
+    "editions": [
+      {
+        "name": "70th Anniversary",
+        "colour": "White / red",
+        "year": 2026,
+        "source": "https://global.yamaha-motor.com/jp/news/2026/0115/yzf70th.html",
+        "id": "yamaha-r25-jp-2025-2026-70th-anniversary"
+      }
+    ],
+    "status": "Recent release",
+    "classification": "Production"
+  },
+  {
+    "slug": "yamaha-r25-jp-2022",
+    "family": "R25",
+    "generation": "ABS Japan 2022",
+    "year": 2022,
+    "market": "Japan",
+    "source": "https://global.yamaha-motor.com/jp/news/2022/0422/yzf-r25.html",
+    "story": "The Japanese update included an anniversary design inspired by Yamaha\u2019s YZR500.",
+    "metrics": {
+      "abs": "Equipped"
+    },
+    "photos": [],
+    "editions": [
+      {
+        "name": "WGP 60th Anniversary",
+        "colour": "Heritage graphics",
+        "year": 2022,
+        "source": "https://global.yamaha-motor.com/jp/news/2022/0422/yzf-r25.html",
+        "id": "yamaha-r25-jp-2022-2022-wgp-60th-anniversary"
+      }
+    ],
+    "status": "Historical",
+    "classification": "Production"
+  },
+  {
+    "slug": "yamaha-r15s-2015",
+    "family": "R15",
+    "generation": "R15S 2015",
+    "year": 2015,
+    "market": "India",
+    "source": "https://www.autocarindia.com/bike-news-amp/yamaha-yzf-r15-s-397554",
+    "story": "Single-seat R15 S carries forward the V2 exhaust.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": true
+  },
+  {
+    "slug": "yamaha-r125-2008",
+    "family": "R125",
+    "generation": "R125 2008",
+    "year": 2008,
+    "market": "UK",
+    "source": "https://www.bennetts.co.uk/bikesocial/reviews/bikes/yamaha/yzf-r125-2008-review-used-price-spec",
+    "story": "Original UK learner sports model.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": true
+  },
+  {
+    "slug": "yamaha-r125-2019",
+    "family": "R125",
+    "generation": "R125 2019",
+    "year": 2019,
+    "market": "UK",
+    "source": "https://www.bennetts.co.uk/bikesocial/reviews/bikes/yamaha/yzf-r125-2008-review-used-price-spec",
+    "story": "Variable valve actuation arrived with this redesign.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": true
+  },
+  {
+    "slug": "yamaha-r125-2023",
+    "family": "R125",
+    "generation": "R125 2023",
+    "year": 2023,
+    "market": "UK",
+    "source": "https://www.bennetts.co.uk/bikesocial/reviews/bikes/yamaha/r125-2023-review",
+    "story": "Updated cockpit and styling.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r6-1999",
+    "family": "R6",
+    "generation": "R6 1999",
+    "year": 1999,
+    "market": "Global",
+    "source": "https://global.yamaha-motor.com/news/1998/0826/yzf-r6.html",
+    "story": "High-revving inline four with a 169 kg dry weight and 1380 mm wheelbase.",
+    "metrics": {
+      "displacement_cc": 600,
+      "torque_nm": 68.1
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r6-2003",
+    "family": "R6",
+    "generation": "R6 2003",
+    "year": 2003,
+    "market": "Global",
+    "source": "https://www.bennetts.co.uk/bikesocial/reviews/bikes/yamaha/yzf-r6-2003-used-review",
+    "story": "Fuel injection replaces carburettors.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": true
+  },
+  {
+    "slug": "yamaha-r6-2006",
+    "family": "R6",
+    "generation": "R6 2006",
+    "year": 2006,
+    "market": "Global",
+    "source": "https://global.yamaha-motor.com/news/2005/0929/yzf-r6.html",
+    "story": "Electronic throttle control arrives.",
+    "metrics": {
+      "displacement_cc": 599,
+      "power_kw": 93.4,
+      "torque_nm": 66
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r6-2008",
+    "family": "R6",
+    "generation": "R6 2008",
+    "year": 2008,
+    "market": "Global",
+    "source": "https://global.yamaha-motor.com/news/2007/1024/tms-08.html",
+    "story": "Variable intake and magnesium rear frame.",
+    "metrics": {
+      "displacement_cc": 599,
+      "power_kw": 94.9
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r6s-2009",
+    "family": "R6",
+    "generation": "R6S 2009",
+    "year": 2009,
+    "market": "USA",
+    "source": "https://www.mbike.com/yamaha/yzf-r6s/2009",
+    "story": "Parallel R6S offering, documented in an independent catalogue.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": true
+  },
+  {
+    "slug": "yamaha-r6-2017",
+    "family": "R6",
+    "generation": "R6 2017",
+    "year": 2017,
+    "market": "USA",
+    "source": "https://global.yamaha-motor.com/news/2016/1014/yzf-r6.html",
+    "story": "Revised bodywork and 17 litre tank.",
+    "metrics": {
+      "displacement_cc": 599
+    },
+    "photos": [
+      "r6"
+    ],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r6-race-2022",
+    "family": "R6",
+    "generation": "R6 RACE 2022",
+    "year": 2022,
+    "market": "Europe",
+    "source": "https://www.yamaha-motor.eu/gb/en/news/2021/yamaha-announce-two-track-only-r6-models-for-2022--r6-race-and-r/",
+    "story": "Circuit-only R6 RACE.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Track",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r6-gytr-2022",
+    "family": "R6",
+    "generation": "R6 GYTR 2022",
+    "year": 2022,
+    "market": "Europe",
+    "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2022/YZF600R6RGYTR/Factsheets/2022-YZF600R6RGYTR_en.pdf#page=1",
+    "story": "GYTR circuit equipment, 850 mm seat and 17 litre tank.",
+    "metrics": {
+      "displacement_cc": 599,
+      "torque_nm": 61.7
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Track",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r7-1999",
+    "family": "R7",
+    "generation": "R7 1999",
+    "year": 1999,
+    "market": "Global",
+    "source": "https://global.yamaha-motor.com/showroom/cp/collection/yzf-r7_ow02/",
+    "story": "OW02 inline four homologation model.",
+    "metrics": {
+      "displacement_cc": 749,
+      "power_kw": 78,
+      "torque_nm": 72.6
+    },
+    "photos": [
+      "ow02"
+    ],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r7-2022",
+    "family": "R7",
+    "generation": "R7 2022",
+    "year": 2022,
+    "market": "Japan",
+    "source": "https://global.yamaha-motor.com/jp/news/2021/1216/yzf-r7.html",
+    "story": "CP2 parallel twin with ABS.",
+    "metrics": {
+      "displacement_cc": 688
+    },
+    "photos": [],
+    "editions": [
+      {
+        "name": "WGP 60th Anniversary",
+        "colour": "Anniversary graphics",
+        "year": 2022,
+        "source": "https://global.yamaha-motor.com/jp/news/2021/1216/yzf-r7.html",
+        "id": "yamaha-r7-2022-2022-wgp-60th-anniversary"
+      }
+    ],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r7-2026",
+    "family": "R7",
+    "generation": "R7 2026",
+    "year": 2026,
+    "market": "Japan",
+    "source": "https://global.yamaha-motor.com/jp/news/2026/0409/yzf.html",
+    "story": "Updated parallel twin.",
+    "metrics": {
+      "displacement_cc": 688
+    },
+    "photos": [],
+    "editions": [
+      {
+        "name": "70th Anniversary",
+        "colour": "White / red",
+        "year": 2026,
+        "source": "https://global.yamaha-motor.com/jp/news/2026/0115/yzf70th.html",
+        "id": "yamaha-r7-2026-2026-70th-anniversary"
+      }
+    ],
+    "status": "Recent release",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r9-2025",
+    "family": "R9",
+    "generation": "R9 2025",
+    "year": 2025,
+    "market": "Japan",
+    "source": "https://global.yamaha-motor.com/jp/news/2025/1009/yzf-r9.html",
+    "story": "Triple with aluminium frame and cruise control.",
+    "metrics": {
+      "displacement_cc": 888
+    },
+    "photos": [
+      "r9"
+    ],
+    "editions": [
+      {
+        "name": "70th Anniversary",
+        "colour": "White / red",
+        "year": 2026,
+        "source": "https://global.yamaha-motor.com/jp/news/2026/0115/yzf70th.html",
+        "id": "yamaha-r9-2025-2026-70th-anniversary"
+      }
+    ],
+    "status": "Recent release",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r1-1998",
+    "family": "R1",
+    "generation": "R1 1998",
+    "year": 1998,
+    "market": "Global",
+    "source": "https://global.yamaha-motor.com/showroom/cp/collection/yzf-r1/",
+    "story": "Liquid-cooled inline four.",
+    "metrics": {
+      "displacement_cc": 998,
+      "power_kw": 110.3,
+      "torque_nm": 108.3
+    },
+    "photos": [
+      "r1"
+    ],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r1-2000",
+    "family": "R1",
+    "generation": "R1 2000",
+    "year": 2000,
+    "market": "Global",
+    "source": "https://global.yamaha-motor.com/jp/race/2014suzuka8h/yzf-r1/",
+    "story": "Lighter materials refine the original package.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r1-2002",
+    "family": "R1",
+    "generation": "R1 2002",
+    "year": 2002,
+    "market": "Global",
+    "source": "https://global.yamaha-motor.com/jp/race/2014suzuka8h/yzf-r1/",
+    "story": "Fuel injection marks the next step.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r1-2004",
+    "family": "R1",
+    "generation": "R1 2004",
+    "year": 2004,
+    "market": "Europe",
+    "source": "https://global.yamaha-motor.com/news/2003/1022/tms-03.html",
+    "story": "Output excludes ram-air boost.",
+    "metrics": {
+      "power_kw": 126.4
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r1-sp-2006",
+    "family": "R1",
+    "generation": "R1 SP 2006",
+    "year": 2006,
+    "market": "Europe",
+    "source": "https://www.bennetts.co.uk/bikesocial/news-and-views/features/bikes/history-of-the-yamaha-yzf-r1",
+    "story": "Specialist SP derivative.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": true
+  },
+  {
+    "slug": "yamaha-r1-2007",
+    "family": "R1",
+    "generation": "R1 2007",
+    "year": 2007,
+    "market": "Global",
+    "source": "https://global.yamaha-motor.com/jp/race/2014suzuka8h/yzf-r1/",
+    "story": "Four valves per cylinder, electronic throttle and variable intake.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r1-2009",
+    "family": "R1",
+    "generation": "R1 2009",
+    "year": 2009,
+    "market": "Europe",
+    "source": "https://global.yamaha-motor.com/news/2008/0909/yzf-r1.html",
+    "story": "Crossplane crank changes the firing intervals.",
+    "metrics": {
+      "displacement_cc": 998,
+      "power_kw": 133.9,
+      "torque_nm": 115.5
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r1-2012",
+    "family": "R1",
+    "generation": "R1 2012",
+    "year": 2012,
+    "market": "Japan",
+    "source": "https://global.yamaha-motor.com/jp/news/2011/1207/yzf-r1.html",
+    "story": "Traction control joins the electronics package.",
+    "metrics": {},
+    "photos": [],
+    "editions": [
+      {
+        "name": "WGP 50th Anniversary",
+        "colour": "Anniversary graphics",
+        "year": 2012,
+        "source": "https://global.yamaha-motor.com/jp/news/2011/1207/yzf-r1.html",
+        "id": "yamaha-r1-2012-2012-wgp-50th-anniversary"
+      }
+    ],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r1-2015",
+    "family": "R1",
+    "generation": "R1 2015",
+    "year": 2015,
+    "market": "Europe",
+    "source": "https://global.yamaha-motor.com/jp/news/2014/1104/yzf-r1.html",
+    "story": "Crossplane inline four with inertial measurement unit.",
+    "metrics": {
+      "displacement_cc": 998,
+      "power_kw": 147.1,
+      "torque_nm": 112.4
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r1m-2015",
+    "family": "R1",
+    "generation": "R1M 2015",
+    "year": 2015,
+    "market": "Europe",
+    "source": "https://global.yamaha-motor.com/jp/news/2014/1104/yzf-r1.html",
+    "story": "Electronic suspension distinguishes the M.",
+    "metrics": {
+      "displacement_cc": 998,
+      "power_kw": 147.1,
+      "torque_nm": 112.4
+    },
+    "photos": [
+      "r1m"
+    ],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r1s-2016",
+    "family": "R1",
+    "generation": "R1S 2016",
+    "year": 2016,
+    "market": "USA",
+    "source": "https://www.motorcyclistonline.com/first-look-2016-yamaha-yzf-r1s-2016-sportbikes-motorcyclist-magazine-first-look/",
+    "story": "Material substitutions bring down the entry price.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": true
+  },
+  {
+    "slug": "yamaha-r1-2020",
+    "family": "R1",
+    "generation": "R1 2020",
+    "year": 2020,
+    "market": "Japan",
+    "source": "https://global.yamaha-motor.com/jp/news/2020/0528/yzf-r1.html",
+    "story": "TFT instruments and engine braking control.",
+    "metrics": {
+      "displacement_cc": 997,
+      "power_kw": 147,
+      "torque_nm": 113
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r1m-2020",
+    "family": "R1",
+    "generation": "R1M 2020",
+    "year": 2020,
+    "market": "Japan",
+    "source": "https://global.yamaha-motor.com/jp/news/2020/0528/yzf-r1.html",
+    "story": "M specification with engine braking control.",
+    "metrics": {
+      "displacement_cc": 997,
+      "power_kw": 147,
+      "torque_nm": 113
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r1-gytr-vr46-2021",
+    "family": "R1",
+    "generation": "R1 GYTR VR46 2021",
+    "year": 2021,
+    "market": "Italy",
+    "source": "https://www.eicma.it/it/yamaha-r1-gytr-vr46-tribute/",
+    "story": "A single presentation machine for Valentino Rossi.",
+    "metrics": {},
+    "photos": [
+      "vr46"
+    ],
+    "editions": [],
+    "status": "Historical",
+    "classification": "One-off",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r1-gytr-pro-2023",
+    "family": "R1",
+    "generation": "R1 GYTR PRO 2023",
+    "year": 2023,
+    "market": "Europe",
+    "source": "https://www.yamaha-motor.eu/fr/fr/experience/gytr-pro-shops/r1-gytr-pro-25th-anniversary/",
+    "story": "GYTR PRO celebrates 25 years of R1.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Track",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r1-2025",
+    "family": "R1",
+    "generation": "R1 2025",
+    "year": 2025,
+    "market": "Japan",
+    "source": "https://global.yamaha-motor.com/jp/news/2025/0314/r1.html",
+    "story": "ABS model with updated aerodynamics.",
+    "metrics": {
+      "displacement_cc": 997
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Recent release",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r1m-2025",
+    "family": "R1",
+    "generation": "R1M 2025",
+    "year": 2025,
+    "market": "Japan",
+    "source": "https://global.yamaha-motor.com/jp/news/2025/0314/r1.html",
+    "story": "M variant with revised aerodynamics.",
+    "metrics": {
+      "displacement_cc": 997
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Recent release",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r1-race-2025",
+    "family": "R1",
+    "generation": "R1 RACE 2025",
+    "year": 2025,
+    "market": "Europe",
+    "source": "https://www.yamaha-motor.eu/cy/en/news/2024/2025-r1-race-and-r1-gytr/",
+    "story": "RACE circuit specification.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Recent release",
+    "classification": "Track",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r1-gytr-2025",
+    "family": "R1",
+    "generation": "R1 GYTR 2025",
+    "year": 2025,
+    "market": "Europe",
+    "source": "https://www.yamaha-motor.eu/cy/en/news/2024/2025-r1-race-and-r1-gytr/",
+    "story": "Factory racing parts package.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Recent release",
+    "classification": "Track",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-r1-2026",
+    "family": "R1",
+    "generation": "R1 2026",
+    "year": 2026,
+    "market": "Japan",
+    "source": "https://global.yamaha-motor.com/jp/news/2026/0115/r1.html",
+    "story": "Japanese ABS release.",
+    "metrics": {
+      "displacement_cc": 997
+    },
+    "photos": [],
+    "editions": [
+      {
+        "name": "70th Anniversary",
+        "colour": "White / red",
+        "year": 2026,
+        "source": "https://global.yamaha-motor.com/jp/news/2026/0115/yzf70th.html",
+        "id": "yamaha-r1-2026-2026-70th-anniversary"
+      }
+    ],
+    "status": "Recent release",
+    "classification": "Production",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-m1-2002",
+    "family": "M1",
+    "generation": "M1 2002",
+    "year": 2002,
+    "market": "MotoGP",
+    "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0wm1/",
+    "story": "0WM1 \u00b7 Four-stroke inline four, 942\u2013990 cc.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Prototype",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-m1-2004",
+    "family": "M1",
+    "generation": "M1 2004",
+    "year": 2004,
+    "market": "MotoGP",
+    "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0wp3/",
+    "story": "0WP3 \u00b7 Four-valve crossplane, Rossi wins the title.",
+    "metrics": {
+      "displacement_cc": 990
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Prototype",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-m1-2008",
+    "family": "M1",
+    "generation": "M1 2008",
+    "year": 2008,
+    "market": "MotoGP",
+    "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0ws5/",
+    "story": "0WS5 \u00b7 Chassis balance and weight distribution help Rossi reclaim the crown.",
+    "metrics": {
+      "displacement_cc": 800
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Prototype",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-m1-2009",
+    "family": "M1",
+    "generation": "M1 2009",
+    "year": 2009,
+    "market": "MotoGP",
+    "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0ws8/",
+    "story": "0WS8 \u00b7 Fiat Yamaha adapts to tyre and engine rules. Rossi retains the title.",
+    "metrics": {
+      "displacement_cc": 800
+    },
+    "photos": [
+      "sachsenring"
+    ],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Prototype",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-m1-2013",
+    "family": "M1",
+    "generation": "M1 2013",
+    "year": 2013,
+    "market": "MotoGP",
+    "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0wt5/",
+    "story": "0WT5 \u00b7 Rossi returns and wins at Assen.",
+    "metrics": {
+      "displacement_cc": 1000
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Prototype",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-m1-2015",
+    "family": "M1",
+    "generation": "M1 2015",
+    "year": 2015,
+    "market": "MotoGP",
+    "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0wv0/",
+    "story": "0WV0 \u00b7 Revised gearbox. Movistar Yamaha takes first and second with Lorenzo and Rossi.",
+    "metrics": {
+      "displacement_cc": 1000
+    },
+    "photos": [
+      "assen"
+    ],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Prototype",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-m1-2021",
+    "family": "M1",
+    "generation": "M1 2021",
+    "year": 2021,
+    "market": "MotoGP",
+    "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0wx1/",
+    "story": "0WX1 \u00b7 Quartararo wins the title as Rossi finishes his career with Petronas Yamaha SRT.",
+    "metrics": {
+      "displacement_cc": 1000
+    },
+    "photos": [],
+    "editions": [],
+    "status": "Historical",
+    "classification": "Prototype",
+    "secondary": false
+  },
+  {
+    "slug": "yamaha-m1-2026",
+    "family": "M1",
+    "generation": "M1 2026",
+    "year": 2026,
+    "market": "MotoGP",
+    "source": "https://global.yamaha-motor.com/race/release/2026/003/",
+    "story": "Monster Energy Yamaha enters the V4 era with Quartararo and Rins.",
+    "metrics": {},
+    "photos": [],
+    "editions": [],
+    "status": "Recent release",
+    "classification": "Prototype",
+    "secondary": false
+  }
+]

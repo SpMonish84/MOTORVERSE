@@ -96,6 +96,42 @@ def options(db: DB, slug: s.Slug) -> Any:
     return {**vehicle, **data}
 
 
+@router.get("/heritage/{brand}")
+def heritage(
+    db: DB,
+    brand: s.Slug,
+    family: s.Slug | None = None,
+    offset: Annotated[int, Query(ge=0, le=10000)] = 0,
+) -> list[showroom.ArchiveCard]:
+    q = (
+        repo.public.join(m.heritage, m.heritage.c.vehicle_id == repo.v.id)
+        .where(repo.b.slug == brand)
+        .add_columns(m.heritage.c.record.label("archive"))
+    )
+    if family:
+        q = q.where(m.heritage.c.family == family.upper())
+    return [
+        showroom.ArchiveCard(
+            vehicle=s.Vehicle.model_validate(row),
+            archive={k: v for k, v in row.archive.items() if k != "metrics"},
+            power=row.archive["metrics"].get("power_kw"),
+        )
+        for row in db.execute(q.order_by(repo.v.slug).offset(offset).limit(100)).mappings()
+    ]
+
+
+@router.post("/compare/studio")
+def studio(db: DB, p: s.Compare) -> list[showroom.Showroom]:
+    service.distinct(p.ids)
+    rows = {
+        row.id: showroom.pack(dict(row))
+        for row in db.execute(showroom.query().where(repo.v.id.in_(p.ids))).mappings()
+    }
+    if len(rows) != len(p.ids):
+        raise HTTPException(404, "Record not found")
+    return [rows[i] for i in p.ids]
+
+
 @router.post("/compare", response_model=s.Comparison)
 def compare(db: DB, p: s.Compare) -> Any:
     """Compare two to four distinct public vehicles in request order."""

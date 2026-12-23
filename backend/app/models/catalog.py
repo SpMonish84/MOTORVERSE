@@ -332,3 +332,13 @@ audit = table(
     field("redacted_changes", JSONB),
 )
 sa.Index("audit_lookup", audit.c.resource_type, audit.c.resource_id, audit.c.created_at)
+
+heritage = sa.Table(
+    "vehicle_heritage",
+    metadata,
+    sa.Column(
+        "vehicle_id", sa.UUID, sa.ForeignKey("vehicles.id", ondelete="CASCADE"), primary_key=True
+    ),
+    field("family"),
+    field("record", JSONB),
+)

@@ -3,14 +3,15 @@
 import json
 from datetime import date
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
+import sqlalchemy as sa
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from app.models import catalog as m
 from app.repositories import catalog as repo
-from app.schemas.catalog import Detail, Specs
+from app.schemas.catalog import Detail, Specs, Vehicle
 
 REFERENCE = json.loads((Path(__file__).parents[1] / "showroom.json").read_text(encoding="utf8"))
 
@@ -24,22 +25,36 @@ class Sheet(BaseModel):
     fields: dict[str, float | str]
 
 
+class ArchiveCard(BaseModel):
+    vehicle: Vehicle
+    archive: dict[str, Any]
+    power: float | None
+
+
 class Showroom(BaseModel):
+    archive: dict[str, Any] | None = None
     vehicle: Detail
     sheets: list[Sheet]
 
 
-def read(db: Session, kind: Literal["car", "bike"], slug: str) -> Showroom:
-    query = (
+def query() -> sa.Select:
+    return (
         repo.public.outerjoin(m.specs, repo.s.vehicle_id == repo.v.id)
+        .outerjoin(m.heritage, m.heritage.c.vehicle_id == repo.v.id)
         .add_columns(
+            m.heritage.c.record.label("archive"),
             *(repo.s[key] for key in [*m.NUMERIC, *m.TEXT]),
             repo.s.source_url.label("spec_source"),
             repo.s.checked_on.label("spec_date"),
         )
-        .where(repo.v.kind == kind, repo.v.slug == slug)
     )
-    row = repo.one(db, query)
+
+
+def read(db: Session, kind: Literal["car", "bike"], slug: str) -> Showroom:
+    return pack(repo.one(db, query().where(repo.v.kind == kind, repo.v.slug == slug)))
+
+
+def pack(row: dict[str, Any]) -> Showroom:
     v = Detail.model_validate(row)
     sheets: list[Sheet] = []
     ref = REFERENCE.get(v.name)
@@ -69,4 +84,11 @@ def read(db: Session, kind: Literal["car", "bike"], slug: str) -> Showroom:
                     sheets[0].fields.setdefault(k, val)
             else:
                 sheets.append(Sheet(**ref, checked=date(2026, 12, 23)))
-    return Showroom(vehicle=v, sheets=sheets)
+    archive = row.get("archive")
+    if archive and sheets:
+        sheets[0].title = (
+            "Independent reference" if archive.get("secondary") else "Manufacturer reference"
+        )
+        sheets[0].market = archive["market"]
+        sheets[0].fields.update(archive["metrics"])
+    return Showroom(vehicle=v, sheets=sheets, archive=archive)
