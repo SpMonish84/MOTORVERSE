@@ -1,0 +1,47 @@
+# Modular monolith • planned boundaries
+```mermaid
+flowchart TD
+ Browser --> Edge[TLS proxy and body limits]
+ Edge -->|pages| Next[Next server components]
+ Edge -->|API v1| API[FastAPI middleware]
+ Edge --> Static[Static images fonts GLBs]
+ Next -->|internal read API| API
+ API --> Catalog[Catalog and racing] & Auth[Identity and sessions] & Builds[Builder and garage] & Slots[Dealers and reservations] & Admin[Administration]
+ Admin --> Catalog & Auth & Slots
+ Builds --> Catalog
+ Slots --> Catalog
+ Auth & Builds & Slots & Catalog & Admin --> U[SQLAlchemy unit of work and audit]
+ U --> PG[(PostgreSQL)]
+```
+One backend artifact. Feature routers own Pydantic DTOs, services own transactions, repositories own SQL. One async session per request, bounded pool per process. No shared mutable user state in workers. Public SSR uses internal base URL. Forward cookies only to trusted internal origin on private reads. Browser writes directly through same origin. No Redis, workers, sockets or AI in P0. Keep module calls in process.
+
+## Component ownership
+```mermaid
+flowchart TD
+ Layout --> SkipLink & Header & Main & Footer
+ Main --> Home & Catalog & Detail & Compare & Builder & Account & Series & Admin
+ Home --> Hero & Spotlight & Split & Rail & Preview & Engineering & Series & GarageInvite
+ Catalog --> Filters & Grid & Pager
+ Grid & Rail --> VehicleCard
+ Detail --> Gallery & SpecList & Actions
+ Builder --> Options & Quote & Boundary
+ Boundary --> LazyCanvas & ImageViewer
+ Account --> AuthForm & Profile & Garage & BookingWizard
+ Garage --> SavedBuild & History
+ Admin --> ResourceTable & Editor & Audit
+```
+Server render content, metadata, initial results and specs. Client islands own gallery, accessible menus, motion and forms. URL owns filters, page and compare IDs. Local reducer owns draft option IDs. Use native fetch and form validation first. Add Query only for shared invalidation needs. Each segment reserves loading geometry, provides actionable empty state, retry and safe error ID. Unknown slugs return 404. Canvas failure swaps to static controls.
+
+## Configuration
+```mermaid
+flowchart LR
+ Manifest --> Check{WebGL and asset available?}
+ Check -->|yes| Orbit
+ Check -->|no| Poster
+ Orbit & Poster --> Select --> Quote --> Review --> Save
+ Save -->|changed price| Review
+ Save -->|accepted| Garage --> Revalidate --> Select
+```
+Ignore stale quote responses by sequence. Restore archived choices read-only until replaced.
+
+_MOTORVERSE / Foundation_

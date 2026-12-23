@@ -1,0 +1,28 @@
+# MOTORVERSE local checks
+From root with database running
+```powershell
+& 'C:\Program Files\Docker\Docker\resources\bin\docker.exe' compose config -q
+Push-Location frontend
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd run build
+Pop-Location
+Push-Location backend
+.\.venv\Scripts\python -m pip check
+.\.venv\Scripts\ruff check .
+..\frontend\node_modules\.bin\pyright.cmd
+.\.venv\Scripts\alembic upgrade head
+.\.venv\Scripts\alembic check
+.\.venv\Scripts\python -m pytest -q --cov=app --cov-fail-under=80
+Pop-Location
+```
+
+## Planned release checks
+- Unit and HTTPX integration tests cover validation, missing metrics, quote arithmetic, stale revisions, signup, login, expiry, logout, cross-owner denial, CSRF, throttles, disabled admin and redacted audit. Test DB constraints directly, rollback and migration from empty.
+- Race two independent committed sessions against one slot with barrier. Expect one 201, one 409 and one active row. Repeat same key, changed payload, same driver across dealers, cancellation and retry, competition and DST boundaries.
+- Vitest with Testing Library and jsdom for filters, max selection, price updates, keyboard controls and viewer failures. Playwright Chromium, Firefox and WebKit through discover → compare → configure → login → restore → book → cancel, plus admin and denied access. Check status, broken internal links and console.
+- Test 320, 375, 390, 768, 1024, 1366, 1440, 1920 and 2560 CSS px. Assert document width within viewport, stable media boxes, 200% zoom, keyboard order, screen reader announcements, reduced motion, WebGL off and axe plus manual AA review.
+- Production build, three cold mobile Lighthouse runs per public template, record median and worst plus interaction traces. Locust on owned loopback only, seeded DB, 60% list, 30% detail, 10% compare, 1–3s think, ramp 2 users/s then 5 min steady at 10. Increase to 50/100/250/500 only with headroom. Stop on sustained CPU/RAM >85%, errors >1% or p95 >1s for 30s. Require baseline p95 <300ms and zero unexpected errors. Record per endpoint throughput, failures, percentiles, resources, commit and environment. Repeat after fixes.
+- Scan locks and images, triage findings. Rehearse restore per DEPLOYMENT. Record observed results and skipped checks in PROGRESS.
+
+_MOTORVERSE / Foundation_

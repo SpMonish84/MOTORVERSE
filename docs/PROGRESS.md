@@ -1,0 +1,13 @@
+# MOTORVERSE • 2026-12-23
+
+Planning completed previously. Foundation implemented locally. Copied 17 documents into the empty destination, preserved the source, initialized main and created isolated dependencies. Implemented temporary landing page, health router, settings, request tracing, CORS, database lifecycle, migrations environment and CI definition. No vehicle functionality or deployment.
+
+## Evidence
+- npm.cmd ping succeeded. Exact npm installs completed and reported zero vulnerabilities. npm.cmd run lint, typecheck and build passed. Fixed anonymous config export. Newer ESLint failed strict peer resolution, retained compatible 9.x.
+- python -m venv .venv inside backend, binary pip install, pip freeze and pip check succeeded. Ruff format and check passed after documenting the global error boundary. Pyright 0 errors and warnings. Removed the newly created empty marker before alembic init migrations.
+- docker compose config -q and up -d --wait succeeded. Container psql reported 17.12. Alembic upgrade head and check succeeded against the empty domain schema.
+- python -m pytest -q --cov=app --cov-fail-under=80 passed 4 tests, 79 statements, 100% foundation coverage. One Starlette deprecation warning.
+- npm.cmd run dev and Uvicorn served page, docs and proxied readiness with 200. Real Compose stop returned 503 for readiness and 200 for liveness. Restart restored 200. See [test commands](TESTING.md) and [versions](DECISIONS.md).
+
+No remote CI, browser matrix, load, Lighthouse, recovery drill or release security signoff. Day 1 business migrations, demo fixtures and rights review remain. Next define initial catalog migration and test seed boundaries before homepage work, subject to next prompt.
+Verified 17 active documents, all local Markdown links resolved, zero legacy name, path or tagline matches. Git ignored .env, virtual environment and node_modules.

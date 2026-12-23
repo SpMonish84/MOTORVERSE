@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --color-background: #070708;
+  --color-secondary: #101114;
+  --color-card: #1a1c20;
+  --color-primary: #ff302f;
+  --color-primary-foreground: #070708;
+  --color-foreground: #f5f5f7;
+  --color-muted-foreground: #a1a1aa;
+  --color-ring: #00d9ff;
+  --color-success: #22c55e;
+  --font-display: "Space Grotesk", Arial, sans-serif;
+  --font-sans: Inter, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --radius-sm: 4px;
+}
+
+body { background: var(--color-background); color: var(--color-foreground); }
+main { background: radial-gradient(ellipse at 50% 45%, #17181c, transparent 65%); }
+h1 {
+  font: italic 900 clamp(2rem, 11vw, 9rem)/1 var(--font-display);
+  letter-spacing: -.065em;
+  padding-inline: .1em;
+}
+p { font-size: clamp(.85rem, 2vw, 1.25rem); }
+:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
