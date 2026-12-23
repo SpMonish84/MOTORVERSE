@@ -10,3 +10,6 @@ _MOTORVERSE / Foundation_
 
 ## Catalogue limitations
 No fully verified machine, no market prices or licensed vehicle files. Only two simulated USD price previews. Transmission and mass filters or comparison cells lack source data. Circuits and media lists intentionally empty. No admin or booking routes. Before public exposure add rate limiting, credential boundaries, ingress size enforcement and audited changes to slot availability. Local tests require database creation privileges. Demo seed is local-only and does not update existing fixtures.
+
+## Repository access
+GitHub CLI is installed outside the default Windows PATH on the original workstation. Git Credential Manager provides the existing GitHub identity. Verify it before every push. Never persist tokens in project files or remotes. Hosted CI depends on private repository Actions availability.

@@ -1,37 +1,103 @@
-# MOTORVERSE — Two Wheels. Four Wheels. One Passion.
+﻿# MOTORVERSE
 
-Independent portfolio demonstration. No manufacturer affiliation. All prices and reservations simulated. Local foundation and read-only catalogue with simulated configuration previews. See setup for fresh installs.
+**Two Wheels. Four Wheels. One Passion.**
 
-Start with [scope](docs/PROJECT_BLUEPRINT.md), [setup](docs/DECISIONS.md), [schedule](docs/ROADMAP.md) and [status](docs/PROGRESS.md).
-Engineering references cover [architecture](docs/ARCHITECTURE.md), [storage](docs/DATABASE.md), [API](docs/API.md), [security](docs/SECURITY.md) and [operations](docs/DEPLOYMENT.md).
-Review [design](docs/DESIGN_SYSTEM.md), [motion](docs/ANIMATIONS.md), [assets](docs/ASSETS.md), [QA](docs/TESTING.md), [performance](docs/PERFORMANCE.md) and [risks](docs/KNOWN_ISSUES.md).
+MOTORVERSE is an independent automotive and motorsport portfolio project by [S P Monish](https://github.com/SpMonish84). Its working core is a vehicle discovery and comparison API backed by PostgreSQL, with a minimal Next.js landing page. No public deployment or manufacturer affiliation.
 
-_MOTORVERSE / Foundation_
+[API guide](docs/API.md) · [Database diagram](docs/DATABASE.md) · [Test strategy](docs/TESTING.md) · [Changelog](CHANGELOG.md)
 
-## Start locally
-After stopping any previous session, run in PowerShell terminal 1.
+## Why this project
+
+Comparisons can mislead when one motorcycle reports dry weight, another reports kerb weight, and a third has no published figure. MOTORVERSE keeps those measures separate, records sources and preserves unknown values. The goal is to connect reliable discovery to interactive configuration, personal garages and simulated reservations.
+
+| Working today | Scope |
+|---|---|
+| Catalogue | 40 development entries across 16 categories, with filters, search and deterministic pagination |
+| Comparison | Two to four vehicles, normalized units, missing values and separate weight bases |
+| Price preview | Server-calculated demo prices for two vehicles, with defaults and incompatible option checks |
+| Database integrity | One active reservation per slot and driver-hour, tested with concurrent PostgreSQL transactions |
+| Quality | 37 backend tests passed locally with 96.73% statement coverage on 2026-12-23 |
+
+Three entries have partial manufacturer evidence. The other 37 await specification research. All prices are simulated. Authentication, saved garages, booking endpoints, full 3D rendering and the catalogue UI are planned.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Browser --> Web[Next.js App Router]
+    Web -->|API proxy| API[FastAPI]
+    API --> Services[Validation and pricing]
+    Services --> Queries[SQLAlchemy Core]
+    Queries --> DB[(PostgreSQL 17)]
+    Alembic --> DB
+```
+
+| Directory | Responsibility |
+|---|---|
+| frontend/ | React 19, Next.js 16, strict TypeScript and Tailwind CSS |
+| backend/app/ | FastAPI routers, Pydantic schemas, services, SQLAlchemy models and Psycopg queries |
+| backend/migrations/ and backend/tests/ | Alembic revisions and PostgreSQL integration tests |
+| docs/ | Architecture, API contracts, data sources, decisions and release plans |
+| .github/workflows/ | Continuous integration |
+| infrastructure/, scripts/ and tests/ | Reserved for operational tooling, end-to-end and load tests |
+
+## Run locally on Windows
+
+Use PowerShell, Git, Python 3.14, Node.js 24, npm 11 and a running Docker engine with Compose v2. The tested setup uses ports 3000, 8000 and 5432. If Docker is outside PATH, add its directory to the current shell with `$env:Path="C:\Program Files\Docker\Docker\resources\bin;$env:Path"`.
+
+### First checkout
+
+Repository access is required. Run once with a fresh database volume. The setup generates a random local database password from [.env.example](.env.example) and preserves an existing .env.
+
 ```powershell
-Set-Location 'E:\Projects\Web Development Projects\Python Full Stack Projects\MOTORVERSE'
-& 'C:\Program Files\Docker\Docker\resources\bin\docker.exe' compose up -d --wait
+git clone https://github.com/SpMonish84/MOTORVERSE.git
+Set-Location MOTORVERSE
+$env:npm_config_cache="$PWD\.cache\npm"
+$env:PIP_CACHE_DIR="$PWD\.cache\pip"
+if (!(Test-Path .env)) {
+  python -c "import secrets,pathlib; pathlib.Path('.env').write_text(pathlib.Path('.env.example').read_text().replace('PASSWORD=', 'PASSWORD='+secrets.token_hex(32)))"
+}
+python -m venv backend\.venv
+.\backend\.venv\Scripts\python.exe -m pip install -r backend/requirements.lock
+npm.cmd --prefix frontend ci
+```
+
+### Start the database and API
+
+Run from the repository root. The development seed skips existing vehicle slugs.
+
+```powershell
+docker compose up -d --wait
 Set-Location backend
 .\.venv\Scripts\python.exe -m alembic upgrade head
 .\.venv\Scripts\python.exe -m app.seed --development
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
-In terminal 2 run
-```powershell
-Set-Location 'E:\Projects\Web Development Projects\Python Full Stack Projects\MOTORVERSE'
-$env:npm_config_cache="$PWD\.cache\npm"
-$env:NEXT_TELEMETRY_DISABLED='1'
-Set-Location frontend
-npm.cmd run dev
-```
-Open [MOTORVERSE](http://localhost:3000), [API docs](http://localhost:8000/docs), [health](http://localhost:8000/api/v1/health) or [readiness](http://localhost:8000/api/v1/health/ready).
 
-## Stop
-Press Ctrl+C in both server terminals, then run
+In a second terminal at the repository root, run `npm.cmd --prefix frontend run dev`. Open the [landing page](http://localhost:3000), [Swagger UI](http://localhost:8000/docs), [readiness probe](http://localhost:8000/api/v1/health/ready) or [featured vehicles](http://localhost:8000/api/v1/vehicles/featured). See the [API examples](docs/API.md) to compare machines and preview options.
+
+Stop both servers with Ctrl+C. Run `docker compose stop db` from the root to retain the volume. Keep the matching .env private. Editing the file alone will not rotate an initialized database password.
+
+## Verify changes
+
+With PostgreSQL running, execute from the root. Pytest creates and drops an isolated database, so the local role needs CREATEDB.
+
 ```powershell
-Set-Location 'E:\Projects\Web Development Projects\Python Full Stack Projects\MOTORVERSE'
-& 'C:\Program Files\Docker\Docker\resources\bin\docker.exe' compose stop db
+Push-Location backend
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\ruff.exe check .
+..\frontend\node_modules\.bin\pyright.cmd
+.\.venv\Scripts\alembic.exe check
+.\.venv\Scripts\python.exe -m pytest -q --cov=app --cov-fail-under=80
+Pop-Location
+npm.cmd --prefix frontend run lint
+npm.cmd --prefix frontend run typecheck
+npm.cmd --prefix frontend run build
 ```
-Keep .env with the database volume. Changing .env alone does not rotate an initialized PostgreSQL password.
+
+## Release boundaries
+
+- **Security** — Keep services on loopback. Public writes are limited to stateless comparison and preview requests. [Security plan](docs/SECURITY.md) and [known issues](docs/KNOWN_ISSUES.md) cover the work required before public access.
+- **Performance** — Targets include API p95 below 300 ms and LCP at or below 2.5 s. [Local measurements](docs/PERFORMANCE.md) cover a small catalogue. Production performance remains unverified.
+- **Roadmap** — Review sources and asset rights, build the responsive catalogue, then add configurators and authenticated workflows. See [milestones](docs/ROADMAP.md) and [progress](docs/PROGRESS.md).
+- **Attribution** — See the [rights register](docs/ASSETS.md) and [asset manifest](docs/ASSET_MANIFEST.csv). No manufacturer imagery or models are bundled.

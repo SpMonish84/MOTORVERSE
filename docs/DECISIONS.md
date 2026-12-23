@@ -59,3 +59,14 @@ Health uses sync SQLAlchemy in FastAPI worker threads, with bounded pool and lif
 - ruff==0.17.8
 - SQLAlchemy==2.1.10
 - uvicorn==0.58.0
+
+## Permanent GitHub workflow
+
+The owner authorizes routine pushes after every development prompt that changes MOTORVERSE. This supersedes earlier no-push instructions. Verify the authenticated account is SpMonish84, origin is https://github.com/SpMonish84/MOTORVERSE.git and visibility is private before publishing. Keep main as default. No change to visibility without separate approval.
+
+1. Complete the implementation. Inspect all modified files and preserve unrelated changes. Run relevant tests, lint, type checks and builds. Fix recoverable failures and rerun checks.
+2. Update affected documentation, docs/PROGRESS.md, docs/KNOWN_ISSUES.md and CHANGELOG.md with actual results, dates and limitations.
+3. Check for secrets, personal data, unlicensed media, generated dependencies and caches. Never expose credentials. Stage only relevant changes, inspect the staged diff and check whitespace.
+4. Create meaningful Conventional Commits with a descriptive title and detailed body covering applicable changes, validation and remaining work. Use feat, fix, docs, style, refactor, perf, test, build, ci or chore. No empty or fabricated history.
+5. Fetch and inspect upstream history. Respect branch protections. Never force-push, rewrite published history, delete remote branches or push broken builds to main. Use a clearly identified wip/ branch if incomplete work needs a remote checkpoint. Use a review branch if required by protection rules.
+6. Push to the verified repository, compare local and remote commit SHAs and inspect GitHub Actions for that SHA. Fix introduced CI failures in follow-up commits, validate and recheck. Report branch, commit, synchronization, CI and blockers. If identity or authentication fails, continue safe local work and pause publication until resolved.

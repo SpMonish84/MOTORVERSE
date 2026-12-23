@@ -1,0 +1,21 @@
+﻿# Changelog
+
+## 2026-12-23
+
+### Planning and local foundation
+
+- Migrated the 17 planning documents from VYROX to MOTORVERSE and adopted the current tagline. Preserved the original directory.
+- Established the Next.js landing page, FastAPI health checks, request tracing, local credentials, loopback PostgreSQL and CI workflow.
+- Resolved Docker command discovery using the installed executable. Kept ESLint 9 for peer compatibility. Four initial tests passed. The live readiness probe returned 503 during a database outage and recovered after restart.
+
+### Catalogue and business APIs
+
+- Applied migration mv0001 and added 19 domain tables, 40 demonstration entries, search, comparison and simulated price previews. The second seed run inserted zero records.
+- Enforced booking capacity with partial unique indexes and eligibility checks. Verified cancellation reuse and conflicting concurrent inserts. Corrected SQLAlchemy typing and migration integration issues.
+- Checked bounded query counts for list and comparison. Recorded small-data query plans in [performance notes](docs/PERFORMANCE.md).
+- Passed 37 tests with 96.73% backend coverage. Three records have partial sources. Full specification verification, approved media and authenticated workflows remain outstanding.
+
+### Private version control
+
+- Created the private SpMonish84/MOTORVERSE repository and preserved both local checkpoints. Documented the ongoing review, push and CI process.
+- Extended ignore rules and reviewed current files and historical blobs for credentials and generated content. Local lint, type checks, migration consistency, tests and frontend production build passed. Starlette still warns about the TestClient dependency.
