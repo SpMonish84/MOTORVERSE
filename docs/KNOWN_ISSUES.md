@@ -16,3 +16,7 @@ GitHub CLI is installed outside the default Windows PATH on the original worksta
 
 ## Homepage limits
 Chrome checks do not cover real iOS or Firefox, manual assistive technology testing or field performance. Showcase images are category art. No approved model-specific galleries, true 3D controls, bookings or account sync. If browser storage is disabled the shortlist is session-only. Earlier commits carry their original author email metadata in public history.
+
+## Discovery · 2026-12-23
+
+No entry has full market and model-year verification. Missing values restrict available filters, road matches and budget suggestions. Most vehicles use category artwork. Profiles are preliminary. Local storage does not sync across devices. Lab browser results do not cover physical devices or field interaction latency. Local API p95 exceeds 300 ms at 25 and 50 simultaneous workers.

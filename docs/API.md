@@ -68,3 +68,14 @@ sequenceDiagram
 Errors use {"error":{"code":"slot_taken","message":"Choose another time","fields":{},"request_id":"..."}}. 400 malformed, 401 expired, 403 role/CSRF, 404 missing or foreign object, 409 conflict/stale revision, 413 too large, 422 invalid or competition-only, 429 Retry-After, 500 generic. Generate OpenAPI and /docs in development, diff schema in CI.
 
 _MOTORVERSE / Foundation_
+
+## Discovery · 2026-12-23
+
+Under /api/v1 the vehicles collection accepts model slug, sourced and track flags, min_acceleration and max_acceleration in seconds. New sort options include recommended, brand and acceleration. Recommended puts featured entries first, then specification availability with deterministic ties. Search normalizes separators.
+
+- GET /discovery/facets?kind=car returns public choices and bounds. Use bike for motorcycles.
+- POST /discovery/selection accepts an ids array of 1 to 48 UUIDs. It deduplicates while retaining order and skips unavailable records.
+- POST /discovery/recommend accepts e.g. `{"kind":"both","purpose":"weekend","priority":"handling","mandatory":false,"road":false}`. Optional category uses a slug. Optional budget uses simulated USD cents. A mandatory budget excludes unknown or excessive prices. A road requirement admits only confirmed catalogue flags. Otherwise competition entries require track purpose.
+- GET /vehicles/{slug}/similar excludes the source, retains kind and competition status, and preserves confirmed road eligibility.
+
+The finder adds 5 for preferred category, 4 for purpose category, 3 for a matching budget, 2 for priority category and 1 for required road eligibility. See PURPOSE and PRIORITY in app/services/discovery.py for exact category sets. Similarity adds 5 for category, 3 for brand and 2 each for fuel, power and price. Numeric proximity means within 20% of the source. Price also requires matching currency and simulation status. Both endpoints return up to six positive matches with reasons, ordered by descending points then slug. Missing evidence earns no points.

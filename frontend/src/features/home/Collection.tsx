@@ -1,3 +1,4 @@
+import { usePrefs } from "@/stores/preferences";
 import { useState, useRef } from "react";
 import {
   ArrowLeft,
@@ -168,7 +169,7 @@ export function Detail({
         <p>Loading specifications…</p>
       ) : (
         <>
-          {data.power_kw ? (
+          {Object.values(data).some((n) => n !== null) ? (
             <dl>
               {Object.entries(data).map(
                 ([key, n]) =>
@@ -228,10 +229,13 @@ const labels: Record<string, string> = {
 export function Comparison({
   list,
   initial,
+  second,
 }: {
   list: Machine[];
   initial?: Machine;
+  second?: Machine;
 }) {
+  const update = usePrefs((s) => s.update);
   const [pair, setPair] = useState(["", ""]);
   const a =
     pair[0] ||
@@ -240,6 +244,7 @@ export function Comparison({
     list[0]?.id;
   const b =
     pair[1] ||
+    second?.id ||
     list.find((v) => v.slug === "ducati-panigale-v4" && v.id !== a)?.id ||
     list.find((v) => v.id !== a)?.id ||
     "";
@@ -257,9 +262,11 @@ export function Comparison({
             Machine 0{i + 1}
             <select
               value={id}
-              onChange={(e) =>
-                setPair(i ? [a, e.target.value] : [e.target.value, b])
-              }
+              onChange={(e) => {
+                const next = i ? [a, e.target.value] : [e.target.value, b];
+                setPair(next);
+                update({ selected: next });
+              }}
             >
               {list.map((v) => (
                 <option key={v.id} disabled={v.id === (i ? a : b)} value={v.id}>

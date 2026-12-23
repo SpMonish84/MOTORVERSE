@@ -28,3 +28,31 @@ Lighthouse 13.9.1 against local Next production on port 3100 with FastAPI availa
 | Desktop | 100 | 100 | 100 | 100 | 0.54s | 0.00081 | 1153757 bytes | 0ms |
 
 Lighthouse still identifies main-thread time, image sizing and unused JavaScript. Defer additional client logic before scaling the catalogue. No INP or continuous FPS measurement.
+
+## Discovery · 2026-12-23
+
+Local loopback Uvicorn and PostgreSQL 17.12 with 40 vehicles. Each synchronized HTTPX worker issued eight requests without pauses. Equal shares covered recommended cars, bikes, Ducati search and car facets. Timings include HTTP round trips. Session samples at 50 ms exclude the observer.
+
+| Workers | Requests | Seconds | Requests/s | Median ms | p95 ms | Errors | Peak DB sessions |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 8 | 0.35 | 22.6 | 29.5 | 80.3 | 0 | 2 |
+| 10 | 80 | 1.39 | 57.4 | 161.4 | 231.7 | 0 | 10 |
+| 25 | 200 | 3.94 | 50.8 | 479.1 | 614.4 | 0 | 10 |
+| 50 | 400 | 7.42 | 53.9 | 918.2 | 1367.2 | 0 | 10 |
+
+Throughput levelled off near 50–57 requests/s. Investigate connection wait and application CPU before changing pool sizes. CPU was not sampled during the ramp. A separate eight-request sequential car check took 0.457 seconds. The API process used 0.016 CPU seconds and ended at 126.6 MiB working set. This sample excludes database resources. EXPLAIN ANALYZE on a joined public car power sort took 0.315 ms planning and 0.257 ms execution. This small sample cannot predict deployment capacity.
+
+### Lighthouse on local production port 3105
+
+One navigation per profile with Chrome and Lighthouse. The homepage was measured before the catalogue-only image change. Discovery pages use MOTORVERSE_SITE_ORIGIN for absolute canonical URLs. The first pass used relative URLs and scored 92 for SEO. A conditional mobile preload and dedicated mobile WebP sources addressed initial car and motorcycle LCP of 3.04 and 2.81 seconds. The preload checks local preferences and Save-Data before requesting an image. Both mobile catalogue pages exceeded the 2.5 second target despite improved LCP. The earlier fetch increased total mobile transfer by about 37–39 kB. Investigate rendering before hydration and reuse of card images next. These lab results do not establish field INP or WCAG conformance.
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP s | CLS | Bytes | TBT ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| cars-desktop | 100 | 100 | 100 | 100 | 0.639 | 0.00606 | 743933 | 0 |
+| cars-mobile | 95 | 100 | 100 | 100 | 2.604 | 0.00505 | 723244 | 161 |
+| discover-desktop | 100 | 100 | 100 | 100 | 0.575 | 0.00244 | 426252 | 0 |
+| discover-mobile | 96 | 100 | 100 | 100 | 2.304 | 0.00162 | 407665 | 189 |
+| home-desktop | 100 | 100 | 100 | 100 | 0.536 | 0.00084 | 1183559 | 4 |
+| home-mobile | 95 | 100 | 100 | 100 | 1.518 | 0.00134 | 840492 | 239 |
+| motorcycles-desktop | 100 | 100 | 100 | 100 | 0.634 | 0.00621 | 668096 | 1 |
+| motorcycles-mobile | 95 | 100 | 100 | 100 | 2.696 | 0.0053 | 659469 | 138 |

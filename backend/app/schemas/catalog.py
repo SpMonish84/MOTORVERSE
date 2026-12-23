@@ -21,6 +21,11 @@ class Page(Strict):
 
 class Filters(Page):
     q: Term | None = None
+    model: Slug | None = None
+    sourced: bool | None = None
+    track: bool | None = None
+    min_acceleration: Metric | None = None
+    max_acceleration: Metric | None = None
     brand: Slug | None = None
     category: Slug | None = None
     kind: Literal["car", "bike"] | None = None
@@ -36,7 +41,19 @@ class Filters(Page):
     road_legal: bool | None = None
     configurable: bool | None = None
     featured: bool | None = None
-    sort: Literal["name", "price", "power", "year", "-name", "-price", "-power", "-year"] = "name"
+    sort: Literal[
+        "recommended",
+        "brand",
+        "acceleration",
+        "name",
+        "price",
+        "power",
+        "year",
+        "-name",
+        "-price",
+        "-power",
+        "-year",
+    ] = "name"
 
     @model_validator(mode="after")
     def bounds(self) -> Self:
@@ -44,6 +61,7 @@ class Filters(Page):
             (self.min_cents, self.max_cents),
             (self.min_power, self.max_power),
             (self.min_cc, self.max_cc),
+            (self.min_acceleration, self.max_acceleration),
         ]:
             if low is not None and high is not None and low > high:
                 raise ValueError("Invalid range")
@@ -83,6 +101,10 @@ class Circuit(Named):
 
 
 class Vehicle(Named):
+    power_kw: float | None = None
+    torque_nm: float | None = None
+    displacement_cc: float | None = None
+    zero_100_s: float | None = None
     brand: str
     category: str
     kind: str

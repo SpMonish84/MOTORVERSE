@@ -10,3 +10,7 @@ _MOTORVERSE / Foundation_
 
 ## Homepage implementation
 Hero uses a nine-second CSS progress animation, crossfades, masked heading entrance, arrow keys and horizontal touch gestures. Visibility and intersection pause the clock. Manual navigation pauses rotation. Reduced motion starts paused and uses discrete changes on explicit resume. Motion handles editorial image changes. useReveals dynamically imports GSAP and ScrollTrigger for headings and 24px engineering plate travel. Cleanup reverts triggers on unmount.
+
+## Discovery · 2026-12-23
+
+Low-data preferences and browser data-saving signals limit decorative imagery and motion. Reduced motion avoids reveal choreography. Check dialog focus restoration and keyboard search after changes to transitions.

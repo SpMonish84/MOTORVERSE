@@ -1,4 +1,4 @@
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
@@ -8,6 +8,7 @@ from app.models import catalog as m
 from app.repositories import catalog as repo
 from app.schemas import catalog as s
 from app.services import catalog as service
+from app.services import discovery
 
 router = APIRouter(prefix="/api/v1", tags=["catalogue"])
 DB = Annotated[Session, Depends(repo.session)]
@@ -46,7 +47,7 @@ def featured(db: DB, p: Filtering) -> Any:
 
 @router.get("/vehicles/{slug}", response_model=s.Detail)
 def detail(db: DB, slug: s.Slug) -> Any:
-    return repo.one(db, repo.public.where(repo.v.slug == slug.lower()))
+    return repo.one(db, repo.summary.where(repo.v.slug == slug.lower()))
 
 
 @router.get("/vehicles/{slug}/specifications", response_model=s.Specs)
@@ -111,3 +112,24 @@ def series(db: DB, p: Paging) -> Any:
 @router.get("/motorsport/circuits", response_model=s.Results[s.Circuit])
 def circuits(db: DB, p: Paging) -> Any:
     return repo.paginate(db, select(m.circuits).order_by(m.circuits.c.slug), p)
+
+
+@router.get("/discovery/facets")
+def facets(db: DB, kind: Literal["car", "bike"]) -> discovery.Facets:
+    return discovery.facets(db, kind)
+
+
+@router.post("/discovery/recommend")
+def recommendations(db: DB, p: discovery.Preferences) -> list[discovery.Match]:
+    return discovery.recommend(db, p)
+
+
+@router.get("/vehicles/{slug}/similar")
+def similar(db: DB, slug: s.Slug) -> list[discovery.Match]:
+    return discovery.similar(db, slug)
+
+
+@router.post("/discovery/selection", response_model=list[s.Vehicle])
+def selection(db: DB, p: discovery.Selection) -> Any:
+    rows = {r.id: r for r in db.execute(repo.summary.where(repo.v.id.in_(p.ids))).mappings()}
+    return [rows[i] for i in dict.fromkeys(p.ids) if i in rows]

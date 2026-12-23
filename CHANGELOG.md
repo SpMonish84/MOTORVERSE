@@ -27,3 +27,7 @@
 - Confirmed the repository was already public. The application remains local. No backend schema changes.
 
 Validation for Prompt 04 passed five Chrome tests, 37 backend tests and the frontend production build. Final local Lighthouse performance was 92 mobile and 100 desktop. Mobile total blocking time remains a follow-up.
+
+## Discovery · 2026-12-23
+
+Added separate catalogues, shareable filters, keyboard search, list and grid views, guided recommendations, related models and lightweight profiles. Shared garage selections, recent views and comparison state stay in the browser. Added five partial specification records and three licensed model references.

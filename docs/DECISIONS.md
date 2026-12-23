@@ -73,3 +73,7 @@ The owner authorizes routine pushes after every development prompt that changes 
 
 ## Homepage integration
 The repository was public at inspection. No deployment. Next renders the initial shell statically. Experience owns modal, shortlist and comparison state. TanStack Query caches results for one minute. Zod validates GET vehicles, featured and specifications plus POST compare. Fetch timeout is 6.5 seconds with explicit retry. Garage stores only UUIDs locally. Studio switches artwork only. Move client search to server pagination as inventory grows.
+
+## Discovery · 2026-12-23
+
+Use deterministic SQL scoring with visible match reasons so sparse inventory remains auditable. Store filters in the URL and personal selections in the browser. Cap recently viewed vehicles at ten unique IDs and comparison at two. Preserve the existing garage key. Defer new indexes until plans at realistic inventory size justify them.

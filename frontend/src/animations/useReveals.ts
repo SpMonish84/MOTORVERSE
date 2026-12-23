@@ -1,9 +1,14 @@
-﻿import { useEffect } from "react";
+import { usePrefs } from "@/stores/preferences";
+import { useEffect } from "react";
 export function useReveals() {
   useEffect(() => {
     let alive = true,
       cleanup = () => {};
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      usePrefs.getState().low ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
     Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
       ([{ gsap }, { ScrollTrigger }]) => {
         if (!alive) return;

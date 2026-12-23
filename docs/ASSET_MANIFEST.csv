@@ -1,8 +1,8 @@
 vehicle,priority,spec_status,spec_source,checked_on,year,missing_assets,rights
 bentley-continental-gt,2,incomplete,,,,hero gallery thumbnail render,pending
 bmw-m5,2,incomplete,,,,hero gallery thumbnail render,pending
-bmw-r-1300-gs,2,incomplete,,,,hero gallery thumbnail render,pending
-bmw-s-1000-rr,2,partial,https://www.press.bmwgroup.com/italy/article/attachment/T0448265IT/630648,2026-12-23,2025,hero gallery thumbnail render,pending
+bmw-r-1300-gs,2,partial,https://www.press.bmwgroup.com/italy/article/attachment/T0448265IT/630648,2026-12-23,2025,hero gallery thumbnail render,pending
+bmw-s-1000-rr,2,partial,https://www.press.bmwgroup.com/italy/article/attachment/T0448265IT/630648,2026-12-23,2025,hero gallery thumbnail render,Unsplash reference only - see ASSETS.md
 bmw-worldsbk-competition-motorcycle,2,incomplete,,,,hero gallery thumbnail render,pending
 bugatti-chiron,2,incomplete,,,,hero gallery thumbnail render,pending
 demo-formula-1-racing-vehicle,2,incomplete,,,,hero gallery thumbnail render,pending
@@ -10,10 +10,10 @@ demo-le-mans-hypercar,2,incomplete,,,,hero gallery thumbnail render,pending
 ducati-desmosedici-gp,2,incomplete,,,,hero gallery thumbnail render,pending
 ducati-multistrada-v4,2,incomplete,,,,hero gallery thumbnail render,pending
 ducati-panigale-v4,1,partial,https://media.ducati.com/dam/MY25_Panigale_V4_EU_UC662332.pdf,2026-12-23,2025,hero gallery thumbnail render glb poster environment,pending
-ducati-streetfighter-v4,2,incomplete,,,,hero gallery thumbnail render,pending
+ducati-streetfighter-v4,2,partial,https://www.ducati.com/gb/en/bikes/streetfighter/streetfighter-v4/engine,2026-12-23,2025,hero gallery thumbnail render,pending
 ducati-worldsbk-competition-motorcycle,2,incomplete,,,,hero gallery thumbnail render,pending
-ferrari-296-gtb,2,incomplete,,,,hero gallery thumbnail render,pending
-ferrari-sf90-stradale,2,incomplete,,,,hero gallery thumbnail render,pending
+ferrari-296-gtb,2,partial,https://www.ferrari.com/content/dam/ferrari-fcom/old/pdf/CS_296_GTB_final_gbr.pdf,2026-12-23,,hero gallery thumbnail render,Unsplash reference only - see ASSETS.md
+ferrari-sf90-stradale,2,partial,https://cdn.ferrari.com/cms/network/media/pdf/pr_ferrari_sf90_stradale_gbr.pdf,2026-12-23,,hero gallery thumbnail render,pending
 harley-davidson-fat-boy,2,incomplete,,,,hero gallery thumbnail render,pending
 honda-cbr1000rr-r-fireblade,2,incomplete,,,,hero gallery thumbnail render,pending
 honda-rc213v,2,incomplete,,,,hero gallery thumbnail render,pending
@@ -22,14 +22,14 @@ kawasaki-ninja-zx-10r,2,incomplete,,,,hero gallery thumbnail render,pending
 koenigsegg-jesko,2,incomplete,,,,hero gallery thumbnail render,pending
 ktm-1390-super-duke-r,2,incomplete,,,,hero gallery thumbnail render,pending
 ktm-rc16,2,incomplete,,,,hero gallery thumbnail render,pending
-lamborghini-revuelto,2,incomplete,,,,hero gallery thumbnail render,pending
+lamborghini-revuelto,2,partial,https://www.lamborghini.com/en-en/models/revuelto-models/revuelto,2026-12-23,,hero gallery thumbnail render,pending
 lotus-evija,2,incomplete,,,,hero gallery thumbnail render,pending
 mclaren-750s,2,incomplete,,,,hero gallery thumbnail render,pending
 mercedes-amg-gt,2,incomplete,,,,hero gallery thumbnail render,pending
 mercedes-amg-one,2,incomplete,,,,hero gallery thumbnail render,pending
 nissan-gt-r-nismo,2,incomplete,,,,hero gallery thumbnail render,pending
 pagani-utopia,2,incomplete,,,,hero gallery thumbnail render,pending
-porsche-911-gt3-rs,1,partial,https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html,2026-12-23,,hero gallery thumbnail render glb poster environment,pending
+porsche-911-gt3-rs,1,partial,https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html,2026-12-23,,hero gallery thumbnail render glb poster environment,Unsplash reference only - see ASSETS.md
 porsche-911-turbo-s,2,incomplete,,,,hero gallery thumbnail render,pending
 porsche-taycan-turbo-gt,2,incomplete,,,,hero gallery thumbnail render,pending
 rimac-nevera,2,incomplete,,,,hero gallery thumbnail render,pending

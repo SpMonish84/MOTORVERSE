@@ -1,4 +1,5 @@
 "use client";
+import { usePrefs } from "@/stores/preferences";
 import Image from "next/image";
 import { ArrowDown, ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -38,7 +39,8 @@ export function Hero({ browse }: { browse: (kind: string) => void }) {
   const root = useRef<HTMLElement>(null),
     start = useRef([0, 0]);
   const [img, category, line, end, action, kind] = slides[index];
-  const stopped = paused || hidden || away || hover;
+  const { low, ready } = usePrefs();
+  const stopped = low || paused || hidden || away || hover;
   useEffect(() => {
     if (stopped || !matchMedia("(prefers-reduced-motion: reduce)").matches)
       return;
@@ -97,24 +99,26 @@ export function Hero({ browse }: { browse: (kind: string) => void }) {
           move(dx > 0 ? -1 : 1);
       }}
     >
-      {slides.map(([id], i) => (
-        <div key={id} className={"scene " + (id === img ? "current" : "")}>
-          <picture>
-            <source
-              media="(max-width: 700px)"
-              srcSet={`/images/hero/${id}-mobile.webp`}
-            />
-            <Image
-              src={`/images/hero/${id}.webp`}
-              alt=""
-              fill
-              unoptimized
-              fetchPriority={i === 0 ? "high" : "low"}
-              loading={i === 0 ? "eager" : "lazy"}
-            />
-          </picture>
-        </div>
-      ))}
+      {slides.map(([id], i) =>
+        (!ready || low) && id !== img ? null : (
+          <div key={id} className={"scene " + (id === img ? "current" : "")}>
+            <picture>
+              <source
+                media="(max-width: 700px)"
+                srcSet={`/images/hero/${id}-mobile.webp`}
+              />
+              <Image
+                src={`/images/hero/${id}.webp`}
+                alt=""
+                fill
+                unoptimized
+                fetchPriority={i === 0 ? "high" : "low"}
+                loading={i === 0 ? "eager" : "lazy"}
+              />
+            </picture>
+          </div>
+        ),
+      )}
       <div className="heroCopy" key={img} aria-live={paused ? "polite" : "off"}>
         <p className="eyebrow">{category}</p>
         <h1>
@@ -148,6 +152,7 @@ export function Hero({ browse }: { browse: (kind: string) => void }) {
           </div>
           <span>03</span>
           <button
+            hidden={low}
             aria-label={paused ? "Play slideshow" : "Pause slideshow"}
             onClick={() => pause(!paused)}
           >

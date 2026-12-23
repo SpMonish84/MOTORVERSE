@@ -300,3 +300,7 @@ CREATE INDEX catalog_public ON public.vehicles USING btree (kind, category_id, b
 CREATE INDEX ix_vehicles_brand_id ON public.vehicles USING btree (brand_id)
 CREATE INDEX ix_vehicles_series_id ON public.vehicles USING btree (series_id)
 ```
+
+## Discovery · 2026-12-23
+
+No schema change or new index. Alembic remains at mv0001. The development seed applies app/evidence.py only to eligible untouched revision-one rows without existing evidence. A second run updated zero rows. The [40-row register](SPECIFICATIONS.csv) records individual values, market and access date. Eight entries have partial evidence and 32 are incomplete. The Ferrari 296 GTB power applies to Qualify mode. Two USD simulations remain separate from verified specifications. No Indian price conversion was made.

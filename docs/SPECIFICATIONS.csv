@@ -1,0 +1,41 @@
+Manufacturer,Model,Variant,Model year,Market,Class,Source,Accessed,Verified values and units,Status,Price
+Bentley,Continental GT,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+BMW,M5,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+BMW,R 1300 GS,R 1300 GS,2025,Italy,Unconfirmed,https://www.press.bmwgroup.com/italy/article/attachment/T0448265IT/630648,2026-12-23,power_kw=107.000,partial,Unknown
+BMW,S 1000 RR,S 1000 RR,2025,Italy,Unconfirmed,https://www.press.bmwgroup.com/italy/article/attachment/T0448265IT/630648,2026-12-23,power_kw=154.000,partial,Unknown
+BMW,WorldSBK competition motorcycle,Unconfirmed,Unconfirmed,Unknown,Track,,,Unavailable,incomplete,Unknown
+Bugatti,Chiron,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+Demo,Formula 1 racing vehicle,Unconfirmed,Unconfirmed,Unknown,Track,,,Unavailable,incomplete,Unknown
+Demo,Le Mans Hypercar,Unconfirmed,Unconfirmed,Unknown,Track,,,Unavailable,incomplete,Unknown
+Ducati,Desmosedici GP,Unconfirmed,Unconfirmed,Unknown,Track,,,Unavailable,incomplete,Unknown
+Ducati,Multistrada V4,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+Ducati,Panigale V4,Panigale V4,2025,EU,Demo road,https://media.ducati.com/dam/MY25_Panigale_V4_EU_UC662332.pdf,2026-12-23,power_kw=158.900 | engine_configuration=90° V4 | displacement_cc=1103.000 | compression_ratio=14.000,partial,USD simulation
+Ducati,Streetfighter V4,Streetfighter V4,2025,UK,Unconfirmed,https://www.ducati.com/gb/en/bikes/streetfighter/streetfighter-v4/engine,2026-12-23,power_kw=157.400 | torque_nm=120.000,partial,Unknown
+Ducati,WorldSBK competition motorcycle,Unconfirmed,Unconfirmed,Unknown,Track,,,Unavailable,incomplete,Unknown
+Ferrari,296 GTB,296 GTB,Unconfirmed,International launch,Unconfirmed,https://www.ferrari.com/content/dam/ferrari-fcom/old/pdf/CS_296_GTB_final_gbr.pdf,2026-12-23,power_kw=610.000 | zero_100_s=2.900 | displacement_cc=2992.000 | battery_kwh=7.450,partial,Unknown
+Ferrari,SF90 Stradale,SF90 Stradale,Unconfirmed,International launch,Unconfirmed,https://cdn.ferrari.com/cms/network/media/pdf/pr_ferrari_sf90_stradale_gbr.pdf,2026-12-23,top_kmh=340.000 | zero_100_s=2.500,partial,Unknown
+Harley-Davidson,Fat Boy,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+Honda,CBR1000RR-R Fireblade,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+Honda,RC213V,Unconfirmed,Unconfirmed,Unknown,Track,,,Unavailable,incomplete,Unknown
+Kawasaki,Ninja H2R,Unconfirmed,Unconfirmed,Unknown,Track,,,Unavailable,incomplete,Unknown
+Kawasaki,Ninja ZX-10R,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+Koenigsegg,Jesko,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+KTM,1390 Super Duke R,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+KTM,RC16,Unconfirmed,Unconfirmed,Unknown,Track,,,Unavailable,incomplete,Unknown
+Lamborghini,Revuelto,Revuelto,Unconfirmed,Global,Unconfirmed,https://www.lamborghini.com/en-en/models/revuelto-models/revuelto,2026-12-23,power_kw=747.000 | zero_100_s=2.500,partial,Unknown
+Lotus,Evija,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+McLaren,750S,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+Mercedes-AMG,GT,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+Mercedes-AMG,ONE,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+Nissan,GT-R Nismo,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+Pagani,Utopia,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+Porsche,911 GT3 RS,911 GT3 RS,Unconfirmed,International launch,Demo road,https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html,2026-12-23,power_kw=386.000 | top_kmh=296.000 | zero_100_s=3.200,partial,USD simulation
+Porsche,911 Turbo S,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+Porsche,Taycan Turbo GT,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+Rimac,Nevera,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+Royal Enfield,Continental GT 650,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+Suzuki,Hayabusa,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+Toyota,GR Supra,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+Yamaha,MT-10,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+Yamaha,YZF-R1,Unconfirmed,Unconfirmed,Unknown,Unconfirmed,,,Unavailable,incomplete,Unknown
+Yamaha,YZR-M1,Unconfirmed,Unconfirmed,Unknown,Track,,,Unavailable,incomplete,Unknown

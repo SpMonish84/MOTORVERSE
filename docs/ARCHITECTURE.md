@@ -45,3 +45,7 @@ flowchart LR
 Ignore stale quote responses by sequence. Restore archived choices read-only until replaced.
 
 _MOTORVERSE / Foundation_
+
+## Discovery · 2026-12-23
+
+The Next.js (discovery) route group shares navigation and dialogs. features/discovery owns the catalogue, finder and vehicle UI. services/discovery validates API responses. stores/preferences hydrates local selections and presentation choices. URL parameters represent catalogue queries. The API applies public visibility before aggregation and ranking in PostgreSQL.

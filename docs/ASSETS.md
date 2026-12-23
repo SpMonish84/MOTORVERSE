@@ -44,3 +44,15 @@ Paths relative to frontend/public/images. The first eleven rows are local WebP c
 The last four are generated concept artwork made for this project with OpenAI image generation, with no external source URL or third-party attribution requirement. No claim of exclusive rights. The geometric wordmark, M icon and 180px Apple icon are project artwork. Space Grotesk, Inter and JetBrains Mono are self-hosted through Fontsource variable packages under SIL OFL 1.1. Retain each package licence. No GLB, manufacturer campaign creative or race timing data added.
 
 The mobile variants hero/scarlet-mobile.webp (34,098 bytes), hero/rider-mobile.webp (37,750 bytes) and hero/tunnel-mobile.webp (35,432 bytes) are 1050 × 525 derivatives of the corresponding generated artwork. See [SHA-256 inventory](homepage.sha256). All local conversions omit source EXIF. The homepage uses the road and racing photography as category context only.
+
+## Discovery · 2026-12-23
+
+Files under frontend/public/images/catalogue are local WebP derivatives with metadata removed. Each original was available under the [Unsplash License](https://unsplash.com/license) on 2026-12-23. Attribution is appreciated. These references establish no manufacturer endorsement, model year or rights to third-party marks.
+
+| File | Creator and source | Dimensions | Bytes | Use |
+| --- | --- | --- | ---: | --- |
+| eUDs6kqCxig.webp | [Cash Macanaya](https://unsplash.com/photos/a-white-porsche-911-gt3-rs-parked-eUDs6kqCxig) | 1000 × 1250 | 200366 | Porsche 911 GT3 RS render |
+| QrAHF1MMsW0.webp | [Cameron Cho](https://unsplash.com/photos/a-close-up-of-the-front-of-a-blue-motorcycle-QrAHF1MMsW0) | 1200 × 800 | 66006 | BMW S 1000 RR detail |
+| HLWuzJQES8A.webp | [Mathew Antony](https://unsplash.com/photos/a-yellow-and-black-sports-car-parked-in-a-garage-HLWuzJQES8A) | 702 × 1250 | 40892 | Ferrari 296 GTB rear |
+
+The manifest tracks outstanding vehicle-specific sets. Other cards reuse labelled editorial imagery. Manufacturer evidence links grant no image licence.

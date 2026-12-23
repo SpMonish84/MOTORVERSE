@@ -14,3 +14,7 @@ One engineer, timeboxed to one day per row including verification. This is a str
 If behind, cut optional choreography and content breadth first. Keep image journey for local review. Never drop permission, concurrency or licensing gates. Public release requires all P0 gates plus approved hosting. P1 then P2 follow sitemap order outside sprint.
 
 _MOTORVERSE / Foundation_
+
+## Discovery · 2026-12-23
+
+Dedicated catalogue routes and the finder are implemented. Next, expand profiles with licensed model and year imagery, market-specific specifications and comparable prices. Profile queries on a larger dataset before expanding traffic. Keep account sync and 3D work separate.

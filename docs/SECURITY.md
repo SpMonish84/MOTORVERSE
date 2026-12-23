@@ -21,3 +21,7 @@ Random 32-byte opaque session, digest only in DB, 30 min idle and 12 h absolute.
 Limit JSON to 64 KiB, parameterize values and allowlist sorting. Escape output, no raw HTML. CSP default-src 'self', nonce scripts, object-src 'none', base-uri 'none', frame-ancestors 'none', allow blob images/workers only if tested necessary. Test Next hydration with nonce and dynamic rendering. No uploads. Least privilege DB role, separate migration role, ignored local env and host secrets. Audit privileged writes and security events without credentials, tokens or bodies. Log request ID, route template, status and duration. Restrict audit access and purge expired sessions and rate buckets. Review retention before public launch.
 
 _MOTORVERSE / Foundation_
+
+## Discovery · 2026-12-23
+
+Discovery uses public reads and bounded validated request bodies. SQL values are bound and ordering uses allowed fields. Responses omit hidden selections. Search URLs can appear in browser history and server logs. Saved UUIDs, recent views, comparisons, searches and display choices stay in local storage and can be cleared through site data. Blocked storage falls back to in-memory state. The frontend disables framing and MIME sniffing. Keep API origin configuration trusted.

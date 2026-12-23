@@ -38,3 +38,19 @@ npm.cmd run build
 npm.cmd run start -- -p 3100
 ```
 In a second frontend terminal run npm.cmd test. Playwright uses Chrome with WebGL disabled for the responsive and accessibility pass. Screenshots remain under .cache/review at the root. Run npx.cmd --no-install lighthouse http://127.0.0.1:3100/ --chrome-flags=--headless=new --output=json --output-path=../.cache/review/mobile.json and repeat with --preset=desktop and desktop.json. Browser tests require the seeded local API.
+
+## Discovery · 2026-12-23
+
+The backend suite passed 57 cases with 96.89% statement coverage. Run the development seed before browser checks because the isolated database fixture separately tests enrichment. For the review build set `$env:MOTORVERSE_SITE_ORIGIN="http://127.0.0.1:3105"` alongside MOTORVERSE_API_ORIGIN before building, then start on port 3105. Set TEST_URL and use the frontend directory.
+
+```powershell
+$env:TEST_URL="http://127.0.0.1:3105"
+$env:MV_BROWSER="webkit"
+npm.cmd test -- discovery
+$env:MV_BROWSER="firefox"
+npm.cmd test -- discovery
+$env:MV_BROWSER=$null
+npm.cmd test
+```
+
+Playwright Firefox and WebKit binaries must be available in the configured browser cache. Chrome runs the five home tests plus six discovery tests. Each catalogue checks 320, 375, 390, 430, 768, 1024, 1366, 1440 and 1920 CSS pixels. The 320 px pass checks drawer focus restoration and axe violations. The suite also checks history, persistence, search, recommendations, failure recovery and comparison. Screenshots and Lighthouse JSON stay in .cache/review/prompt-05. These are local browser checks with emulated viewport sizes.

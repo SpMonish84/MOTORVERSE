@@ -1,5 +1,5 @@
-﻿import { z } from "zod";
-const machine = z.object({
+import { z } from "zod";
+export const machine = z.object({
   id: z.uuid(),
   name: z.string(),
   brand: z.string(),
@@ -7,6 +7,17 @@ const machine = z.object({
   kind: z.enum(["car", "bike"]),
   category: z.string(),
   model_year: z.number().nullable(),
+  road_legal: z.boolean().nullable(),
+  variant: z.string().nullable(),
+  fuel: z.string().nullable(),
+  transmission: z.string().nullable(),
+  power_kw: z.number().nullable().optional(),
+  torque_nm: z.number().nullable().optional(),
+  zero_100_s: z.number().nullable().optional(),
+  displacement_cc: z.number().nullable().optional(),
+  base_cents: z.number().nullable(),
+  demo_price: z.boolean(),
+  currency: z.string().nullable(),
   competition_only: z.boolean(),
   verification: z.string(),
   source_url: z.url().nullable(),
@@ -14,7 +25,7 @@ const machine = z.object({
 export type Machine = z.infer<typeof machine>;
 export const title = (v: Machine) =>
   `${({ bmw: "BMW", ktm: "KTM", "mercedes-amg": "Mercedes-AMG" } as Record<string, string>)[v.brand] || v.brand[0].toUpperCase() + v.brand.slice(1).replaceAll("-", " ")} ${v.name}`;
-const page = z.object({ items: z.array(machine), total: z.number() });
+export const page = z.object({ items: z.array(machine), total: z.number() });
 const comparison = z.object({
   vehicles: z.array(machine),
   rows: z.array(
@@ -27,13 +38,17 @@ const comparison = z.object({
   ),
 });
 export type Comparison = z.infer<typeof comparison>;
-async function request<T>(
+export async function request<T>(
   path: string,
   schema: z.ZodType<T>,
   body?: unknown,
+  signal?: AbortSignal,
 ): Promise<T> {
   const res = await fetch("/api/v1/" + path, {
-    signal: AbortSignal.timeout(6500),
+    signal: AbortSignal.any([
+      AbortSignal.timeout(6500),
+      ...(signal ? [signal] : []),
+    ]),
     ...(body
       ? {
           method: "POST",
@@ -42,7 +57,14 @@ async function request<T>(
         }
       : {}),
   });
-  if (!res.ok) throw new Error("Catalogue request failed");
+  if (!res.ok)
+    throw new Error(
+      res.status === 422
+        ? "Check your filters and ranges."
+        : res.status === 404
+          ? "Machine unavailable."
+          : "Catalogue unavailable. Try again.",
+    );
   return schema.parse(await res.json());
 }
 export async function catalogue() {

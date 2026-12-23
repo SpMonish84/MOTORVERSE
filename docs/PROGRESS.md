@@ -22,3 +22,7 @@ Verified SpMonish84, created the private MOTORVERSE repository and configured HT
 
 ## Prompt 04 • 2026-12-23
 Implemented eight homepage sections, responsive navigation, original branding, category art, a searchable detail dialog, live comparisons and local garage. Eleven licensed photographs, three generated hero concepts and mobile derivatives documented. Production build, TypeScript, ESLint, Ruff, Pyright, dependency consistency and Alembic checks passed. Backend 37 passed with 96.73% coverage. Five Chrome tests passed including touch, offline recovery, modal keyboard navigation and real API usage. No tagged axe violations on the default desktop homepage. Reviewed screenshots at .cache/review and fixed hero crops. Checked widths 320, 375, 390, 430, 768, 1024, 1366, 1440 and 1920. See PERFORMANCE for final lab measurements. Repository already public, no deployment. Next prioritize model-specific media rights and dedicated vehicle discovery and detail pages.
+
+## Discovery · 2026-12-23
+
+Both catalogues and the guided finder now use the public API. Detail pages support local history and related vehicles. The development database has eight partially sourced entries after enrichment. See SPECIFICATIONS.csv for outstanding gaps.

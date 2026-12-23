@@ -21,3 +21,7 @@ _MOTORVERSE / Foundation_
 
 ## Homepage implementation
 The slanted M and custom letter paths have light and dark variants. Space Grotesk, Inter and JetBrains Mono load locally via Fontsource variable CSS with unicode ranges. Masks preserve vehicle framing below the headline on narrow screens. Header tools collapse below 951px. Native modal navigation retains focus and scroll. The light studio and alternating machine sheets separate category photography from named records without matching photos.
+
+## Discovery · 2026-12-23
+
+Cars and motorcycles have distinct editorial headers. Shared controls expose grid and list views, active filters, a modal filter drawer and a comparison tray. Unknown specifications stay unavailable. Category illustrations carry context labels to distinguish them from vehicle references.

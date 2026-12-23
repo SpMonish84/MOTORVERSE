@@ -189,6 +189,9 @@ if __name__ == "__main__":
     try:
         with engine.begin() as connection:
             count = seed(connection)
+            from app.evidence import enrich
+
+            print(f"Reviewed {enrich(connection)} additional records")
         print(f"Added {count} vehicles")
     finally:
         engine.dispose()

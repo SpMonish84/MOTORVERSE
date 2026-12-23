@@ -1,4 +1,13 @@
 "use client";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import {
+  usePrefs,
+  useLoadPrefs,
+  remember,
+  toggleId,
+} from "@/stores/preferences";
+import { href } from "@/services/discovery";
 import { useEffect, useState, useRef, type ReactNode } from "react";
 import {
   QueryClient,
@@ -35,6 +44,8 @@ const names: Record<string, string> = {
   endurance: "Endurance",
 };
 function Home() {
+  const router = useRouter();
+  useLoadPrefs();
   useReveals();
   const modal = useRef<HTMLDialogElement>(null),
     header = useRef<HTMLElement>(null);
@@ -42,8 +53,7 @@ function Home() {
     [text, setText] = useState(""),
     [current, setCurrent] = useState<Machine>(),
     [first, setFirst] = useState<Machine>();
-  const [saved, setSaved] = useState<string[]>([]),
-    [temporary, setTemporary] = useState(false);
+  const { saved, temporary, selected, update } = usePrefs();
   const { data, isError, refetch } = useQuery({
     queryKey: ["catalogue"],
     queryFn: catalogue,
@@ -54,7 +64,8 @@ function Home() {
       const head = header.current!;
       head.classList.toggle("solid", scrollY > 32);
       for (const a of head.querySelectorAll<HTMLAnchorElement>("nav a")) {
-        const section = document.querySelector(a.hash)?.getBoundingClientRect();
+        const section =
+          a.hash && document.querySelector(a.hash)?.getBoundingClientRect();
         if (section && section.top < 130 && section.bottom > 130)
           a.setAttribute("aria-current", "location");
         else a.removeAttribute("aria-current");
@@ -62,18 +73,7 @@ function Home() {
     }
     scroll();
     window.addEventListener("scroll", scroll, { passive: true });
-    const frame = requestAnimationFrame(() => {
-      try {
-        const previous = JSON.parse(localStorage.getItem("mv-saved") || "[]");
-        if (Array.isArray(previous)) setSaved(previous);
-      } catch {
-        setTemporary(true);
-      }
-    });
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", scroll);
-    };
+    return () => window.removeEventListener("scroll", scroll);
   }, []);
   function open(name: string) {
     setPanel(name);
@@ -90,25 +90,19 @@ function Home() {
   }
   const close = () => modal.current?.close();
   function inspect(v: Machine) {
+    remember(v.id);
     setCurrent(v);
     open("detail");
   }
   function choose(v: Machine) {
+    update({ selected: [v.id] });
     setFirst(v);
     close();
     location.hash = "compare";
     document.getElementById("compare")?.focus({ preventScroll: true });
   }
   function save(v: Machine) {
-    const next = saved.includes(v.id)
-      ? saved.filter((id) => id !== v.id)
-      : [...saved, v.id];
-    setSaved(next);
-    try {
-      localStorage.setItem("mv-saved", JSON.stringify(next));
-    } catch {
-      setTemporary(true);
-    }
+    update({ saved: toggleId(saved, v.id) });
   }
   function control(v: Machine) {
     return <Save saved={saved.includes(v.id)} toggle={() => save(v)} />;
@@ -145,8 +139,9 @@ function Home() {
   );
   const links = (
     <>
-      <button onClick={() => open("car")}>Cars</button>
-      <button onClick={() => open("bike")}>Motorcycles</button>
+      <Link href="/cars">Cars</Link>
+      <Link href="/motorcycles">Motorcycles</Link>
+      <Link href="/discover">Discover</Link>
       <a href="#motorsport" onClick={close}>
         Motorsport
       </a>
@@ -195,7 +190,9 @@ function Home() {
       </header>
       <main>
         <Hero browse={open} />
-        <Split browse={open} />
+        <Split
+          browse={(k) => router.push(k === "car" ? "/cars" : "/motorcycles")}
+        />
         <section id="featured" className="featured blockSpace">
           <p className="eyebrow">From the catalogue</p>
           {status(
@@ -215,7 +212,14 @@ function Home() {
           <h2>
             Side by side<em>.</em>
           </h2>
-          {status(<Comparison key={first?.id} initial={first} list={list} />)}
+          {status(
+            <Comparison
+              key={first?.id}
+              initial={first ?? list.find((v) => v.id === selected[0])}
+              second={list.find((v) => v.id === selected[1])}
+              list={list}
+            />,
+          )}
         </section>
         <section className="garage blockSpace">
           <p className="eyebrow">Personal garage</p>
@@ -264,7 +268,17 @@ function Home() {
         </div>
         {panel === "menu" ? (
           <nav aria-label="Mobile">
-            {links}
+            <button onClick={() => open("car")}>Cars</button>
+            <button onClick={() => open("bike")}>Motorcycles</button>
+            <Link href="/cars">Car catalogue</Link>
+            <Link href="/motorcycles">Bike catalogue</Link>
+            <Link href="/discover">Discover</Link>
+            <a href="#motorsport" onClick={close}>
+              Motorsport
+            </a>
+            <a href="#compare" onClick={close}>
+              Compare
+            </a>
             <button onClick={() => open("garage")}>Garage</button>
             <button onClick={() => open("account")}>Account</button>
           </nav>
@@ -280,6 +294,7 @@ function Home() {
           </>
         ) : panel === "detail" && current ? (
           <>
+            <Link href={href(current)}>Full details</Link>
             <Detail vehicle={current} choose={choose} />
             {control(current)}
             <button onClick={() => open("search")}>Browse all</button>
@@ -294,6 +309,20 @@ function Home() {
                     ? "Shortlist available for this session only."
                     : "Saved on this device."}
                 </p>
+              )}
+              {(panel === "car" || panel === "bike" || panel === "search") && (
+                <div className="between">
+                  {panel !== "bike" && (
+                    <Link href={"/cars?q=" + encodeURIComponent(text)}>
+                      Car catalogue
+                    </Link>
+                  )}
+                  {panel !== "car" && (
+                    <Link href={"/motorcycles?q=" + encodeURIComponent(text)}>
+                      Bike catalogue
+                    </Link>
+                  )}
+                </div>
               )}
               <input
                 aria-label="Filter machines"
