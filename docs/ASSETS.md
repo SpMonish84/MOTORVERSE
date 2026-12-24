@@ -64,3 +64,7 @@ The showroom uses the three catalogue references above. Each has a single-image 
 ## Yamaha archive and studio · 2026-12-24
 
 [Yamaha and MotoGP photo register](YAMAHA_ASSETS.csv) covers 17 WebP files. [Attribution and share-alike terms](../frontend/public/images/heritage/CREDITS.md) travel with the assets. No model-specific imagery is inferred for unpictured editions.
+
+## MOTORVERSE Studio · 2026-12-24
+
+[3D approval register](3D_ASSETS.md) records the two original procedures and the external candidates excluded from the repository. The new R15M reference shows the 2026 ABS 70th Anniversary edition. See [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2026_Yamaha_YZF-R15M_ABS_70th_Anniversary_Edition_155_(20260208).jpg) for the original by オーバードライブ83 under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The register now contains 15 Yamaha motorcycle references and three Rossi racing photographs.

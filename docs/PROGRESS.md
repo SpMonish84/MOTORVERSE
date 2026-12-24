@@ -36,3 +36,9 @@ The two detail routes now use a shared showroom system for all 40 published vehi
 The local catalogue now holds 105 vehicles including 65 Yamaha release and prototype records. Added filtered timelines, special edition links, two motorsport features, source-aware detail pages and four-way comparisons with local costs. See YAMAHA_COLLECTION.md for scope and exclusions.
 
 Migration checks and 64 backend tests passed at 96.72% coverage. The existing 37 frontend tests and two new browser scenarios passed in Chrome, Firefox and WebKit. Captured and inspected 20 screens in .cache/review/prompt-07. Frontend build, lint, TypeScript, npm audit, pip check, Ruff and Pyright passed. The local mixed workload still has a 1.28 s p95 at 50 clients. Next review primary evidence, expand edition imagery and measure the API under sustained load. No public deployment.
+
+## MOTORVERSE Studio · 2026-12-24
+
+Released the local R-Sport and GT configurators with original geometry, priced choices, a static fallback, named garage builds and versioned links. All 105 published vehicles remain separate. Added the R15M anniversary reference, R46 and 2005 MotoGP context, and adjacent-pair comparison controls. See CONFIGURATOR.md and GRAPHICS_PERFORMANCE.md.
+
+Backend passed 66 tests at 96.73% coverage. Chrome passed 46, Firefox and WebKit each passed 45 with the dedicated Chrome graphics scenario skipped. Lint, typecheck, build, Ruff, Pyright, Alembic and dependency checks passed. Verified live WebGL changes, context loss, recovery and the contrast correction for the pair selector. Reviewed 20 local screenshots. Next confirm exact-model redistribution rights and test on physical phones. No public deployment.

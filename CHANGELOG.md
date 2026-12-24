@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 · Studio
+
+- Built MOTORVERSE Studio with original R-Sport and GT geometry, selectable lighting, material and wheel changes, demand rendering and static illustrations.
+- Reused the configuration preview service for simulated concept options. Added versioned local builds, history, comparison, sharing, image capture and printable summaries.
+- Added an R15M anniversary photo reference, R46 and 2005 M1 context, and two-column comparison switching.
+
 ## 2026-12-24
 
 - Added 65 Yamaha releases and seasons, 14 edition references, three racing photographs and 14 motorcycle images. Preserved the original 40 vehicle IDs.

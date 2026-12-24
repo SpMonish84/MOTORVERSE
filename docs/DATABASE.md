@@ -316,3 +316,7 @@ The register has 40 vehicle rows. Eight are partial and 32 have no verified fiel
 Revision mv0002 adds vehicle_heritage, keyed by vehicle_id with a cascading foreign key, family and a JSONB release document. The vehicle row links brand, category, competition classification and existing spec storage. A single document keeps regional colours, edition IDs, provenance and photograph keys with the release. Edition IDs are checked across the curated fixtures in tests. Their uniqueness is not enforced inside JSON by PostgreSQL.
 
 Use alembic upgrade head before python -m app.seed --development. Only the importer adds records. On an isolated database the test suite upgrades, downgrades and upgrades again. Downgrading drops the archive table and its metadata while the imported vehicles survive. Back up before any real rollback. Restore that metadata from backup before reusing the importer because existing slugs are skipped.
+
+## MOTORVERSE Studio · 2026-12-24
+
+No database migration is required. Two versioned concept definitions live outside retail inventory and use the existing option schema and server quote calculation. There are still 105 published catalogue vehicles. Local build names and drafts stay on the device. Existing PostgreSQL garage references, revisions and option conflict rows remain intact.

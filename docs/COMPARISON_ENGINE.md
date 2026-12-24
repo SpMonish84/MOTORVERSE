@@ -1,6 +1,6 @@
-﻿# Comparison studio
+# Comparison studio
 
-Open [/compare](http://127.0.0.1:3105/compare). Search by model or manufacturer. The picker requests 24 results at a time. Add two to four machines, move a column left or replace it. On smaller screens scroll horizontally to see the other columns. The specification label stays pinned. Use the reference selector to change the baseline, search row labels and collapse groups.
+Open [/compare](http://127.0.0.1:3105/compare). Search by model or manufacturer. The picker requests 24 results at a time. Add two to four machines, move a column left or replace it. Choose Pair 1 + 2, Pair 2 + 3 or Pair 3 + 4 to focus on adjacent vehicles. All columns restores the full selection. Changing the visible lineup resets the matrix filters and local estimates. On smaller screens scroll horizontally to see the other columns. The specification label stays pinned. Use the reference selector to change the baseline, search row labels and collapse groups.
 
 ## Contracts and persistence
 

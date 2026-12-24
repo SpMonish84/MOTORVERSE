@@ -16,11 +16,15 @@ Comparisons can mislead when one motorcycle reports dry weight, another reports 
 | Comparison | Two to four vehicles, normalized units, missing values and separate weight bases |
 | Price preview | Server-calculated demo prices for two vehicles, with defaults and incompatible option checks |
 | Database integrity | One active reservation per slot and driver-hour, tested with concurrent PostgreSQL transactions |
-| Quality | 64 backend tests passed locally with 96.72% statement coverage on 2026-12-24 |
+| Quality | 66 backend tests passed locally with 96.73% statement coverage on 2026-12-24 |
 
 Explore the [Yamaha archive](docs/YAMAHA_COLLECTION.md), [Rossi and MotoGP history](docs/YAMAHA_MOTORSPORT.md) and [comparison studio](docs/COMPARISON_ENGINE.md).
 
-Fifty entries have partial technical sheets. Another 55 await specification research. Configurator prices are simulated. Archive launch prices are historical. Authentication, synced garages, bookings and 3D rendering are planned.
+Fifty entries have partial technical sheets. Another 55 await specification research. Configurator prices are simulated. Archive launch prices are historical. Authentication, synced garages and bookings are planned.
+
+## MOTORVERSE Studio
+
+**Your Machine. Your Identity.** Open [the studio](http://127.0.0.1:3105/configurator) to customise the original [R-Sport](http://127.0.0.1:3105/configurator/r-sport) or [GT](http://127.0.0.1:3105/configurator/gt). Both support 3D orbit, static fallback, server-priced options, saved builds, sharing and print. See [studio controls](docs/CONFIGURATOR.md), [rights register](docs/3D_ASSETS.md), [configuration rules](docs/CONFIGURATION_RULES.md) and [performance](docs/GRAPHICS_PERFORMANCE.md).
 
 ## Architecture
 
@@ -102,7 +106,7 @@ npm.cmd --prefix frontend run build
 - **Security** — Keep services on loopback. Public writes are limited to stateless comparison and preview requests. [Security plan](docs/SECURITY.md) and [known issues](docs/KNOWN_ISSUES.md) cover the work required before public access.
 - **Performance** — Targets include API p95 below 300 ms and LCP at or below 2.5 s. [Local measurements](docs/PERFORMANCE.md) cover a small catalogue. Production performance remains unverified.
 - **Roadmap** — Review sources and asset rights, extend verified vehicle evidence, then add configurators and authenticated workflows. See [milestones](docs/ROADMAP.md) and [progress](docs/PROGRESS.md).
-- **Attribution** — See the [rights register](docs/ASSETS.md) and [asset manifest](docs/ASSET_MANIFEST.csv). Includes editorial photos and concept artwork. No manufacturer campaign assets or 3D models.
+- **Attribution** — See the [rights register](docs/ASSETS.md) and [asset manifest](docs/ASSET_MANIFEST.csv). Includes editorial photos and concept artwork. The two procedural 3D concepts are original. No manufacturer 3D models are distributed.
 
 ## Homepage review
 The hero, split discovery, featured rail, engineering panels, two-image studio, race series, comparison and garage work without WebGL. Category imagery is separate from vehicle evidence. See [production browser checks](docs/TESTING.md). Production builds use MOTORVERSE_API_ORIGIN if set or expect same-origin routing. Set MOTORVERSE_SITE_ORIGIN only for an approved canonical website.

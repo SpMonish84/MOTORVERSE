@@ -29,3 +29,7 @@ Discovery uses public reads and bounded validated request bodies. SQL values are
 ## Vehicle showrooms · 2026-12-23
 
 Only the configured API origin receives server requests. Slugs are constrained before fetching, public visibility is enforced in SQL, and wrong-kind records fail closed. Source links require HTTPS. JSON-LD escapes less-than signs before insertion. Image and recording paths are local. Form values remain in memory. Requests retain the API size limits, no-store policy and redacted failure response. A strict nonce-based CSP remains outstanding because the app uses inline initialization and framework scripts. Existing frame, MIME and referrer policies remain active.
+
+## MOTORVERSE Studio · 2026-12-24
+
+Only known concept slugs and versioned, bounded choice codes reach studio geometry. The application does not load arbitrary model URLs. Stable IDs carry no permission. The backend checks vehicle availability, revision, option group membership and conflicts and sums approved cent values. It rejects extra fields and oversized requests. The client validates saved names and codes, excludes names and prices from links and uses fixed filenames for PNG downloads. Local storage remains accessible to other users of the same browser profile.

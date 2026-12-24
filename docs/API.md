@@ -89,3 +89,7 @@ GET /api/v1/showrooms/{kind}/{slug} accepts car or bike and a canonical catalogu
 GET /api/v1/heritage/yamaha returns up to 100 published archive cards in slug order. Optional family=r15 selects a family. Offset accepts 0–10000. Cards omit the metrics map and expose power separately in kW. GET /api/v1/showrooms/bike/yamaha-r15m includes the full archive and source sheet. Older records have archive set to null.
 
 POST /api/v1/compare/studio accepts the existing comparison request body with two to four distinct UUIDs under ids. It returns ordered showroom objects, 422 on duplicates or bad cardinality, and 404 for unavailable records. No user estimates are sent.
+
+## MOTORVERSE Studio · 2026-12-24
+
+GET /api/v1/configurations/concepts/{slug} accepts r-sport or gt and returns a stable UUID, revision, option catalog, conflicts, package guidance and a simulated USD base. Pass that UUID and up to 32 distinct option_ids to POST /api/v1/configurations/preview with revision 1. The existing preview response adds a rules array. See [examples](CONFIGURATION_RULES.md).

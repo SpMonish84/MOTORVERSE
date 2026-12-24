@@ -27,4 +27,8 @@ Model-specific imagery covers three vehicles. No authenticated engine recordings
 
 ## Yamaha archive and studio · 2026-12-24
 
-The timeline is selective. 55 vehicles lack technical sheets and no sheet is complete. Exact R15M, team-edition and many track photographs remain outstanding. The release register separates regional variants and years. Current pricing, complete race telemetry and registration status remain unverified. Recommendations abstain on missing measures. Archive UI supports the first 100 records per query. The 50-client mixed workload reached 1281 ms p95. The legacy homepage still reads the full summary list. See YAMAHA_COLLECTION.md.
+The timeline is selective. 55 vehicles lack technical sheets and no sheet is complete. Exact Indian launch R15M, team-edition and many track photographs remain outstanding. The release register separates regional variants and years. Current pricing, complete race telemetry and registration status remain unverified. Recommendations abstain on missing measures. Archive UI supports the first 100 records per query. The 50-client mixed workload reached 1281 ms p95. The legacy homepage still reads the full summary list. See YAMAHA_COLLECTION.md.
+
+## MOTORVERSE Studio · 2026-12-24
+
+Branded models remain unapproved. No vehicle GLB, detailed GT interior, official paint matching or manufacturer pricing is included. The static drawing communicates a subset of visible changes. A build uses one renderer and an original/custom toggle. Changing concept or graphics quality recreates the scene. Physical iPhone and Android performance is unverified. The test runner reports Three.js CommonJS and Clock deprecation messages. Local garage storage is device-specific.

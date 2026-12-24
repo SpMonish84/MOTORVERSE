@@ -120,3 +120,7 @@ Local HTTPX load used one Uvicorn worker, a warm connection pool and 16 requests
 | 50 | 800 | 101.97 | 325.88 | 1281.11 |
 
 The first 50-client run with full showroom archive responses reached 2569 ms p95. The lighter card response reduced payload and validation. Local build and browser work overlapped parts of these short tests. Repeat with an idle host and longer measurement window before drawing capacity conclusions.
+
+## MOTORVERSE Studio · 2026-12-24
+
+See [graphics measurements](GRAPHICS_PERFORMANCE.md). The initial comparison and Yamaha experiences keep the Three.js renderer behind a separate route and dynamic import. Lighthouse scores cannot establish frame rate.

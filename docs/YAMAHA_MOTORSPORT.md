@@ -18,3 +18,7 @@ The [independent editorial](http://127.0.0.1:3105/motorsport/legends/valentino-r
 Sources include [Yamaha’s first title account](https://global.yamaha-motor.com/news/2004/1018/rossi.html), [season archive](https://global.yamaha-motor.com/race/wgp-50th/race_archive/season2000_10/), [Yamaha career totals](https://global.yamaha-motor.com/news/2023/0501/corporate.html), [MotoGP rider profile](https://www.motogp.com/en/riders/valentino-rossi-undefined/d6f009a8-5a57-49b1-8c68-a9c78349d500) and [Legend induction](https://www.motogp.com/en/news/2021/11/14/valentino-rossi-named-motogp-legend/186201).
 
 The three racing photographs show Donington in 2005, Sachsenring in 2009 and Assen in 2015. Follow [the asset register](YAMAHA_ASSETS.csv) for individual licences. No endorsement is implied.
+
+## MOTORVERSE Studio · 2026-12-24
+
+Yamaha documents the [2005 YZR-M1 0WP4](https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0wp4/) with a 990 cc inline four and gear-driven camshafts. [Moto.it’s contemporary report](https://www.moto.it/news/nuova-yzf-r6-liscia-ovalentino-rossi-785.html) identifies the yellow and black R46 reveal at Valencia with Rossi and designer Aldo Drudi. These references add historical context without creating duplicate catalogue entries.

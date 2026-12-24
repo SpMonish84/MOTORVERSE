@@ -66,3 +66,7 @@ The backend suite now expects a single query for populated pages. Empty out-of-r
 ## Yamaha archive and studio · 2026-12-24
 
 Run the development seed after migration, then start the frontend with MOTORVERSE_API_ORIGIN pointing at the local backend. Set TEST_URL to the web origin. From frontend, npm.cmd test -- archive.spec runs both new browser scenarios. Leave MV_BROWSER unset for Chrome and set it to firefox or webkit for each other run. Chromium screenshots go to .cache/review/prompt-07. The isolated backend test verifies import idempotence, stable release and edition counts, race eligibility, ordering and rejected selections.
+
+## MOTORVERSE Studio · 2026-12-24
+
+With the frontend configured to reach the backend, set TEST_URL to the web origin. Run npm.cmd test -- configurator.spec from frontend. The tests validate geometry and versioned history without a GPU, cover low data and missing graphics, and launch a separate WebGL-enabled Chrome context for actual materials, wheel meshes, camera motion, environment changes, PNG download, context loss and recovery. Firefox and WebKit skip that Chrome-only scenario. The ordinary Chromium profile deliberately disables WebGL. The archive suite now checks both R15M attribution context and an actual missing-asset case, plus two-column switching.

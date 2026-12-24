@@ -57,3 +57,7 @@ The shared showroom server module validates kind and slug, requests the public F
 ## Yamaha archive and studio · 2026-12-24
 
 The archive joins published vehicle rows to one release document each. Next renders the market and edition facets on the server and sends the displayed entries, initially twelve. Family pages use scoped reads and a 60-second revalidation window. The initial manufacturer index supports 100 releases. Extend the page fetch before importing another large batch. The comparison picker uses paged requests and cancellation. Shared comparisons validate the ID list before server rendering, hydrate the query cache and keep private inputs in the browser.
+
+## MOTORVERSE Studio · 2026-12-24
+
+A route-scoped dynamic import loads React Three Fiber, Three.js and local procedural geometry. The demand-rendered scene owns its meshes, OrbitControls, environment and textures. Zustand supplies the existing device preference. Immutable component state tracks the draft and undo stack. TanStack Query binds the concept manifest to the existing preview endpoint. Read [the studio guide](CONFIGURATOR.md).
