@@ -48,3 +48,9 @@ Backend passed 66 tests at 96.73% coverage. Chrome passed 46, Firefox and WebKit
 Added member accounts, dashboard, garage search, comparison handoff and Studio build management. Alembic mv0003 adds rate counters and concept builds alongside existing users, sessions and garage items. Confirmed 105 vehicles after migration.
 
 Backend passed 70 tests at 97.01% coverage. Ruff, Pyright, dependency checks, schema checks, lint and TypeScript passed. The Next production build exited successfully and served the tested routes. A Windows libuv assertion appeared during worker shutdown. Targeted account and configurator scenarios passed in Chrome, Firefox and WebKit after fixing the logout notification race and waiting for authenticated navigation. The GPU case runs only in Chrome. Reviewed login, overview, garage and builds with axe and local captures. Next connect verified email and password recovery. No deployment.
+
+## 2026-12-24 · Prompt 10
+
+Applied mv0004 and seeded five simulated labs. Confirmed the two-customer race yields 200 and 409. The raw database race also passed. Recorded 71 backend passes at 95.64% coverage, clean schema, Ruff, Pyright, lint, typecheck and Next production build. Chrome passed the isolated reservation and admin workflow including four axe checks, rescheduling and cancellation. Four local captures reviewed.
+
+For a repeat run, serve the frontend on 127.0.0.1:3105 and set TEST_URL to http://127.0.0.1:3105. Run python -m tests.booking_browser from backend with the virtual environment active. This starts a disposable API on port 8110 and drops its isolated PostgreSQL database on exit. The booking calendar needs periodic manual extension. Next validate on physical mobile devices. No external communications or deployment.

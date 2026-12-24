@@ -15,7 +15,15 @@ Invoke-RestMethod "$api/compare" -Method Post -ContentType application/json -Bod
 Invoke-RestMethod "$api/configurations/preview" -Method Post -ContentType application/json -Body (@{vehicle_id=$machines[0].id;revision=$machines[0].revision;option_ids=@()} | ConvertTo-Json)
 ```
 
-Errors carry error.code, message and request_id. Missing records 404, obsolete revision 409, missing Content-Length or >64 KiB POST 413, query >4096 bytes 414, validation 422. See [OpenAPI](http://localhost:8000/docs). Admin and booking operations remain pending.
+Errors carry error.code, message and request_id. Missing records 404, obsolete revision 409, missing Content-Length or >64 KiB POST 413, query >4096 bytes 414, validation 422. See [OpenAPI](http://localhost:8000/docs). Reservation and admin POSTs require the account CSRF header and exact Origin.
+
+## Simulated appointments · /api/v1
+
+- Public GET /availability/{slug} lists compatible open slots in UTC. The UI displays Asia/Kolkata.
+- POST /bookings accepts slot_id, vehicle_id, location_id and a UUID request_key. Replaying the same request returns the same id. A changed payload, taken slot, incompatible vehicle or customer overlap returns 409.
+- GET /bookings accepts page and group (all, upcoming, completed, cancelled or past). GET /bookings/{id} and /calendar under that path require ownership. POST /bookings/{id}/move accepts the three selection IDs and returns the reservation to pending. POST /bookings/{id}/cancel releases the slot. Only future active bookings can move or cancel.
+- Each location and vehicle pair has one resource. Fixed hour-aligned UTC slots, a composite foreign key and unique active indexes enforce capacity. Pending and confirmed reservations block capacity immediately.
+- Admin GET /admin/overview, /admin/locations and paginated /admin/{vehicles,bookings,users,slots,activity} require a live administrator session. POST /admin/slots creates an hour. POST /admin/{vehicles,bookings,users,slots,locations}/{id} applies resource-specific changes. Confirmation requires a future pending reservation. Cancellation requires a reason. Completion and no-show require a finished appointment window. See OpenAPI for fields.
 
 ## Driver accounts · /api/v1
 

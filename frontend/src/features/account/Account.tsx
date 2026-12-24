@@ -1,4 +1,5 @@
 "use client";
+import { Upcoming } from "@/features/appointments/Booking";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { Eye, EyeOff } from "lucide-react";
@@ -44,7 +45,7 @@ function Secret({
     </div>
   );
 }
-const pages = ["overview", "garage", "builds", "settings"];
+const pages = ["overview", "garage", "builds", "bookings", "settings"];
 export default function Account({ view }: { view: string }) {
   useLoadPrefs();
   const { account: user, checked, issue, saved, selected, update } = usePrefs();
@@ -52,13 +53,19 @@ export default function Account({ view }: { view: string }) {
     [busy, wait] = useState(false),
     [query, search] = useState("");
   const [offer, setOffer] = useState<ReturnType<typeof guestData> | null>(null);
+  const [back, setBack] = useState("");
+  useEffect(() => {
+    const value = new URLSearchParams(location.search).get("return") || "";
+    if (/^\/book\/[a-z0-9-]{1,100}\?slot=[a-f0-9-]{36}$/.test(value))
+      queueMicrotask(() => setBack(value));
+  }, []);
   const auth = view === "login" || view === "register",
     join = view === "register",
     home = view === "overview";
   useEffect(() => {
     if (!checked || issue) return;
     if (!user && !auth) location.replace("/login");
-    if (user && auth) location.replace("/account");
+    if (user && auth) location.replace(back || "/account");
     if (user && home) {
       const guest = guestData();
       try {
@@ -67,7 +74,7 @@ export default function Account({ view }: { view: string }) {
       if (guest.vehicles.length || guest.builds.length)
         queueMicrotask(() => setOffer(guest));
     }
-  }, [checked, issue, user, auth, home]);
+  }, [checked, issue, user, auth, home, back]);
   function dismiss() {
     setOffer(null);
     try {
@@ -137,7 +144,7 @@ export default function Account({ view }: { view: string }) {
         </div>
         <div>
           {bar}
-          <form onSubmit={submit("auth/" + view, "/account")}>
+          <form onSubmit={submit("auth/" + view, back || "/account")}>
             <small>Member access</small>
             <h1>
               {join ? "Create account" : "Welcome back"}
@@ -160,7 +167,12 @@ export default function Account({ view }: { view: string }) {
               {join ? "Create account" : "Log in"} →
             </button>
             {result}
-            <Link href={join ? "/login" : "/register"}>
+            <Link
+              href={
+                (join ? "/login" : "/register") +
+                (back ? "?return=" + encodeURIComponent(back) : "")
+              }
+            >
               {join ? "Already registered? Log in" : "New here? Create account"}
             </Link>
           </form>
@@ -220,6 +232,8 @@ export default function Account({ view }: { view: string }) {
               <strong>{user.builds.length}</strong>Studio builds ↗
             </Link>
           </div>
+          <Upcoming />
+          {user.role === "admin" && <Link href="/admin">Administration ↗</Link>}
           {offer && (
             <div className="card9">
               <h2>Bring your guest garage?</h2>

@@ -20,7 +20,7 @@ Comparisons can mislead when one motorcycle reports dry weight, another reports 
 
 Explore the [Yamaha archive](docs/YAMAHA_COLLECTION.md), [Rossi and MotoGP history](docs/YAMAHA_MOTORSPORT.md) and [comparison studio](docs/COMPARISON_ENGINE.md).
 
-Fifty entries have partial technical sheets. Another 55 await specification research. Configurator prices are simulated. Archive launch prices are historical. [Register](http://localhost:3000/register) or [log in](http://localhost:3000/login) for the [dashboard](http://localhost:3000/account), [garage](http://localhost:3000/account/garage), [Studio builds](http://localhost:3000/account/builds) and [settings](http://localhost:3000/account/settings). Run Alembic through mv0003 first. Guests can still explore, compare and build. The dashboard offers to copy guest saves once per browser profile. Bookings are planned.
+Fifty entries have partial technical sheets. Another 55 await specification research. Configurator prices are simulated. Archive launch prices are historical. [Register](http://localhost:3000/register) or [log in](http://localhost:3000/login) for the [dashboard](http://localhost:3000/account), [garage](http://localhost:3000/account/garage), [Studio builds](http://localhost:3000/account/builds) and [settings](http://localhost:3000/account/settings). Run Alembic through mv0004 first. Guests can still explore, compare and build. The dashboard offers to copy guest saves once per browser profile. Try a simulated [test drive](http://localhost:3000/book/porsche-911-gt3-rs) or [test ride](http://localhost:3000/book/ducati-panigale-v4). Manage [reservations](http://localhost:3000/account/bookings) after sign-in.
 
 ## MOTORVERSE Studio
 
@@ -77,8 +77,21 @@ docker compose up -d --wait
 Set-Location backend
 .\.venv\Scripts\python.exe -m alembic upgrade head
 .\.venv\Scripts\python.exe -m app.seed --development
+.\.venv\Scripts\python.exe -m app.appointments --seed
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
+
+### Demo reservations and local administration
+
+Run the appointments seed again to extend the next 14 days. Fictional Motorverse labs in Bengaluru, Chennai, Hyderabad, Mumbai and Delhi offer one-hour slots Tuesday through Sunday at 09:30, 11:30, 14:30 and 16:30 IST. Existing appointments and disabled slots survive reseeding. No dealer, email or SMS service is connected.
+
+Register a local member first. From the backend directory, replace the example address with that member's exact registered email.
+
+```powershell
+.\.venv\Scripts\python.exe -m app.appointments --promote "member@example.test"
+```
+
+Promotion revokes existing sessions. Sign in again to open [Administration](http://localhost:3000/admin). Only the CLI grants admin access. The dashboard can suspend customers, manage upcoming availability, review bookings and change catalogue summaries, visibility, featured and booking flags. Manufacturer evidence remains read-only.
 
 In a second terminal at the repository root, run `npm.cmd --prefix frontend run dev`. Open the [landing page](http://localhost:3000), [Swagger UI](http://localhost:8000/docs), [readiness probe](http://localhost:8000/api/v1/health/ready) or [featured vehicles](http://localhost:8000/api/v1/vehicles/featured). See the [API examples](docs/API.md) to compare machines and preview options.
 

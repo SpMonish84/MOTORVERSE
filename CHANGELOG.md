@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 · Reservations and administration
+
+- Added fictional test drives and rides, login return, private history, atomic rescheduling, print and calendar export.
+- Added local role provisioning, audited catalogue and availability controls, customer suspension, reservation management and database analytics.
+
 ## 2026-12-24 · Driver accounts
 
 - Added registration, sign-in, account settings, session revocation and a private dashboard.

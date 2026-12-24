@@ -120,6 +120,11 @@ export default function Experience({ data }: { data: Data }) {
         </div>
         <div className="actions">
           <Controls v={v} />
+          {(v.test_drive || v.test_ride) && (
+            <Link href={"/book/" + v.slug}>
+              Book Test {bike ? "Ride" : "Drive"}
+            </Link>
+          )}
           <Link href={"/configurator/" + (bike ? "r-sport" : "gt")}>
             Build a {bike ? "R-Sport" : "GT"} concept
           </Link>

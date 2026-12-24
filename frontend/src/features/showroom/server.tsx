@@ -12,7 +12,7 @@ export type Props = { params: Promise<{ slug: string }> };
 import { archive } from "./archive";
 const schema = z.object({
   archive: archive.nullable(),
-  vehicle: machine,
+  vehicle: machine.extend({ test_drive: z.boolean(), test_ride: z.boolean() }),
   sheets: z.array(
     z.object({
       market: z.string(),

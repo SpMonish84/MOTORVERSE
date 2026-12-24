@@ -25,6 +25,7 @@ export type BuildItem = {
   total_cents: number;
 };
 type Account = {
+  role: "member" | "admin";
   id: string;
   display_name: string;
   email: string;
@@ -200,7 +201,10 @@ export function refresh() {
   })();
   return loading;
 }
-export async function mutate(path: string, data: object = {}, to?: string) {
+export async function post<T = unknown>(
+  path: string,
+  data: object = {},
+): Promise<T> {
   if (loading) await loading;
   const res = await fetch("/api/v1/" + path, {
     method: "POST",
@@ -220,6 +224,10 @@ export async function mutate(path: string, data: object = {}, to?: string) {
     }
     throw Error((await res.json()).error?.message || "Please retry.");
   }
+  return res.json();
+}
+export async function mutate(path: string, data: object = {}, to?: string) {
+  await post(path, data);
   if (to) {
     leaving = true;
     if (typeof BroadcastChannel !== "undefined") {

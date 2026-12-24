@@ -41,3 +41,7 @@ Set ENVIRONMENT=production and FRONTEND_ORIGIN to the exact HTTPS origin before 
 Argon2id verification has three concurrent slots per process. PostgreSQL counts attempts per peer and account digest. Sessions expire at 30 minutes idle or 12 hours absolute. Login and password changes rotate the opaque cookie. Account POSTs check Origin and a token derived from the HttpOnly guest or session cookie. Only digests are stored. Responses use no-store. Account state lives in memory. Guest local storage survives logout. Shared configuration links reveal option codes.
 
 Email verification and recovery require a mail provider. Before launch, schedule retention cleanup for expired session and throttle rows and verify TLS, proxy address handling and production limits.
+
+## Reservations and administration · 2026-12-24
+
+Ownership comes from the session. Admin routes check the current database role. Promotion is restricted to an explicitly selected active local member through the CLI documented in README. Promotion and suspension revoke sessions. Suspension only targets members, protecting all administrators. Admin actions write identifiers, timestamps and limited changes in the same transaction. Free text and credentials are excluded from audit changes. Availability edits cannot disable resources with active reservations.
