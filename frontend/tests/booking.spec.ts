@@ -20,7 +20,7 @@ test("guest selection, reservation history and operator confirmation", async ({
     await route.fulfill({ response: res });
   });
   const email = randomUUID() + "@example.test",
-    password = randomUUID();
+    password = "Az7!" + randomUUID().slice(0, 8);
   const shot = async (name: string) => {
     await p.evaluate(() => document.fonts.ready);
     if (process.env.MV_REVIEW)

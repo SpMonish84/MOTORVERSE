@@ -1,4 +1,5 @@
 "use client";
+import { ModelName } from "@/components/ModelName";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -219,7 +220,7 @@ export default function Studio({ initial }: { initial?: Entry[] }) {
                         (v.kind === "car" ? "/cars/" : "/motorcycles/") + v.slug
                       }
                     >
-                      {title(v)}
+                      <ModelName text={title(v)} />
                     </Link>
                   ) : (
                     "Slot " + (i + 1)

@@ -1,8 +1,9 @@
 "use client";
+import { ModelName } from "@/components/ModelName";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import {
   Search,
@@ -220,6 +221,7 @@ function SearchBox({
   value: string;
   change: Change;
 }) {
+  const router = useRouter();
   const { searches, update } = usePrefs();
   const [raw, set] = useState(value),
     [term, setTerm] = useState(value),
@@ -241,6 +243,16 @@ function SearchBox({
       ? (suggestions.data?.items.map(title) ?? [])
       : []
     : searches;
+  function selectResult(i: number) {
+    const vehicle =
+      clean && term === clean ? suggestions.data?.items[i] : undefined;
+    if (vehicle) {
+      focus(false);
+      router.push(href(vehicle) + "#specifications");
+      return;
+    }
+    find(items[i] || clean);
+  }
   function find(s: string) {
     focus(false);
     set(s);
@@ -257,7 +269,7 @@ function SearchBox({
       }}
       onSubmit={(e) => {
         e.preventDefault();
-        find(items[index] || clean);
+        selectResult(index);
       }}
     >
       <button aria-label="Submit search">
@@ -309,9 +321,11 @@ function SearchBox({
               id={"option" + i}
               aria-selected={index === i}
               onMouseDown={(e) => e.preventDefault()}
-              onClick={() => find(x)}
+              onClick={() => selectResult(i)}
             >
-              {x}
+              <span>
+                <ModelName text={x} />
+              </span>
             </button>
           ))}
         </div>

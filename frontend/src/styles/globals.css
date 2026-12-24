@@ -937,3 +937,41 @@ dialog dl {
     transform: none;
   }
 }
+.ticket h3,
+.result button:first-child,
+.compare thead th,
+dialog h2 {
+  min-width: 0;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+.modelGroup,
+.mv9 .modelGroup {
+  display: inline-block;
+  max-width: 100%;
+  color: inherit;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+@media (max-width: 480px) {
+  .compare table {
+    table-layout: auto;
+  }
+  .compare thead th {
+    letter-spacing: -0.035em;
+  }
+  .compare td {
+    white-space: normal;
+  }
+}
+.ticket {
+  container-type: inline-size;
+}
+.ticket h3 {
+  font-size: min(15cqi, 4.3vw + 1rem, 80px);
+  line-height: 1.07;
+}

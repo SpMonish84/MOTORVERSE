@@ -1,3 +1,4 @@
+import { ModelName } from "@/components/ModelName";
 import { usePrefs } from "@/stores/preferences";
 import { useState, useRef } from "react";
 import {
@@ -44,7 +45,12 @@ function Metrics({ vehicle }: { vehicle: Machine }) {
     <div className="metrics">
       {data?.power_kw && <b>{data.power_kw} kW</b>}
       {data?.top_kmh && <b>{data.top_kmh} km/h</b>}
-      {data?.displacement_cc && <b>{data.displacement_cc} cc</b>}
+      {data?.displacement_cc && (
+        <b>
+          {data.displacement_cc}
+          {"\u00a0"}cc
+        </b>
+      )}
       {vehicle.verification === "incomplete" && (
         <small>Specifications pending</small>
       )}
@@ -123,7 +129,9 @@ export function Featured({
               {String(i + 1).padStart(2, "0")} /{" "}
               {v.category.replaceAll("-", " ")}
             </small>
-            <h3>{title(v)}</h3>
+            <h3>
+              <ModelName text={title(v)} />
+            </h3>
             <Metrics vehicle={v} />
             <p>
               {v.model_year}{" "}
@@ -162,7 +170,9 @@ export function Detail({
       <p className="eyebrow">
         {vehicle.category} / {vehicle.verification}
       </p>
-      <h2>{title(vehicle)}</h2>
+      <h2>
+        <ModelName text={title(vehicle)} />
+      </h2>
       {isError ? (
         <button onClick={() => refetch()}>Retry specifications</button>
       ) : !data ? (
@@ -186,7 +196,8 @@ export function Detail({
                         }
                       </dt>
                       <dd>
-                        {n}{" "}
+                        {n}
+                        {"\u00a0"}
                         {
                           {
                             power_kw: "kW",
@@ -297,7 +308,9 @@ export function Comparison({
             <tr>
               <th>Measure</th>
               {data.vehicles.map((v) => (
-                <th key={v.id}>{title(v)}</th>
+                <th key={v.id}>
+                  <ModelName text={title(v)} />
+                </th>
               ))}
             </tr>
           </thead>
@@ -308,7 +321,13 @@ export function Comparison({
                 <tr key={r.key}>
                   <th scope="row">{labels[r.key]}</th>
                   {r.values.map((n, i) => (
-                    <td key={i}>{n === null ? "—" : n + " " + r.unit}</td>
+                    <td key={i}>
+                      {n === null
+                        ? "—"
+                        : n +
+                          (r.key === "displacement_cc" ? "\u00a0" : " ") +
+                          r.unit}
+                    </td>
                   ))}
                 </tr>
               ))}

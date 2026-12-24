@@ -1,4 +1,5 @@
 "use client";
+import { ModelName } from "@/components/ModelName";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -173,7 +174,7 @@ export function Card({ v, reasons }: { v: Machine; reasons?: string[] }) {
                 : "Use unconfirmed"}
           </small>
           <h3>
-            {title(v)} <ArrowUpRight size={22} />
+            <ModelName text={title(v)} /> <ArrowUpRight size={22} />
           </h3>
           <p>
             {[v.model_year, v.power_kw && v.power_kw + " kW", v.fuel, price(v)]
@@ -219,7 +220,7 @@ function Shelf({ garage = false }: { garage?: boolean }) {
           <div className="between" key={id}>
             {v ? (
               <Link href={href(v)} prefetch={false}>
-                {title(v)}
+                <ModelName text={title(v)} />
               </Link>
             ) : (
               <span>Unavailable machine</span>

@@ -6,7 +6,7 @@ test("driver account, guest import, restore and logout isolation", async ({
   page: p,
 }) => {
   const email = "mv-e2e-" + randomUUID() + "@example.test",
-    password = randomUUID();
+    password = "Az7!" + randomUUID().slice(0, 8);
   const shot = async (name: string) => {
     if (!process.env.MV_BROWSER) {
       const violations = (
@@ -47,6 +47,16 @@ test("driver account, guest import, restore and logout isolation", async ({
   await button("Import guest garage").click();
   await expect(p.getByText("Track day")).toBeVisible();
   await shot("dashboard");
+  await p.goto("/");
+  for (let i = 0; i < 2; i++) {
+    await p.reload();
+    await expect(
+      p.getByLabel("Account", { exact: true }).first(),
+    ).toBeVisible();
+    expect(await p.evaluate(() => scrollY)).toBe(0);
+    await expect(p).toHaveURL(/\/$/);
+  }
+  await p.goto("/account");
   await p.getByRole("navigation").getByText("garage", { exact: true }).click();
   await expect(p.getByText(/911 GT3/)).toBeVisible();
   await button("Add to comparison").click();

@@ -1,4 +1,5 @@
 "use client";
+import { ModelName } from "@/components/ModelName";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useState, useEffect, type ReactNode } from "react";
@@ -159,7 +160,7 @@ function SelectSlot({ slug, initial, move }: Props) {
           Simulated test {vehicle.kind === "car" ? "drive" : "ride"} / 60 min
         </small>
         <h1>
-          {vehicle.name}
+          <ModelName text={vehicle.name} />
           <span>.</span>
         </h1>
         <p>Fictional locations · India Standard Time</p>
@@ -228,7 +229,9 @@ function SelectSlot({ slug, initial, move }: Props) {
             <h2>04 / Review</h2>
             {selected ? (
               <>
-                <h3>{vehicle.name}</h3>
+                <h3>
+                  <ModelName text={vehicle.name} />
+                </h3>
                 <p>{selected.location}</p>
                 <p>{when(selected.starts_at)}</p>
                 <p>{account?.display_name}</p>
@@ -293,7 +296,7 @@ function Summary() {
       </Link>
       {data?.items.slice(0, 2).map((x) => (
         <p key={x.booking_id}>
-          {x.name} · {when(x.starts_at)}
+          <ModelName text={x.name} /> · {when(x.starts_at)}
         </p>
       ))}
     </div>
@@ -338,7 +341,9 @@ function History() {
               {x.status} · {x.city}
             </small>
             <h2>
-              <Link href={"/account/bookings/" + x.booking_id}>{x.name} ↗</Link>
+              <Link href={"/account/bookings/" + x.booking_id}>
+                <ModelName text={x.name} /> ↗
+              </Link>
             </h2>
             <p>
               {when(x.starts_at)} · {x.reference}
@@ -384,7 +389,7 @@ function Details({ id }: { id: string }) {
       <article className="card9">
         <small>Simulated reservation · {x.status}</small>
         <h1>
-          {x.name}
+          <ModelName text={x.name} />
           <span>.</span>
         </h1>
         <h3>

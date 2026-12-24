@@ -18,6 +18,7 @@ from app.api.v1.health import router
 from app.api.v1.reservations import router as reservations
 from app.core.config import Settings
 from app.core.database import open_engine
+from app.services.accounts import POLICY
 
 settings = Settings()  # pyright: ignore[reportCallIssue]
 logger = logging.getLogger("motorverse")
@@ -71,6 +72,10 @@ async def http_error(request: Request, exc: HTTPException) -> JSONResponse:
 
 @app.exception_handler(RequestValidationError)
 async def invalid(request: Request, exc: RequestValidationError) -> JSONResponse:
+    if request.url.path in ("/api/v1/auth/register", "/api/v1/account/password") and any(
+        error["loc"] == ("body", "password") for error in exc.errors()
+    ):
+        return failure(request, 422, POLICY)
     return failure(request, 422, "Invalid request parameters")
 
 

@@ -52,6 +52,7 @@ id_ed25519*
 *.webm
 *.wav
 *.mp3
+/vehicle-images/
 playwright-report/
 test-results/
 coverage/

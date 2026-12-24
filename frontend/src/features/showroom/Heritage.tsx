@@ -1,4 +1,5 @@
 "use client";
+import { ModelName } from "@/components/ModelName";
 import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
@@ -250,7 +251,9 @@ export default function Heritage({
                 {a.year} / {a.market} / {a.classification}
               </small>
               <h3>
-                <Link href={"/motorcycles/" + v.slug}>{v.name} ↗</Link>
+                <Link href={"/motorcycles/" + v.slug}>
+                  <ModelName text={v.name} /> ↗
+                </Link>
               </h3>
               <p>{a.story}</p>
               {a.launch && <p>{a.launch}</p>}

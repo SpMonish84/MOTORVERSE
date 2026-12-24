@@ -54,3 +54,9 @@ Backend passed 70 tests at 97.01% coverage. Ruff, Pyright, dependency checks, sc
 Applied mv0004 and seeded five simulated labs. Confirmed the two-customer race yields 200 and 409. The raw database race also passed. Recorded 71 backend passes at 95.64% coverage, clean schema, Ruff, Pyright, lint, typecheck and Next production build. Chrome passed the isolated reservation and admin workflow including four axe checks, rescheduling and cancellation. Four local captures reviewed.
 
 For a repeat run, serve the frontend on 127.0.0.1:3105 and set TEST_URL to http://127.0.0.1:3105. Run python -m tests.booking_browser from backend with the virtual environment active. This starts a disposable API on port 8110 and drops its isolated PostgreSQL database on exit. The booking calendar needs periodic manual extension. Next validate on physical mobile devices. No external communications or deployment.
+
+## 2026-12-24 · Phase 11B
+
+Reproduced browser restoration to Compare at scroll offset 4,126 on a hash-free homepage reload. No alternating redirect was observed from the top. Scoped scroll handling to homepage reloads and restored intentional targets after catalogue loading. Routed selected search results to specifications. Grouped model words and units. Updated new-password rules without migrating stored credentials. Ignored local vehicle image staging.
+
+72 backend tests passed at 95.67% coverage. Nine Chrome scenarios passed, including disposable account and booking runs, plus four extra reload repeats. Checked model wrapping at 320, 390, 768 and 1440 px. Lint, typecheck, Ruff, Pyright, dependency and schema checks passed. Next production build exited successfully despite the existing Windows libuv worker shutdown diagnostic. Image integration remains deferred.

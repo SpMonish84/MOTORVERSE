@@ -1,4 +1,5 @@
 "use client";
+import { ModelName } from "@/components/ModelName";
 import { Upcoming } from "@/features/appointments/Booking";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
@@ -11,6 +12,16 @@ import {
 } from "@/stores/preferences";
 import "./account.css";
 
+function passwordRules(value: string) {
+  const n = Array.from(value).length;
+  return {
+    "8–15 characters": n >= 8 && n <= 15,
+    "Uppercase letter": /\p{Lu}/u.test(value),
+    "Lowercase letter": /\p{Ll}/u.test(value),
+    Digit: /\p{Nd}/u.test(value),
+    "Special symbol": /[\p{P}\p{S}]/u.test(value),
+  };
+}
 function Secret({
   label,
   name,
@@ -21,6 +32,10 @@ function Secret({
   fresh?: boolean;
 }) {
   const [show, set] = useState(false);
+  const [rules, check] = useState(() => passwordRules(""));
+  const missing = Object.entries(rules)
+    .filter(([, met]) => !met)
+    .map(([label]) => label);
   return (
     <div>
       <label htmlFor={name}>{label}</label>
@@ -29,8 +44,17 @@ function Secret({
           id={name}
           name={name}
           type={show ? "text" : "password"}
-          minLength={15}
-          maxLength={128}
+          aria-describedby={fresh ? "requirements" : undefined}
+          onChange={(e) => {
+            if (!fresh) return;
+            const next = passwordRules(e.currentTarget.value);
+            check(next);
+            e.currentTarget.setCustomValidity(
+              Object.values(next).every(Boolean)
+                ? ""
+                : "Meet all five password requirements below.",
+            );
+          }}
           required
           autoComplete={fresh ? "new-password" : "current-password"}
         />
@@ -42,6 +66,24 @@ function Secret({
           {show ? <EyeOff size={19} /> : <Eye size={19} />}
         </button>
       </div>
+      {fresh && (
+        <div id="requirements">
+          <ul className="passwordRules">
+            {Object.entries(rules).map(([label, met]) => (
+              <li key={label} data-met={met}>
+                <span aria-hidden="true">{met ? "✓" : "○"}</span>{" "}
+                <span className="sr-only">{met ? "Met" : "Required"} </span>
+                {label}
+              </li>
+            ))}
+          </ul>
+          <span className="sr-only" aria-live="polite">
+            {missing.length
+              ? "Still needed " + missing.join(", ")
+              : "All password requirements met"}
+          </span>
+        </div>
+      )}
     </div>
   );
 }
@@ -53,6 +95,7 @@ export default function Account({ view }: { view: string }) {
     [busy, wait] = useState(false),
     [query, search] = useState("");
   const [offer, setOffer] = useState<ReturnType<typeof guestData> | null>(null);
+  const [version, reset] = useState(0);
   const [back, setBack] = useState("");
   useEffect(() => {
     const value = new URLSearchParams(location.search).get("return") || "";
@@ -100,7 +143,7 @@ export default function Account({ view }: { view: string }) {
       e.preventDefault();
       const form = e.currentTarget;
       void send(path, Object.fromEntries(new FormData(form)), to);
-      if (path === "account/password") form.reset();
+      if (path === "account/password") reset((x) => x + 1);
     };
   }
   const name = (
@@ -162,7 +205,7 @@ export default function Account({ view }: { view: string }) {
               />
             </label>
             <Secret label="Password" name="password" fresh={join} />
-            <p>Use 15–128 characters.</p>
+
             <button className="go9" disabled={!checked || busy}>
               {join ? "Create account" : "Log in"} →
             </button>
@@ -295,7 +338,7 @@ export default function Account({ view }: { view: string }) {
                       (v.kind === "car" ? "/cars/" : "/motorcycles/") + v.slug
                     }
                   >
-                    {v.name} ↗
+                    <ModelName text={v.name} /> ↗
                   </Link>
                 </h3>
                 {!home && (
@@ -410,11 +453,18 @@ export default function Account({ view }: { view: string }) {
             <section>
               <h2>Security</h2>
               <form onSubmit={submit("account/password")}>
-                <Secret name="current" label="Current password" />
-                <Secret name="password" label="New password" fresh />
-                <p>
-                  Use 15–128 characters. Changing it signs out other devices.
-                </p>
+                <Secret
+                  key={"current" + version}
+                  name="current"
+                  label="Current password"
+                />
+                <Secret
+                  key={version}
+                  name="password"
+                  label="New password"
+                  fresh
+                />
+                <p>Changing your password signs out other devices.</p>
                 <button className="go9" disabled={busy}>
                   Change password
                 </button>

@@ -1,4 +1,4 @@
-﻿.discovery {
+.discovery {
   --pad: clamp(18px, 5vw, 95px);
   --hair: 1px solid #343539;
   --soft: #bcbec2;
@@ -741,4 +741,20 @@ dialog .shelf {
   .showroom.bike .visiblePoster {
     background-image: url(/images/hero/rider-mobile.webp);
   }
+}
+.identity,
+.suggest,
+.result {
+  min-width: 0;
+}
+.identity h3,
+.suggest button,
+.discovery .tray > div button {
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+.identity h3 {
+  font-size: clamp(24px, 2.1vw, 38px);
 }

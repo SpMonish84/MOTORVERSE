@@ -541,3 +541,19 @@
 .vehicle .headline nav {
   white-space: normal;
 }
+.vehicle .headline {
+  container-type: inline-size;
+  min-width: 0;
+}
+.vehicle .headline h1 {
+  max-width: 100%;
+  width: 100%;
+  font-size: min(7.1vw + 1rem, 142px, 15cqi);
+  line-height: 1.04;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+.vehicle #specifications {
+  scroll-margin-top: 96px;
+}

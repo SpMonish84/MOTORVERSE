@@ -1,4 +1,5 @@
 "use client";
+import { ModelName } from "@/components/ModelName";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
@@ -22,6 +23,16 @@ export default function Experience({ data }: { data: Data }) {
     [imperial, change] = useState(false);
   const low = usePrefs((s) => s.low);
   useEffect(() => remember(v.id), [v.id]);
+  useEffect(() => {
+    if (location.hash !== "#specifications") return;
+    const frame = requestAnimationFrame(() => {
+      if (location.hash === "#specifications")
+        document
+          .getElementById("specifications")
+          ?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [v.id]);
   const other = useQuery({
     queryKey: ["similar", v.slug],
     queryFn: ({ signal }) =>
@@ -77,7 +88,9 @@ export default function Experience({ data }: { data: Data }) {
                 ? (data.archive ? " · Reference " : " · MY ") + v.model_year
                 : ""}
             </small>
-            <h1>{v.name}</h1>
+            <h1>
+              <ModelName text={v.name} />
+            </h1>
             {v.brand === "yamaha" && (
               <Link
                 href={

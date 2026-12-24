@@ -14,7 +14,7 @@ sequenceDiagram
  API->>DB: Revoke
  API-->>Client: Expire cookie
 ```
-Passwords 15–128 chars, no truncation. Start Argon2id at 64 MiB, 3 passes, parallelism 1, benchmark bounded thread pool. Generic credential errors. PostgreSQL atomic counters per IP and normalized account digest, initial 5 failures/15 min per account and 30 attempts/IP/15 min. Proxy limit general API 120/min/IP. Trust forwarded headers only from proxy.
+New passwords require 8–15 Unicode code points including uppercase, lowercase, a decimal digit and punctuation or a symbol. Login and current-password checks retain legacy lengths through 128 characters without truncation. Start Argon2id at 64 MiB, 3 passes, parallelism 1, benchmark bounded thread pool. Generic credential errors. PostgreSQL atomic counters per IP and normalized account digest, initial 5 failures/15 min per account and 30 attempts/IP/15 min. Proxy limit general API 120/min/IP. Trust forwarded headers only from proxy.
 
 Random 32-byte opaque session, digest only in DB, 30 min idle and 12 h absolute. Production __Host- cookie Secure HttpOnly SameSite=Lax Path=/, no Domain. Revoke on disable or privilege change. Require exact Origin and synchronizer token header on unsafe calls including login. Rotate tokens on login, refresh via bootstrap. No cross-origin grants. HTTPS and HSTS in production.
 

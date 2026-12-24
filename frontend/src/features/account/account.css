@@ -226,3 +226,34 @@ form.row9 {
       linear-gradient(#08090cb0, #08090cb0), url("/images/cars/twilight.webp");
   }
 }
+.mv9 .passwordRules {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 0;
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: #ddd;
+}
+.mv9 .passwordRules [data-met="true"],
+.mv9 .passwordRules [data-met="true"] span {
+  color: #65e89a;
+}
+.mv9 .card9 h3,
+.visits10 h1,
+.visits10 article h2,
+.visits10 article h3 {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+.visits10 .hero9,
+.visits10 .card9 {
+  container-type: inline-size;
+}
+.visits10 .hero9 h1,
+.visits10 .card9 h1 {
+  font-size: min(5.6rem, 6vw + 1rem, 14cqi);
+}

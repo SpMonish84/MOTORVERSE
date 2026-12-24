@@ -357,3 +357,19 @@
     color: black !important;
   }
 }
+.mvStudio .mvHead a,
+.mvRelease h3,
+.mvRelease h3 a {
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+@media screen and (max-width: 768px) {
+  .mvStudio .mvGrid {
+    --cell: max(150px, 33vw);
+  }
+  .mvRelease h3 {
+    font-size: clamp(24px, 6vw, 36px);
+  }
+}

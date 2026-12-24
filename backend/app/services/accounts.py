@@ -1,6 +1,7 @@
 import hashlib
 import re
 import secrets
+import unicodedata
 from datetime import UTC, datetime, timedelta
 from threading import BoundedSemaphore
 from typing import Annotated, Literal
@@ -10,7 +11,7 @@ import sqlalchemy as sa
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 from fastapi import HTTPException, Request, Response
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
@@ -32,7 +33,22 @@ Name = Annotated[
     str,
     StringConstraints(strip_whitespace=True, min_length=1, max_length=48, pattern=r"^[^\p{C}]+$"),
 ]
-Password = Annotated[str, Field(min_length=15, max_length=128)]
+Password = Annotated[str, Field(min_length=8, max_length=128)]
+POLICY = "Use 8–15 characters with uppercase, lowercase, a digit and a symbol."
+
+
+def validate_password(value: str) -> str:
+    categories = {unicodedata.category(c) for c in value}
+    if (
+        not 8 <= len(value) <= 15
+        or not {"Lu", "Ll", "Nd"} <= categories
+        or not any(c[0] in "PS" for c in categories)
+    ):
+        raise ValueError(POLICY)
+    return value
+
+
+NewPassword = Annotated[str, AfterValidator(validate_password)]
 
 
 class Input(BaseModel):
@@ -57,12 +73,12 @@ class Profile(Input):
 
 
 class Register(Login, Profile):
-    pass
+    password: NewPassword
 
 
 class Change(Input):
     current: Password
-    password: Password
+    password: NewPassword
 
 
 class Build(Input):

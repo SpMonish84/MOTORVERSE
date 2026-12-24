@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 · Targeted corrections
+
+- Stabilised homepage reloads, kept intentional anchors and routed vehicle selections directly to technical specifications.
+- Added matching registration and password-change rules with a live checklist. Legacy passwords remain valid at sign-in.
+- Grouped model designations, kept displacement units together and excluded local vehicle-image staging from Git.
+
 ## 2026-12-24 · Reservations and administration
 
 - Added fictional test drives and rides, login return, private history, atomic rescheduling, print and calendar export.

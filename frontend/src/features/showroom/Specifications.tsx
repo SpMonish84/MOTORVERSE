@@ -113,7 +113,9 @@ export function display(key: string, value: string | number, imperial = false) {
           string
         >
       )[tag] || "";
-  return Number((imperial && c ? value * c[1] : value).toFixed(3)) + " " + unit;
+  return (
+    Number((imperial && c ? value * c[1] : value).toFixed(3)) + "\u00a0" + unit
+  );
 }
 export function citation(s: Sheet) {
   return s.market + " · " + (s.year ? "MY " + s.year : "Year unconfirmed");

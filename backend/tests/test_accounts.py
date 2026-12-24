@@ -8,7 +8,7 @@ from app.models.catalog import sessions, users, vehicles
 
 
 def credentials():
-    return {"email": f"{uuid4()}@example.test", "password": uuid4().hex}
+    return {"email": f"{uuid4()}@example.test", "password": "Az7!" + uuid4().hex[:10]}
 
 
 def bootstrap(client):
@@ -50,7 +50,8 @@ def test_sessions(client, database):
     bootstrap(client)
     previous = client.cookies[key]
     assert client.post(
-        "account/password", json={"current": info["password"], "password": uuid4().hex}
+        "account/password",
+        json={"current": info["password"], "password": "Az7!" + uuid4().hex[:10]},
     ).is_success
     assert client.cookies[key] != previous
     bootstrap(client)
@@ -138,3 +139,60 @@ def test_cookie_policy_origin_and_revocation(client, monkeypatch):
     client.cookies.clear()
     client.cookies.set(state.cookie, initial)
     assert client.get("account").status_code == 401
+
+
+def test_new_password_rules_and_legacy_login(client, database):
+    from app.services.accounts import hasher
+
+    data = credentials()
+    legacy = uuid4().hex
+    with database.begin() as db:
+        db.execute(
+            users.insert().values(
+                email_normalized=data["email"],
+                role="member",
+                display_name="Legacy",
+                password_hash=hasher.hash(legacy),
+            )
+        )
+    bootstrap(client)
+    for password in (
+        "Ab1!xyz",
+        "Ab1!abcdefghijkl",
+        "ab1!abcd",
+        "AB1!ABCD",
+        "Abc!abcd",
+        "Ab12abcd",
+        "Ab12 abc",
+    ):
+        assert (
+            client.post(
+                "auth/register",
+                json=dict(**credentials() | {"password": password}, display_name="Driver"),
+            ).status_code
+            == 422
+        )
+    assert client.post("auth/login", json=dict(data, password=legacy)).is_success
+    bootstrap(client)
+    for password in ("Ab1!xyz", "Ab1!abcdefghijkl", "ab1!abcd", "AB1!ABCD", "Abc!abcd", "Ab12abcd"):
+        assert (
+            client.post(
+                "account/password", json={"current": legacy, "password": password}
+            ).status_code
+            == 422
+        )
+    for password in ("Ab1!abcd", "Ab1!abcdefghijk"):
+        assert client.post(
+            "account/password", json={"current": legacy, "password": password}
+        ).is_success
+        bootstrap(client)
+        legacy = password
+    client.post("auth/logout", json={})
+    bootstrap(client)
+    assert (
+        client.post(
+            "auth/register",
+            json={"email": credentials()["email"], "password": "Ab1!abcd", "display_name": "Test"},
+        ).status_code
+        == 201
+    )

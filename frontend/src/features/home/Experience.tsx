@@ -1,4 +1,5 @@
 "use client";
+import { ModelName } from "@/components/ModelName";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -43,6 +44,8 @@ const names: Record<string, string> = {
   worldsbk: "World Superbike",
   endurance: "Endurance",
 };
+// Restoration can run after hydration. Only handle the original document load.
+let handledReload = false;
 function Home() {
   const router = useRouter();
   useLoadPrefs();
@@ -59,6 +62,41 @@ function Home() {
     queryFn: catalogue,
   });
   const list = data?.items ?? [];
+  useEffect(() => {
+    const navigation = performance.getEntriesByType("navigation")[0] as
+      PerformanceNavigationTiming | undefined;
+    if (
+      !handledReload &&
+      navigation?.type === "reload" &&
+      location.pathname === "/" &&
+      (!location.hash || data || isError) &&
+      new URL(navigation.name).pathname === "/"
+    ) {
+      const previous = history.scrollRestoration;
+      history.scrollRestoration = "manual";
+      let frame = 0;
+      function reset() {
+        frame = requestAnimationFrame(() => {
+          handledReload = true;
+          if (location.pathname === "/") {
+            if (location.hash)
+              document
+                .getElementById(location.hash.slice(1))
+                ?.scrollIntoView({ block: "start", behavior: "instant" });
+            else window.scrollTo({ top: 0, behavior: "instant" });
+          }
+          history.scrollRestoration = previous;
+        });
+      }
+      if (document.readyState === "complete") reset();
+      else window.addEventListener("pageshow", reset, { once: true });
+      return () => {
+        window.removeEventListener("pageshow", reset);
+        cancelAnimationFrame(frame);
+        if (!handledReload) history.scrollRestoration = previous;
+      };
+    }
+  }, [data, isError]);
   useEffect(() => {
     function scroll() {
       const head = header.current!;
@@ -103,8 +141,10 @@ function Home() {
     });
     setFirst(v);
     close();
-    location.hash = "compare";
-    document.getElementById("compare")?.focus({ preventScroll: true });
+    const compare = document.getElementById("compare");
+    if (location.hash !== "#compare") history.pushState(null, "", "#compare");
+    compare?.scrollIntoView({ block: "start" });
+    compare?.focus({ preventScroll: true });
   }
   function save(v: Machine) {
     update({ saved: toggleId(saved, v.id) });
@@ -142,6 +182,10 @@ function Home() {
         .toLowerCase()
         .includes(text.trim().toLowerCase()),
   );
+  function openResult(vehicle: Machine) {
+    close();
+    router.push(href(vehicle) + "#specifications");
+  }
   const links = (
     <>
       <Link href="/cars">Cars</Link>
@@ -340,6 +384,16 @@ function Home() {
               )}
               <input
                 aria-label="Filter machines"
+                onKeyDown={(e) => {
+                  if (
+                    e.key === "Enter" &&
+                    !e.nativeEvent.isComposing &&
+                    matches[0]
+                  ) {
+                    e.preventDefault();
+                    openResult(matches[0]);
+                  }
+                }}
                 placeholder="Search by brand, model or category"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
@@ -353,8 +407,14 @@ function Home() {
               )}
               {matches.map((v) => (
                 <div className="result" key={v.id}>
-                  <button onClick={() => inspect(v)}>
-                    {title(v)}
+                  <button
+                    onClick={() =>
+                      panel === "garage" && !text ? inspect(v) : openResult(v)
+                    }
+                  >
+                    <span>
+                      <ModelName text={title(v)} />
+                    </span>
                     <small>{v.category}</small>
                   </button>
                   {control(v)}
