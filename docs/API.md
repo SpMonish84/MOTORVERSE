@@ -15,7 +15,21 @@ Invoke-RestMethod "$api/compare" -Method Post -ContentType application/json -Bod
 Invoke-RestMethod "$api/configurations/preview" -Method Post -ContentType application/json -Body (@{vehicle_id=$machines[0].id;revision=$machines[0].revision;option_ids=@()} | ConvertTo-Json)
 ```
 
-Errors carry error.code, message and request_id. Missing records 404, obsolete revision 409, missing Content-Length or >64 KiB POST 413, query >4096 bytes 414, validation 422. See [OpenAPI](http://localhost:8000/docs). No authentication, admin, saved configurations or booking operations are exposed.
+Errors carry error.code, message and request_id. Missing records 404, obsolete revision 409, missing Content-Length or >64 KiB POST 413, query >4096 bytes 414, validation 422. See [OpenAPI](http://localhost:8000/docs). Admin and booking operations remain pending.
+
+## Driver accounts · /api/v1
+
+Use the same-origin proxy with cookies. GET /auth/csrf returns {token, account} with null account for guests. Send Origin and X-CSRF-Token on every account POST, including login. Bootstrap again after rotation. Empty actions accept {}. GET /account requires a session and returns id, display_name, email, vehicles and builds with simulated total_cents. Authentication errors use 401, CSRF 403, missing builds 404 and throttling 429.
+
+|POST path|JSON fields or effect|
+|---|---|
+|/auth/register, /auth/login|email, password and display_name for registration only. Returns id with 201 or 200|
+|/auth/logout, /auth/logout-all|Revoke current or all sessions|
+|/account/profile, /account/password|display_name or current and password|
+|/account/garage/{vehicle_id}, /account/garage/{vehicle_id}/remove|Save or remove bookmark|
+|/account/builds|name, slug (gt or r-sport), code (1. and eleven ordered choice digits). Repost to duplicate|
+|/account/builds/{id}/rename, /account/builds/{id}/delete|name for rename, empty for delete|
+|/account/import|vehicles as UUID array and builds as create payloads. Atomic, deduplicated by owner and content|
 
 ## Original release plan
 The following design is a backlog. The live routes above supersede earlier method, path and response proposals. JSON, UUID ids, RFC3339 UTC timestamps, integer cents in USD. Public by default. M requires session, A requires admin. All unsafe methods require trusted Origin and CSRF token. Never accept owner, computed totals or signup role. Reject unknown fields. Lists use page >=1 and size 1–48 default 12, return {items,page,size,total}. Stable id tie-break. GET/PATCH 200, create 201, DELETE 204 unless noted.

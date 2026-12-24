@@ -1,4 +1,5 @@
-﻿"use client";
+"use client";
+import { usePrefs } from "@/stores/preferences";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { garageKey, readGarage, manifest } from "./manifest";
@@ -15,7 +16,8 @@ function read() {
 }
 export default function Garage() {
   const raw = useSyncExternalStore(subscribe, read, () => null);
-  const builds = readGarage(raw);
+  const account = usePrefs((s) => s.account);
+  const builds = account?.builds ?? readGarage(raw);
   return (
     <section className="garage8">
       <h2>Studio builds</h2>
@@ -29,9 +31,7 @@ export default function Garage() {
           </Link>
         ))
       ) : (
-        <p>
-          Save a named build in either studio to reopen it here on this device.
-        </p>
+        <p>Save a named build in either studio to reopen it here.</p>
       )}
     </section>
   );

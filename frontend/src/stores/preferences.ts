@@ -12,7 +12,29 @@ const schema = z.object({
   list: z.boolean().catch(false),
 });
 type Values = z.infer<typeof schema>;
+import {
+  garageKey,
+  readGarage,
+  type Slug,
+} from "@/features/configurator/manifest";
+export type BuildItem = {
+  id: string;
+  name: string;
+  slug: Slug;
+  code: string;
+  total_cents: number;
+};
+type Account = {
+  id: string;
+  display_name: string;
+  email: string;
+  vehicles: { id: string; slug: string; kind: string; name: string }[];
+  builds: BuildItem[];
+};
 type State = Values & {
+  account: Account | null;
+  checked: boolean;
+  issue: string;
   ready: boolean;
   temporary: boolean;
   update: (patch: Partial<Values>) => void;
@@ -27,9 +49,46 @@ const keys = {
 };
 export const usePrefs = create<State>((set) => ({
   ...schema.parse({}),
+  account: null,
+  checked: false,
+  issue: "",
   ready: false,
   temporary: false,
   update(patch) {
+    const prev = usePrefs.getState();
+    if (!prev.checked && patch.saved && loading) {
+      const changed = patch.saved.filter((id) => !prev.saved.includes(id));
+      const removed = prev.saved.filter((id) => !patch.saved?.includes(id));
+      void loading.then(() => {
+        const state = usePrefs.getState();
+        state.update({
+          ...patch,
+          saved: [
+            ...new Set([
+              ...changed,
+              ...state.saved.filter((id) => !removed.includes(id)),
+            ]),
+          ],
+        });
+      });
+      return;
+    }
+    if (prev.account) {
+      set(patch);
+      if (patch.saved) {
+        for (const id of new Set([...patch.saved, ...prev.saved])) {
+          const add = patch.saved.includes(id);
+          if (add !== prev.saved.includes(id))
+            void mutate("account/garage/" + id + (add ? "" : "/remove")).catch(
+              (e) => {
+                set({ issue: e.message });
+                void refresh();
+              },
+            );
+        }
+      }
+      return;
+    }
     set(patch);
     try {
       for (const k of Object.keys(patch) as (keyof Values)[])
@@ -42,7 +101,7 @@ export const usePrefs = create<State>((set) => ({
 export function useLoadPrefs() {
   useEffect(() => {
     function read() {
-      if (usePrefs.getState().temporary) return;
+      if (usePrefs.getState().temporary || usePrefs.getState().account) return;
       const signal = !!(
         navigator as Navigator & { connection?: { saveData: boolean } }
       ).connection?.saveData;
@@ -71,13 +130,117 @@ export function useLoadPrefs() {
       }
     }
     read();
+    void refresh();
+    const bus =
+      typeof BroadcastChannel !== "undefined"
+        ? new BroadcastChannel("mv-session")
+        : null;
+    if (bus)
+      bus.onmessage = () => {
+        if (!leaving) location.reload();
+      };
+    const resume = (e: PageTransitionEvent) => {
+      if (e.persisted) location.reload();
+    };
+    window.addEventListener("pageshow", resume);
+    const timer = setInterval(() => {
+      if (usePrefs.getState().account && Date.now() > deadline)
+        location.reload();
+    }, 15000);
     window.addEventListener("storage", read);
     window.addEventListener("pageshow", read);
     return () => {
+      clearInterval(timer);
+      bus?.close();
+      window.removeEventListener("pageshow", resume);
       window.removeEventListener("storage", read);
       window.removeEventListener("pageshow", read);
     };
   }, []);
+}
+let leaving = false;
+let token = "",
+  deadline = 0;
+let loading: Promise<void> | undefined;
+export function refresh() {
+  if (loading) return loading;
+  loading = (async () => {
+    try {
+      const res = await fetch("/api/v1/auth/csrf", { cache: "no-store" });
+      if (!res.ok) throw Error();
+      const response: { token: string; account: Account | null } =
+        await res.json();
+      const { account } = response;
+      const old = usePrefs.getState().account;
+      if (old && old.id !== account?.id) {
+        location.reload();
+        return;
+      }
+      token = response.token;
+      deadline = Date.now() + 1800000;
+      usePrefs.setState({
+        account,
+        checked: true,
+        issue: "",
+        ...(account
+          ? {
+              saved: account.vehicles.map((v) => v.id),
+              ...(!old ? { recent: [], selected: [], searches: [] } : {}),
+            }
+          : {}),
+      });
+    } catch {
+      usePrefs.setState({
+        checked: true,
+        issue: "Account service unavailable. Reload to reconnect.",
+      });
+    } finally {
+      loading = undefined;
+    }
+  })();
+  return loading;
+}
+export async function mutate(path: string, data: object = {}, to?: string) {
+  if (loading) await loading;
+  const res = await fetch("/api/v1/" + path, {
+    method: "POST",
+    keepalive: true,
+    headers: { "Content-Type": "application/json", "X-CSRF-Token": token },
+    body: JSON.stringify(data),
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    if (
+      (res.status === 401 || res.status === 403) &&
+      usePrefs.getState().account &&
+      path !== "account/password"
+    ) {
+      location.reload();
+      throw Error("Sign in again.");
+    }
+    throw Error((await res.json()).error?.message || "Please retry.");
+  }
+  if (to) {
+    leaving = true;
+    if (typeof BroadcastChannel !== "undefined") {
+      const bus = new BroadcastChannel("mv-session");
+      bus.postMessage("changed");
+      bus.close();
+    }
+    location.replace(to);
+  } else await refresh();
+}
+export function guestData() {
+  try {
+    return {
+      vehicles: identifiers.parse(
+        JSON.parse(localStorage.getItem(keys.saved) || "[]"),
+      ),
+      builds: readGarage(localStorage.getItem(garageKey)),
+    };
+  } catch {
+    return { vehicles: [], builds: [] };
+  }
 }
 export function remember(id: string) {
   const { recent, update } = usePrefs.getState();

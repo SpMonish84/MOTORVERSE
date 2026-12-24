@@ -11,6 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
+from app.api.v1.accounts import router as accounts
 from app.api.v1.catalog import router as catalog
 from app.api.v1.health import router
 from app.core.config import Settings
@@ -34,6 +35,14 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="MOTORVERSE", version="1.0.0", lifespan=lifespan)
+app.state.secure = settings.environment != "development"
+app.state.cookie = ("__Host-" if app.state.secure else "") + "mv_session"
+app.state.origins = {settings.frontend_origin}
+if not app.state.secure:
+    app.state.origins.update(
+        {"http://127.0.0.1:3000", "http://127.0.0.1:3105", "http://localhost:3000"}
+    )
+app.include_router(accounts)
 app.include_router(router)
 app.include_router(catalog)
 

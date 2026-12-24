@@ -342,3 +342,18 @@ heritage = sa.Table(
     field("family"),
     field("record", JSONB),
 )
+
+limits = table(
+    "auth_limits", field("bucket", unique=True), field("attempts", sa.Integer), field("deadline", T)
+)
+sa.Index("limit_deadline", limits.c.deadline)
+builds = table(
+    "studio_builds",
+    ref("user_id", "users", False, "CASCADE"),
+    field("name"),
+    field("slug"),
+    field("code"),
+    field("import_key", optional=True),
+    C("slug in ('gt','r-sport')"),
+    U("user_id", "import_key"),
+)

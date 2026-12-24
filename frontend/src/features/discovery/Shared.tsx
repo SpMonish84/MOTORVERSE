@@ -293,7 +293,7 @@ function Tray() {
 function Frame({ children }: { children: ReactNode }) {
   const path = usePathname();
   useLoadPrefs();
-  const { low, temporary, update, selected } = usePrefs();
+  const { low, temporary, update, selected, account, issue } = usePrefs();
   const modal = useRef<HTMLDialogElement>(null);
   const [garage, show] = useState(false);
   function open(g: boolean, trigger: HTMLButtonElement) {
@@ -317,6 +317,9 @@ function Frame({ children }: { children: ReactNode }) {
         href="/discover"
       >
         Find my machine
+      </Link>
+      <Link href={account ? "/account" : "/login"}>
+        {account ? "Account" : "Log in"}
       </Link>
       <Link href="/#motorsport">Motorsport</Link>
     </>
@@ -358,6 +361,7 @@ function Frame({ children }: { children: ReactNode }) {
           </button>
         </div>
       </header>
+      {issue && <p role="alert">{issue}</p>}
       <dialog ref={modal} aria-label={garage ? "Garage" : "Menu"}>
         <button aria-label="Close" onClick={() => modal.current?.close()}>
           <X />
@@ -366,6 +370,9 @@ function Frame({ children }: { children: ReactNode }) {
           <>
             <Link href="/configurator" onClick={() => modal.current?.close()}>
               Studio builds →
+            </Link>
+            <Link href={account ? "/account/garage" : "/login"}>
+              {account ? "My garage" : "Log in"}
             </Link>
             <Shelf garage />
           </>

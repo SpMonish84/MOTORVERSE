@@ -1,0 +1,420 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState, type FormEvent } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import {
+  useLoadPrefs,
+  usePrefs,
+  mutate,
+  guestData,
+} from "@/stores/preferences";
+import "./account.css";
+
+function Secret({
+  label,
+  name,
+  fresh = false,
+}: {
+  label: string;
+  name: string;
+  fresh?: boolean;
+}) {
+  const [show, set] = useState(false);
+  return (
+    <div>
+      <label htmlFor={name}>{label}</label>
+      <div className="secret9">
+        <input
+          id={name}
+          name={name}
+          type={show ? "text" : "password"}
+          minLength={15}
+          maxLength={128}
+          required
+          autoComplete={fresh ? "new-password" : "current-password"}
+        />
+        <button
+          type="button"
+          aria-label={(show ? "Hide " : "Show ") + label.toLowerCase()}
+          onClick={() => set(!show)}
+        >
+          {show ? <EyeOff size={19} /> : <Eye size={19} />}
+        </button>
+      </div>
+    </div>
+  );
+}
+const pages = ["overview", "garage", "builds", "settings"];
+export default function Account({ view }: { view: string }) {
+  useLoadPrefs();
+  const { account: user, checked, issue, saved, selected, update } = usePrefs();
+  const [message, say] = useState(""),
+    [busy, wait] = useState(false),
+    [query, search] = useState("");
+  const [offer, setOffer] = useState<ReturnType<typeof guestData> | null>(null);
+  const auth = view === "login" || view === "register",
+    join = view === "register",
+    home = view === "overview";
+  useEffect(() => {
+    if (!checked || issue) return;
+    if (!user && !auth) location.replace("/login");
+    if (user && auth) location.replace("/account");
+    if (user && home) {
+      const guest = guestData();
+      try {
+        if (localStorage.getItem("mv-import-offered")) return;
+      } catch {}
+      if (guest.vehicles.length || guest.builds.length)
+        queueMicrotask(() => setOffer(guest));
+    }
+  }, [checked, issue, user, auth, home]);
+  function dismiss() {
+    setOffer(null);
+    try {
+      localStorage.setItem("mv-import-offered", "1");
+    } catch {}
+  }
+  async function send(path: string, data: object = {}, to?: string) {
+    if (busy) return;
+    wait(true);
+    say("");
+    try {
+      await mutate(path, data, to);
+      if (path === "account/import") dismiss();
+      say("Changes saved.");
+    } catch (e) {
+      say(e instanceof Error ? e.message : "Try again.");
+    } finally {
+      wait(false);
+    }
+  }
+  function submit(path: string, to?: string) {
+    return (e: FormEvent<HTMLFormElement>) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      void send(path, Object.fromEntries(new FormData(form)), to);
+      if (path === "account/password") form.reset();
+    };
+  }
+  const name = (
+    <label>
+      Display name
+      <input
+        name="display_name"
+        required
+        maxLength={48}
+        autoComplete="nickname"
+        defaultValue={user?.display_name}
+      />
+    </label>
+  );
+  const result = <p role="status">{issue || message}</p>;
+  const bar = (
+    <div className="bar9">
+      <Link href="/">
+        MOTOR<span>VERSE</span>
+      </Link>
+      <Link href="/discover">Discover ↗</Link>
+      {user && (
+        <button
+          disabled={busy}
+          onClick={() => send("auth/logout", {}, "/login")}
+        >
+          Log out
+        </button>
+      )}
+    </div>
+  );
+  if (auth)
+    return (
+      <main className="mv9 access9">
+        <div className="photo9">
+          <p>
+            01 / MOTORVERSE
+            <br />
+            Driver access
+          </p>
+        </div>
+        <div>
+          {bar}
+          <form onSubmit={submit("auth/" + view, "/account")}>
+            <small>Member access</small>
+            <h1>
+              {join ? "Create account" : "Welcome back"}
+              <span>.</span>
+            </h1>
+            {join && name}
+            <label>
+              Email
+              <input
+                name="email"
+                required
+                type="email"
+                autoComplete="username"
+                maxLength={254}
+              />
+            </label>
+            <Secret label="Password" name="password" fresh={join} />
+            <p>Use 15–128 characters.</p>
+            <button className="go9" disabled={!checked || busy}>
+              {join ? "Create account" : "Log in"} →
+            </button>
+            {result}
+            <Link href={join ? "/login" : "/register"}>
+              {join ? "Already registered? Log in" : "New here? Create account"}
+            </Link>
+          </form>
+        </div>
+      </main>
+    );
+  if (!user)
+    return (
+      <main className="mv9">
+        {bar}
+        <p role="status">{issue || "Checking session…"}</p>
+      </main>
+    );
+  const vehicles = user.vehicles.filter((v) =>
+    v.name.toLowerCase().includes(query.trim().toLowerCase()),
+  );
+  return (
+    <main key={view} className="mv9 profile9">
+      {bar}
+      <nav aria-label="Account">
+        {pages.map((x) => (
+          <Link
+            key={x}
+            aria-current={view === x ? "page" : undefined}
+            href={x === "overview" ? "/account" : "/account/" + x}
+          >
+            {x}
+          </Link>
+        ))}
+      </nav>
+      <div className="hero9">
+        <small>Motorverse / Driver profile</small>
+        <h1>
+          {home
+            ? "Welcome, " + user.display_name
+            : view === "builds"
+              ? "Saved builds"
+              : view === "garage"
+                ? "My garage"
+                : "Settings"}
+          <span>.</span>
+        </h1>
+        <div className="row9">
+          <Link href="/cars">Explore cars ↗</Link>
+          <Link href="/motorcycles">Motorcycles ↗</Link>
+          <Link href="/configurator">Open Studio ↗</Link>
+        </div>
+      </div>
+      {result}
+      {home && (
+        <>
+          <div className="stats9">
+            <Link href="/account/garage">
+              <strong>{saved.length}</strong>Saved vehicles ↗
+            </Link>
+            <Link href="/account/builds">
+              <strong>{user.builds.length}</strong>Studio builds ↗
+            </Link>
+          </div>
+          {offer && (
+            <div className="card9">
+              <h2>Bring your guest garage?</h2>
+              <p>
+                Copy {offer.vehicles.length} vehicles and {offer.builds.length}{" "}
+                builds to this account. Guest copies will stay on this browser.
+              </p>
+              <div className="row9">
+                <button
+                  disabled={busy}
+                  className="go9"
+                  onClick={() => send("account/import", offer)}
+                >
+                  Import guest garage
+                </button>
+                <button onClick={dismiss}>Skip</button>
+              </div>
+            </div>
+          )}
+        </>
+      )}
+      <div className={home || view === "settings" ? "grid9" : ""}>
+        {(home || view === "garage") && (
+          <section>
+            <h2>{home ? "Recently saved" : "Saved vehicles"}</h2>
+            {!home && (
+              <div className="row9">
+                <input
+                  type="search"
+                  aria-label="Search saved vehicles"
+                  placeholder="Search saved vehicles"
+                  value={query}
+                  onChange={(e) => search(e.target.value)}
+                />
+                <Link
+                  href={
+                    selected.length
+                      ? "/compare?ids=" + selected.join(",")
+                      : "/compare"
+                  }
+                >
+                  Compare ({selected.length}/4) ↗
+                </Link>
+              </div>
+            )}
+            {!vehicles.length && (
+              <p>
+                {query
+                  ? "No matching machines."
+                  : "Bookmark a machine in the catalogue to see it here."}
+              </p>
+            )}
+            {vehicles.slice(0, home ? 3 : undefined).map((v) => (
+              <article key={v.id} className="card9">
+                <small>{v.kind}</small>
+                <h3>
+                  <Link
+                    href={
+                      (v.kind === "car" ? "/cars/" : "/motorcycles/") + v.slug
+                    }
+                  >
+                    {v.name} ↗
+                  </Link>
+                </h3>
+                {!home && (
+                  <div className="row9">
+                    <button
+                      disabled={
+                        !selected.includes(v.id) && selected.length >= 4
+                      }
+                      aria-pressed={selected.includes(v.id)}
+                      onClick={() =>
+                        update({
+                          selected: selected.includes(v.id)
+                            ? selected.filter((i) => i !== v.id)
+                            : [...selected, v.id],
+                        })
+                      }
+                    >
+                      {selected.includes(v.id)
+                        ? "Selected"
+                        : "Add to comparison"}
+                    </button>
+                    <button
+                      disabled={busy}
+                      onClick={() => send("account/garage/" + v.id + "/remove")}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                )}
+              </article>
+            ))}
+          </section>
+        )}
+        {(home || view === "builds") && (
+          <section>
+            <h2>{home ? "Recent builds" : "Studio collection"}</h2>
+            {!user.builds.length && (
+              <p>
+                Save a named configuration in Studio to start your collection.
+              </p>
+            )}
+            {user.builds
+              .slice(0, home ? 3 : undefined)
+              .map(({ id, name, slug, code, total_cents }) => (
+                <article className="card9" key={id + name}>
+                  <small>
+                    {slug} / Simulated USD $
+                    {(total_cents / 100).toLocaleString("en-US")}
+                  </small>
+                  <h3>{name}</h3>
+                  <div className="row9">
+                    <Link href={"/configurator/" + slug + "?build=" + code}>
+                      Restore in Studio ↗
+                    </Link>
+                    {!home && (
+                      <>
+                        <button
+                          disabled={busy}
+                          onClick={() =>
+                            send("account/builds", {
+                              name: name.slice(0, 42) + " copy",
+                              code,
+                              slug,
+                            })
+                          }
+                        >
+                          Duplicate
+                        </button>
+                        <button
+                          disabled={busy}
+                          onClick={() => {
+                            if (confirm("Delete this build?"))
+                              void send("account/builds/" + id + "/delete");
+                          }}
+                        >
+                          Delete
+                        </button>
+                      </>
+                    )}
+                  </div>
+                  {!home && (
+                    <form
+                      className="row9"
+                      onSubmit={submit("account/builds/" + id + "/rename")}
+                    >
+                      <input
+                        name="name"
+                        aria-label="Build name"
+                        required
+                        maxLength={48}
+                        defaultValue={name}
+                      />
+                      <button disabled={busy}>Rename</button>
+                    </form>
+                  )}
+                </article>
+              ))}
+          </section>
+        )}
+        {view === "settings" && (
+          <>
+            <section>
+              <h2>Profile</h2>
+              <p>{user.email}</p>
+              <form onSubmit={submit("account/profile")}>
+                {name}
+                <button className="go9" disabled={busy}>
+                  Save profile
+                </button>
+              </form>
+            </section>
+            <section>
+              <h2>Security</h2>
+              <form onSubmit={submit("account/password")}>
+                <Secret name="current" label="Current password" />
+                <Secret name="password" label="New password" fresh />
+                <p>
+                  Use 15–128 characters. Changing it signs out other devices.
+                </p>
+                <button className="go9" disabled={busy}>
+                  Change password
+                </button>
+              </form>
+              <button
+                disabled={busy}
+                onClick={() => send("auth/logout-all", {}, "/login")}
+              >
+                Log out all devices
+              </button>
+            </section>
+          </>
+        )}
+      </div>
+    </main>
+  );
+}

@@ -33,3 +33,11 @@ Only the configured API origin receives server requests. Slugs are constrained b
 ## MOTORVERSE Studio · 2026-12-24
 
 Only known concept slugs and versioned, bounded choice codes reach studio geometry. The application does not load arbitrary model URLs. Stable IDs carry no permission. The backend checks vehicle availability, revision, option group membership and conflicts and sums approved cent values. It rejects extra fields and oversized requests. The client validates saved names and codes, excludes names and prices from links and uses fixed filenames for PNG downloads. Local storage remains accessible to other users of the same browser profile.
+
+## Driver accounts · 2026-12-24
+
+Set ENVIRONMENT=production and FRONTEND_ORIGIN to the exact HTTPS origin before deployment. Route /api/v1 through the frontend proxy and sanitize forwarded addresses at the trusted edge. Development also permits localhost:3000 and 127.0.0.1 ports 3000 and 3105 over HTTP. Set FRONTEND_ORIGIN explicitly for other test ports.
+
+Argon2id verification has three concurrent slots per process. PostgreSQL counts attempts per peer and account digest. Sessions expire at 30 minutes idle or 12 hours absolute. Login and password changes rotate the opaque cookie. Account POSTs check Origin and a token derived from the HttpOnly guest or session cookie. Only digests are stored. Responses use no-store. Account state lives in memory. Guest local storage survives logout. Shared configuration links reveal option codes.
+
+Email verification and recovery require a mail provider. Before launch, schedule retention cleanup for expired session and throttle rows and verify TLS, proxy address handling and production limits.

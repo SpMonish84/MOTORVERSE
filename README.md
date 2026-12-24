@@ -20,7 +20,7 @@ Comparisons can mislead when one motorcycle reports dry weight, another reports 
 
 Explore the [Yamaha archive](docs/YAMAHA_COLLECTION.md), [Rossi and MotoGP history](docs/YAMAHA_MOTORSPORT.md) and [comparison studio](docs/COMPARISON_ENGINE.md).
 
-Fifty entries have partial technical sheets. Another 55 await specification research. Configurator prices are simulated. Archive launch prices are historical. Authentication, synced garages and bookings are planned.
+Fifty entries have partial technical sheets. Another 55 await specification research. Configurator prices are simulated. Archive launch prices are historical. [Register](http://localhost:3000/register) or [log in](http://localhost:3000/login) for the [dashboard](http://localhost:3000/account), [garage](http://localhost:3000/account/garage), [Studio builds](http://localhost:3000/account/builds) and [settings](http://localhost:3000/account/settings). Run Alembic through mv0003 first. Guests can still explore, compare and build. The dashboard offers to copy guest saves once per browser profile. Bookings are planned.
 
 ## MOTORVERSE Studio
 
@@ -105,7 +105,7 @@ npm.cmd --prefix frontend run build
 
 - **Security** — Keep services on loopback. Public writes are limited to stateless comparison and preview requests. [Security plan](docs/SECURITY.md) and [known issues](docs/KNOWN_ISSUES.md) cover the work required before public access.
 - **Performance** — Targets include API p95 below 300 ms and LCP at or below 2.5 s. [Local measurements](docs/PERFORMANCE.md) cover a small catalogue. Production performance remains unverified.
-- **Roadmap** — Review sources and asset rights, extend verified vehicle evidence, then add configurators and authenticated workflows. See [milestones](docs/ROADMAP.md) and [progress](docs/PROGRESS.md).
+- **Roadmap** — Review sources and asset rights, extend verified vehicle evidence, then add verified email and recovery. See [milestones](docs/ROADMAP.md) and [progress](docs/PROGRESS.md).
 - **Attribution** — See the [rights register](docs/ASSETS.md) and [asset manifest](docs/ASSET_MANIFEST.csv). Includes editorial photos and concept artwork. The two procedural 3D concepts are original. No manufacturer 3D models are distributed.
 
 ## Homepage review

@@ -34,7 +34,7 @@ const names: Record<string, string> = {
   bike: "Motorcycles",
   search: "Search",
   garage: "Garage",
-  account: "Account",
+
   menu: "Menu",
   detail: "Machine",
   hypercar: "Hypercars",
@@ -53,7 +53,7 @@ function Home() {
     [text, setText] = useState(""),
     [current, setCurrent] = useState<Machine>(),
     [first, setFirst] = useState<Machine>();
-  const { saved, temporary, selected, update } = usePrefs();
+  const { saved, temporary, selected, update, account, issue } = usePrefs();
   const { data, isError, refetch } = useQuery({
     queryKey: ["catalogue"],
     queryFn: catalogue,
@@ -182,8 +182,8 @@ function Home() {
           </button>
           <button
             className="desktop"
-            aria-label="Account"
-            onClick={(event) => open("account", event.currentTarget)}
+            aria-label={account ? "Account" : "Log in"}
+            onClick={() => location.assign(account ? "/account" : "/login")}
           >
             <UserRound />
           </button>
@@ -232,6 +232,7 @@ function Home() {
           )}
         </section>
         <section className="garage blockSpace">
+          {issue && <p role="alert">{issue}</p>}
           <p className="eyebrow">Personal garage</p>
           <h2>
             Your machines.
@@ -239,8 +240,8 @@ function Home() {
             Your garage<em>.</em>
           </h2>
           <p>
-            Keep a shortlist in this browser. Saved builds and test experiences
-            are planned.
+            Save your shortlist here. Sign in to access your garage and Studio
+            builds across devices.
           </p>
           <button
             className="cta"
@@ -295,23 +296,12 @@ function Home() {
             <button onClick={(event) => open("garage", event.currentTarget)}>
               Garage
             </button>
-            <button onClick={(event) => open("account", event.currentTarget)}>
-              Account
+            <button
+              onClick={() => location.assign(account ? "/account" : "/login")}
+            >
+              {account ? "Account" : "Log in"}
             </button>
           </nav>
-        ) : panel === "account" ? (
-          <>
-            <p>
-              Accounts are in development. You can already save machines on this
-              device without signing in.
-            </p>
-            <button
-              className="cta"
-              onClick={(event) => open("garage", event.currentTarget)}
-            >
-              Open garage <ArrowRight />
-            </button>
-          </>
         ) : panel === "detail" && current ? (
           <>
             <Link href={href(current)}>Full details</Link>
@@ -329,7 +319,9 @@ function Home() {
                 <p>
                   {temporary
                     ? "Shortlist available for this session only."
-                    : "Saved on this device."}
+                    : account
+                      ? "Saved to your account."
+                      : "Saved on this device."}
                 </p>
               )}
               {(panel === "car" || panel === "bike" || panel === "search") && (

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 · Driver accounts
+
+- Added registration, sign-in, account settings, session revocation and a private dashboard.
+- Synced vehicle bookmarks and named GT and R-Sport builds through PostgreSQL. Kept guest storage separate and added opt-in import.
+
 ## 2026-12-24 · Studio
 
 - Built MOTORVERSE Studio with original R-Sport and GT geometry, selectable lighting, material and wheel changes, demand rendering and static illustrations.

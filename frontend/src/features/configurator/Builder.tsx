@@ -10,7 +10,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { usePrefs } from "@/stores/preferences";
+import { mutate, usePrefs } from "@/stores/preferences";
 import { Illustration } from "./Illustration";
 import {
   manifest,
@@ -50,7 +50,7 @@ const View = dynamic(() => import("./VehicleCanvas"), {
 });
 export default function Builder({ slug }: { slug: Slug }) {
   const m = useMemo(() => manifest(slug), [slug]);
-  const { ready, low } = usePrefs();
+  const { ready, low, account, checked } = usePrefs();
   const [time, tick] = useState<Timeline>({
       now: m.defaults,
       past: [],
@@ -98,7 +98,7 @@ export default function Builder({ slug }: { slug: Slug }) {
       let saved: string | null = null;
       try {
         store(readGarage(localStorage.getItem(garageKey)));
-        saved = localStorage.getItem(session);
+        if (!account?.id) saved = localStorage.getItem(session);
       } catch {
         say("Device storage unavailable. Session only.");
       }
@@ -116,7 +116,7 @@ export default function Builder({ slug }: { slug: Slug }) {
     restore();
     window.addEventListener("popstate", restore);
     return () => window.removeEventListener("popstate", restore);
-  }, [m, session]);
+  }, [m, session, account?.id]);
   useEffect(() => {
     if (!interactive) return;
     const probe = document.createElement("canvas").getContext("webgl2");
@@ -150,7 +150,7 @@ export default function Builder({ slug }: { slug: Slug }) {
     const value = encode(m, t.now);
     history.replaceState(null, "", "?build=" + value);
     try {
-      localStorage.setItem(session, value);
+      if (!account && checked) localStorage.setItem(session, value);
     } catch {
       say("Temporary changes only.");
     }
@@ -464,12 +464,16 @@ export default function Builder({ slug }: { slug: Slug }) {
           )}
         </div>
         <p role="status">{message}</p>
-        <h2>Local garage</h2>
+        <h2>{account ? "Account builds" : "Local garage"}</h2>
         <form
           onSubmit={(e) => {
             e.preventDefault();
             if (name.trim()) {
-              update([...garage, { slug, name: name.trim(), code }]);
+              if (account) {
+                void mutate("account/builds", { slug, name: name.trim(), code })
+                  .then(() => say("Saved to your account."))
+                  .catch((e) => say(e.message));
+              } else update([...garage, { slug, name: name.trim(), code }]);
               label("");
             }
           }}
@@ -482,35 +486,43 @@ export default function Builder({ slug }: { slug: Slug }) {
             value={name}
             onChange={(e) => label(e.target.value)}
           />
-          <button className="accent">Save build</button>
+          <button disabled={!checked} className="accent">
+            Save build
+          </button>
         </form>
-        {garage.map((item, i) => (
-          <div className="saveRow" key={i}>
-            <strong>{item.name}</strong>
-            {item.slug === slug ? (
-              <button onClick={() => commit(decode(m, item.code)!)}>
-                Restore
+        {account ? (
+          <Link href="/account/builds">Manage saved builds →</Link>
+        ) : (
+          garage.map((item, i) => (
+            <div className="saveRow" key={i}>
+              <strong>{item.name}</strong>
+              {item.slug === slug ? (
+                <button onClick={() => commit(decode(m, item.code)!)}>
+                  Restore
+                </button>
+              ) : (
+                <Link
+                  href={"/configurator/" + item.slug + "?build=" + item.code}
+                >
+                  Open
+                </Link>
+              )}
+              <button
+                onClick={() =>
+                  update([
+                    ...garage,
+                    { ...item, name: item.name.slice(0, 42) + " copy" },
+                  ])
+                }
+              >
+                Duplicate
               </button>
-            ) : (
-              <Link href={"/configurator/" + item.slug + "?build=" + item.code}>
-                Open
-              </Link>
-            )}
-            <button
-              onClick={() =>
-                update([
-                  ...garage,
-                  { ...item, name: item.name.slice(0, 42) + " copy" },
-                ])
-              }
-            >
-              Duplicate
-            </button>
-            <button onClick={() => update(garage.filter((_, j) => j !== i))}>
-              Delete
-            </button>
-          </div>
-        ))}
+              <button onClick={() => update(garage.filter((_, j) => j !== i))}>
+                Delete
+              </button>
+            </div>
+          ))
+        )}
         <Link href="/configurator">← Switch machine</Link>
       </div>
     </div>

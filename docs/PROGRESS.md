@@ -42,3 +42,9 @@ Migration checks and 64 backend tests passed at 96.72% coverage. The existing 37
 Released the local R-Sport and GT configurators with original geometry, priced choices, a static fallback, named garage builds and versioned links. All 105 published vehicles remain separate. Added the R15M anniversary reference, R46 and 2005 MotoGP context, and adjacent-pair comparison controls. See CONFIGURATOR.md and GRAPHICS_PERFORMANCE.md.
 
 Backend passed 66 tests at 96.73% coverage. Chrome passed 46, Firefox and WebKit each passed 45 with the dedicated Chrome graphics scenario skipped. Lint, typecheck, build, Ruff, Pyright, Alembic and dependency checks passed. Verified live WebGL changes, context loss, recovery and the contrast correction for the pair selector. Reviewed 20 local screenshots. Next confirm exact-model redistribution rights and test on physical phones. No public deployment.
+
+## 2026-12-24 · Prompt 09
+
+Added member accounts, dashboard, garage search, comparison handoff and Studio build management. Alembic mv0003 adds rate counters and concept builds alongside existing users, sessions and garage items. Confirmed 105 vehicles after migration.
+
+Backend passed 70 tests at 97.01% coverage. Ruff, Pyright, dependency checks, schema checks, lint and TypeScript passed. The Next production build exited successfully and served the tested routes. A Windows libuv assertion appeared during worker shutdown. Targeted account and configurator scenarios passed in Chrome, Firefox and WebKit after fixing the logout notification race and waiting for authenticated navigation. The GPU case runs only in Chrome. Reviewed login, overview, garage and builds with axe and local captures. Next connect verified email and password recovery. No deployment.
