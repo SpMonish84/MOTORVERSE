@@ -12,8 +12,10 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from app.api.v1.accounts import router as accounts
+from app.api.v1.admin import router as admin
 from app.api.v1.catalog import router as catalog
 from app.api.v1.health import router
+from app.api.v1.reservations import router as reservations
 from app.core.config import Settings
 from app.core.database import open_engine
 
@@ -43,6 +45,8 @@ if not app.state.secure:
         {"http://127.0.0.1:3000", "http://127.0.0.1:3105", "http://localhost:3000"}
     )
 app.include_router(accounts)
+app.include_router(admin)
+app.include_router(reservations)
 app.include_router(router)
 app.include_router(catalog)
 

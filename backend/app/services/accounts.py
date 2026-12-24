@@ -89,6 +89,7 @@ def current(req: Request, db: Session):
             sa.select(
                 u.c.id,
                 u.c.display_name,
+                u.c.role,
                 u.c.email_normalized.label("email"),
                 s.c.id.label("sid"),
                 s.c.csrf_digest,
@@ -219,6 +220,7 @@ def snapshot(db: Session, user):
         "id": user.id,
         "email": user.email,
         "display_name": user.display_name,
+        "role": user.role,
         "vehicles": [dict(x) for x in db.execute(garage).mappings()],
         "builds": [
             dict(x, total_cents=priced(db, Build(name=x.name, slug=x.slug, code=x.code)))

@@ -311,10 +311,22 @@ bookings = table(
     field("starts_at", T),
     field("request_key", sa.UUID),
     field("request_digest"),
+    sa.Column(
+        "reference",
+        sa.Text,
+        nullable=False,
+        unique=True,
+        server_default=sa.text("('MV-' || upper(replace(gen_random_uuid()::text,'-','')))"),
+    ),
+    sa.Column("status", sa.Text, nullable=False, server_default="pending"),
+    C("status IN ('pending','confirmed','completed','no-show','cancelled')"),
+    field("reason", optional=True),
     field("cancelled_at", T, optional=True),
     F(["slot_id", "starts_at"], ["booking_slots.id", "booking_slots.starts_at"]),
     U("user_id", "request_key"),
 )
+sa.Index("reservation_time", bookings.c.starts_at, bookings.c.status)
+sa.Index("slot_window", slots.c.vehicle_id, slots.c.starts_at)
 for index, cols in [("active_slot", ["slot_id"]), ("active_driver", ["user_id", "starts_at"])]:
     sa.Index(
         index,
