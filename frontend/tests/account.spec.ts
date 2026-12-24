@@ -61,6 +61,20 @@ test("driver account, guest import, restore and logout isolation", async ({
   await expect(p.getByText(/911 GT3/)).toBeVisible();
   await button("Add to comparison").click();
   await shot("garage");
+  const desktop = p.viewportSize()!;
+  for (const width of [390, desktop.width]) {
+    await p.setViewportSize({ ...desktop, width });
+    const photo = p.locator(".vehiclePhoto-garage img").first();
+    await expect(photo).toBeVisible();
+    await expect
+      .poll(() => photo.evaluate((e) => (e as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
+    expect(
+      await p.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBeTruthy();
+  }
   await p.getByRole("navigation").getByText("builds", { exact: true }).click();
   await button("Duplicate").click();
   await expect(p.locator("article")).toHaveCount(2);

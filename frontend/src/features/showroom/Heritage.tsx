@@ -1,6 +1,7 @@
 "use client";
 import { ModelName } from "@/components/ModelName";
 import Link from "next/link";
+import { VehiclePhoto } from "./VehiclePhoto";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
@@ -299,16 +300,23 @@ export default function Heritage({
               </p>
               <Controls v={v} />
             </div>
-            {(a.photos.length || v.slug === "yamaha-r15m") && !special ? (
-              <Photo id={a.photos[0] || "r15m"} />
-            ) : (
-              <div className="mvBlank">
-                {a.family} / {a.year}
-                <small>
-                  {special ? "Edition" : "Model"} photography pending
-                </small>
-              </div>
-            )}
+            <VehiclePhoto
+              view="collection"
+              slug={special ? undefined : v.slug}
+              localOnly
+              fallback={
+                (a.photos.length || v.slug === "yamaha-r15m") && !special ? (
+                  <Photo id={a.photos[0] || "r15m"} />
+                ) : (
+                  <div className="mvBlank">
+                    {a.family} / {a.year}
+                    <small>
+                      {special ? "Edition" : "Model"} photography pending
+                    </small>
+                  </div>
+                )
+              }
+            />
           </article>
         );
       })}

@@ -975,3 +975,56 @@ dialog h2 {
   font-size: min(15cqi, 4.3vw + 1rem, 80px);
   line-height: 1.07;
 }
+.vehiclePhoto {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background: radial-gradient(ellipse, #292d35, #101218);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+span.vehiclePhoto-thumb {
+  display: inline-block;
+  width: 60px;
+  height: 40px;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+.vehiclePhoto-card {
+  aspect-ratio: 1.63;
+}
+.vehiclePhoto-feature {
+  height: clamp(120px, 14vw, 200px);
+}
+.vehiclePhoto-collection {
+  height: clamp(160px, 22vw, 315px);
+}
+.vehiclePhoto-comparison {
+  height: clamp(88px, 11vw, 155px);
+}
+.vehiclePhoto-garage {
+  max-width: 280px;
+  height: 145px;
+  margin-bottom: 14px;
+}
+.hero9.bookingPhoto:has(.vehiclePhoto) {
+  display: flow-root;
+  background: #101218;
+}
+.vehiclePhoto-booking {
+  float: right;
+  width: 40%;
+  height: clamp(175px, 22vw, 330px);
+}
+.vehicleArt.suppliedPhoto .zoom img {
+  padding: 52px 0;
+  background: #111318;
+}
+@media (max-width: 700px) {
+  .vehiclePhoto-booking {
+    float: none;
+    width: 100%;
+    margin-bottom: 16px;
+  }
+}

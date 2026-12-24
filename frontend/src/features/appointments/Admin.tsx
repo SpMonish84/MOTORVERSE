@@ -1,4 +1,5 @@
-﻿"use client";
+"use client";
+import { VehiclePhoto } from "../showroom/VehiclePhoto";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -297,6 +298,7 @@ function Panel({ view, customer }: Props) {
               <article className="card9" key={x.booking_id || x.id}>
                 {vehicles ? (
                   <>
+                    <VehiclePhoto slug={x.slug} view="garage" />
                     <small>
                       {x.kind} / {x.verification}
                     </small>

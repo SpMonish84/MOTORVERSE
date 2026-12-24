@@ -1,3 +1,4 @@
+import { preview } from "./preview";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 const car = "/cars/porsche-911-gt3-rs",
@@ -173,7 +174,12 @@ test("visibility, history and low data", async ({ page }) => {
   ])
     expect((await page.goto(path))?.status()).toBe(404);
   await page.goto("/cars/lotus-evija");
-  await expect(page.locator(".overview")).toContainText("unavailable");
+  if (preview["lotus-evija"])
+    await expect(page.locator(".vehicleArt img").first()).toHaveAttribute(
+      "alt",
+      preview["lotus-evija"][0].alt,
+    );
+  else await expect(page.locator(".overview")).toContainText("unavailable");
   await shot(page, "18-missing-data-state");
   await page.locator(".dataSwitch").click();
   await page.goto("/motorcycles?brand=bmw");

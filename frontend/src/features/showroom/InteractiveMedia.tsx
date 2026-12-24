@@ -3,16 +3,18 @@ import { useRef, useState } from "react";
 import type { Photo } from "./media";
 export function Gallery({ items, low }: { items: Photo[]; low: boolean }) {
   const [i, set] = useState(0),
-    [error, fail] = useState(false);
+    [error, fail] = useState(""),
+    [open, setOpen] = useState(false);
   const modal = useRef<HTMLDialogElement>(null),
     trigger = useRef<HTMLButtonElement>(null),
     touch = useRef(0);
-  const current = items[i],
+  const entry = items[i],
+    current = entry?.src === error ? entry.fallback : entry,
     many = items.length > 1;
   function move(delta: number) {
     set((i + items.length + delta) % items.length);
   }
-  if (!current || error)
+  if (!current || current.src === error)
     return (
       <div className="noPhoto">
         <span>MV</span>Model imagery unavailable
@@ -22,9 +24,13 @@ export function Gallery({ items, low }: { items: Photo[]; low: boolean }) {
     current.group +
     " · " +
     current.credit +
-    (current.group === "Archive" ? " / Wikimedia Commons" : " / Unsplash");
+    (current.preview
+      ? ""
+      : current.group === "Archive"
+        ? " / Wikimedia Commons"
+        : " / Unsplash");
   return (
-    <div className="vehicleArt">
+    <div className={"vehicleArt" + (current.preview ? " suppliedPhoto" : "")}>
       <button
         className="zoom"
         aria-label={
@@ -40,6 +46,7 @@ export function Gallery({ items, low }: { items: Photo[]; low: boolean }) {
         ref={trigger}
         onClick={() => {
           trigger.current?.focus();
+          setOpen(true);
           modal.current?.showModal();
         }}
       >
@@ -50,7 +57,15 @@ export function Gallery({ items, low }: { items: Photo[]; low: boolean }) {
           loading="eager"
           fetchPriority="high"
           sizes={low ? "360px" : "(max-width: 800px) 100vw, 58vw"}
-          onError={() => fail(true)}
+          style={
+            current.preview
+              ? {
+                  objectFit: current.preview.fit,
+                  objectPosition: current.preview.position,
+                }
+              : undefined
+          }
+          onError={() => fail(current.src)}
         />
         <span>
           ↗ View {current.group.toLowerCase()} · {i + 1}/{items.length}
@@ -63,7 +78,10 @@ export function Gallery({ items, low }: { items: Photo[]; low: boolean }) {
       <dialog
         ref={modal}
         aria-label="Vehicle gallery"
-        onClose={() => trigger.current?.focus()}
+        onClose={() => {
+          setOpen(false);
+          trigger.current?.focus();
+        }}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") move(-1);
           if (e.key === "ArrowRight") move(1);
@@ -76,12 +94,20 @@ export function Gallery({ items, low }: { items: Photo[]; low: boolean }) {
       >
         <button onClick={() => modal.current?.close()}>Close gallery ×</button>
         <div className="fullPhoto">
-          <Image fill sizes="100vw" src={current.src} alt={current.alt} />
+          {open && (
+            <Image
+              fill
+              sizes={low ? "640px" : "100vw"}
+              src={current.src}
+              alt={current.alt}
+              onError={() => fail(current.src)}
+            />
+          )}
         </div>
         <p aria-live="polite">
           {i + 1} / {items.length} · {current.alt} · {credit}
         </p>
-        {many && (
+        {many && open && (
           <div>
             {items.map((item, j) => (
               <button
@@ -89,7 +115,13 @@ export function Gallery({ items, low }: { items: Photo[]; low: boolean }) {
                 aria-pressed={i === j}
                 onClick={() => set(j)}
               >
-                <Image src={item.src} width={60} height={42} alt={item.alt} />
+                <Image
+                  src={item.src}
+                  width={60}
+                  height={42}
+                  style={{ objectFit: "contain" }}
+                  alt={item.alt}
+                />
                 {item.group}
               </button>
             ))}

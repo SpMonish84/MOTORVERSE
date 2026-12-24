@@ -1,4 +1,5 @@
 "use client";
+import { VehiclePhoto } from "../showroom/VehiclePhoto";
 import { ModelName } from "@/components/ModelName";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -155,7 +156,8 @@ function SelectSlot({ slug, initial, move }: Props) {
   }
   return (
     <>
-      <div className="hero9">
+      <div className="hero9 bookingPhoto">
+        <VehiclePhoto view="booking" slug={slug} />
         <small>
           Simulated test {vehicle.kind === "car" ? "drive" : "ride"} / 60 min
         </small>
@@ -337,6 +339,7 @@ function History() {
       ) : (
         data.items.map((x) => (
           <article className="card9" key={x.booking_id}>
+            <VehiclePhoto slug={x.slug} view="garage" />
             <small>
               {x.status} · {x.city}
             </small>
@@ -387,6 +390,7 @@ function Details({ id }: { id: string }) {
     <>
       <Link href="/account/bookings">← My bookings</Link>
       <article className="card9">
+        <VehiclePhoto view="garage" slug={x.slug} />
         <small>Simulated reservation · {x.status}</small>
         <h1>
           <ModelName text={x.name} />

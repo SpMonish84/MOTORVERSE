@@ -129,7 +129,7 @@ export default function Experience({ data }: { data: Data }) {
             <p>{price(v) || "Market price unavailable"}</p>
             <a href="#performance">Explore specifications ↓</a>
           </div>
-          <Gallery items={photos[v.slug] || []} low={low} />
+          <Gallery key={v.slug} items={photos[v.slug] || []} low={low} />
         </div>
         <div className="actions">
           <Controls v={v} />

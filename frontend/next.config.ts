@@ -1,12 +1,29 @@
+import { existsSync, readFileSync } from "node:fs";
 import type { NextConfig } from "next";
 const api =
   process.env.MOTORVERSE_API_ORIGIN ||
   (process.env.NODE_ENV === "development" ? "http://127.0.0.1:8000" : "");
+const preview = "public/vehicle-preview/manifest.json";
 const config: NextConfig = {
+  env: {
+    NEXT_PUBLIC_VEHICLE_PREVIEW:
+      process.env.MOTORVERSE_PUBLIC_BUILD !== "1" && existsSync(preview)
+        ? readFileSync(preview, "utf8")
+        : "{}",
+  },
   devIndicators: false,
   poweredByHeader: false,
   async headers() {
     return [
+      {
+        source: "/vehicle-preview/:asset([a-f0-9]{24}).webp",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "private, max-age=31536000, immutable",
+          },
+        ],
+      },
       {
         source: "/:path*",
         headers: [

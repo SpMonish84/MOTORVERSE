@@ -1,4 +1,5 @@
 "use client";
+import { VehiclePhoto } from "../showroom/VehiclePhoto";
 import { ModelName } from "@/components/ModelName";
 import { Upcoming } from "@/features/appointments/Booking";
 import Link from "next/link";
@@ -331,6 +332,7 @@ export default function Account({ view }: { view: string }) {
             )}
             {vehicles.slice(0, home ? 3 : undefined).map((v) => (
               <article key={v.id} className="card9">
+                <VehiclePhoto view="garage" slug={v.slug} />
                 <small>{v.kind}</small>
                 <h3>
                   <Link

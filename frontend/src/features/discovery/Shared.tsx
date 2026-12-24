@@ -37,16 +37,22 @@ export function Failure({
     </div>
   );
 }
-const images: Record<string, string> = {
-  "porsche-911-gt3-rs": "eUDs6kqCxig",
-  "bmw-s-1000-rr": "QrAHF1MMsW0",
-  "ferrari-296-gtb": "HLWuzJQES8A",
-};
-import { photos } from "../showroom/media";
+import { publicPhotos } from "../showroom/media";
+import { VehiclePhoto } from "../showroom/VehiclePhoto";
 function Artwork({ v }: { v: Machine }) {
+  return (
+    <VehiclePhoto
+      slug={v.slug}
+      localOnly
+      view="card"
+      fallback={<Fallback v={v} />}
+    />
+  );
+}
+function Fallback({ v }: { v: Machine }) {
   const [failed, set] = useState(false);
   const { low, ready } = usePrefs();
-  const id = images[v.slug];
+  const id = publicPhotos[v.slug]?.[0]?.src.split("/").pop()?.split(".")[0];
   const accents: Record<string, string> = {
     "lamborghini-revuelto": "hero/scarlet",
     "ferrari-sf90-stradale": "engineering/engine",
@@ -68,7 +74,7 @@ function Artwork({ v }: { v: Machine }) {
     "demo-le-mans-hypercar": "motorsport/circuit",
   };
   if (v.slug.startsWith("yamaha-")) {
-    const photo = photos[v.slug]?.[0];
+    const photo = publicPhotos[v.slug]?.[0];
     return (
       <div className="art">
         {ready && !low && photo && !failed ? (
@@ -220,6 +226,7 @@ function Shelf({ garage = false }: { garage?: boolean }) {
           <div className="between" key={id}>
             {v ? (
               <Link href={href(v)} prefetch={false}>
+                <VehiclePhoto slug={v.slug} />
                 <ModelName text={title(v)} />
               </Link>
             ) : (

@@ -314,6 +314,7 @@
   gap: 28px;
   flex-direction: row;
 }
+.rows .vehiclePhoto-card,
 .rows .art {
   width: 25%;
   flex-shrink: 0;
@@ -544,6 +545,7 @@ dialog .shelf {
   .rows .machine > a {
     gap: 14px;
   }
+  .rows .vehiclePhoto-card,
   .rows .art {
     width: 32%;
     aspect-ratio: 1;

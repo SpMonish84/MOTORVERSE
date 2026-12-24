@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 · Vehicle imagery
+
+- Added local image validation, a searchable review sheet and responsive previews across discovery, galleries, Yamaha collections, comparison, garage, booking and vehicle administration.
+- Enabled 88 of 105 supplied files locally. The accepted sources totalled 11.01 MB and produced 7.38 MB of masters. All supplied media remains outside Git.
+
 ## 2026-12-24 · Targeted corrections
 
 - Stabilised homepage reloads, kept intentional anchors and routed vehicle selections directly to technical specifications.

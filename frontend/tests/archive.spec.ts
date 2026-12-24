@@ -1,3 +1,4 @@
+import { preview } from "./preview";
 import { test, expect, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
@@ -58,10 +59,16 @@ test("archive navigation and photography", async ({ page: p }) => {
     if (i === 7) {
       await expect(p.locator(".vehicleArt img").first()).toHaveAttribute(
         "alt",
-        /70th Anniversary/,
+        preview["yamaha-r15m"]?.[0].alt ?? /70th Anniversary/,
       );
       await p.goto("/motorcycles/yamaha-r15s-v3");
-      await expect(p.locator(".noPhoto").first()).toBeVisible();
+      const reference = preview["yamaha-r15s-v3"]?.[0];
+      if (reference)
+        await expect(p.locator(".vehicleArt img").first()).toHaveAttribute(
+          "alt",
+          reference.alt,
+        );
+      else await expect(p.locator(".noPhoto").first()).toBeVisible();
     }
     if (i === 8) {
       await p.locator(".mvTools select").last().selectOption({ index: 1 });

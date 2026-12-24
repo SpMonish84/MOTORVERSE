@@ -1,6 +1,6 @@
 "use client";
 import { ModelName } from "@/components/ModelName";
-import Image from "next/image";
+import { VehiclePhoto } from "./VehiclePhoto";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -9,7 +9,7 @@ import { z } from "zod";
 import { page, request, title } from "@/services/catalog";
 import { usePrefs } from "@/stores/preferences";
 import { entry, type Entry } from "./entry";
-import { photos } from "./media";
+
 import { display, field } from "./Specifications";
 import { price, selection } from "@/services/discovery";
 import Ownership from "./Ownership";
@@ -206,13 +206,12 @@ export default function Studio({ initial }: { initial?: Entry[] }) {
             {visible.map((id, j) => {
               const i = j + offset;
               const v =
-                  result.data?.[i]?.vehicle ||
-                  list.data?.items.find((v) => v.id === id),
-                p = v && photos[v.slug]?.[0];
+                result.data?.[i]?.vehicle ||
+                list.data?.items.find((v) => v.id === id);
               return (
                 <div key={id} className="mvHead">
-                  {p && !low && (
-                    <Image src={p.src} alt={p.alt} width={320} height={150} />
+                  {v && !low && (
+                    <VehiclePhoto slug={v.slug} view="comparison" />
                   )}
                   {v ? (
                     <Link

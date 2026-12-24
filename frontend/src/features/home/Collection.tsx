@@ -1,3 +1,4 @@
+import { VehiclePhoto } from "../showroom/VehiclePhoto";
 import { ModelName } from "@/components/ModelName";
 import { usePrefs } from "@/stores/preferences";
 import { useState, useRef } from "react";
@@ -132,6 +133,7 @@ export function Featured({
             <h3>
               <ModelName text={title(v)} />
             </h3>
+            <VehiclePhoto view="feature" slug={v.slug} />
             <Metrics vehicle={v} />
             <p>
               {v.model_year}{" "}

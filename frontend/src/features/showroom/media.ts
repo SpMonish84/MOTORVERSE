@@ -1,12 +1,30 @@
 import { credits, photoIds, photoSrc } from "./archive";
-export type Photo = { src: string; credit: string; alt: string; group: string };
+export type Preview = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  ratio: number;
+  position: string;
+  fit: "contain";
+  source: "local";
+  permission: "pending";
+};
+export type Photo = {
+  src: string;
+  credit: string;
+  alt: string;
+  group: string;
+  preview?: Preview;
+  fallback?: Photo;
+};
 const photo = (id: string, credit: string, alt: string, group: string) => ({
   src: "/images/catalogue/" + id + ".webp",
   credit,
   alt,
   group,
 });
-export const photos: Record<string, Photo[]> = {
+export const publicPhotos: Record<string, Photo[]> = {
   ...Object.fromEntries(
     Object.entries(photoIds).map(([slug, ids]) => [
       slug,
@@ -43,3 +61,19 @@ export const photos: Record<string, Photo[]> = {
     ),
   ],
 };
+
+const supplied: Record<string, Preview[]> = JSON.parse(
+  process.env.NEXT_PUBLIC_VEHICLE_PREVIEW || "{}",
+);
+export const photos: Record<string, Photo[]> = { ...publicPhotos };
+for (const [slug, items] of Object.entries(supplied)) {
+  if (items.length)
+    photos[slug] = items.map((preview, i) => ({
+      src: preview.src,
+      alt: preview.alt,
+      group: "Local reference",
+      credit: "Rights pending",
+      preview,
+      fallback: publicPhotos[slug]?.[i] ?? publicPhotos[slug]?.[0],
+    }));
+}

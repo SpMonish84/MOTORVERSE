@@ -1,4 +1,5 @@
 "use client";
+import { VehiclePhoto } from "../showroom/VehiclePhoto";
 import { ModelName } from "@/components/ModelName";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -324,6 +325,9 @@ function SearchBox({
               onClick={() => selectResult(i)}
             >
               <span>
+                {clean && (
+                  <VehiclePhoto slug={suggestions.data?.items[i]?.slug} />
+                )}
                 <ModelName text={x} />
               </span>
             </button>

@@ -6,7 +6,7 @@ import { machine, title } from "@/services/catalog";
 import { route, type Kind } from "@/services/discovery";
 import { metadataFor } from "../discovery/meta";
 import Experience from "./Experience";
-import { photos } from "./media";
+import { publicPhotos } from "./media";
 import "./showroom.css";
 export type Props = { params: Promise<{ slug: string }> };
 import { archive } from "./archive";
@@ -45,7 +45,7 @@ export async function vehicleMetadata(kind: Kind, slug: string) {
   const data = await load(kind, slug);
   if (!data) return { title: "Showroom unavailable", robots: { index: false } };
   const name = title(data.vehicle),
-    photo = photos[slug]?.[0];
+    photo = publicPhotos[slug]?.[0];
   const meta = metadataFor(
     route(kind) + "/" + slug,
     name,

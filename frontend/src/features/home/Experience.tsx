@@ -1,4 +1,5 @@
 "use client";
+import { VehiclePhoto } from "../showroom/VehiclePhoto";
 import { ModelName } from "@/components/ModelName";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -413,6 +414,7 @@ function Home() {
                     }
                   >
                     <span>
+                      <VehiclePhoto slug={v.slug} />
                       <ModelName text={title(v)} />
                     </span>
                     <small>{v.category}</small>

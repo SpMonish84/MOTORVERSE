@@ -1,5 +1,7 @@
 # MOTORVERSE
 
+[Local vehicle image setup and pending rights](docs/VEHICLE_IMAGES.md)
+
 **Two Wheels. Four Wheels. One Passion.**
 
 MOTORVERSE is an independent automotive and motorsport portfolio project by [S P Monish](https://github.com/SpMonish84). Its working core is a vehicle discovery and comparison API backed by PostgreSQL, with a cinematic Next.js homepage, searchable discovery, comparison table and browser-local garage. No public deployment or manufacturer affiliation.
