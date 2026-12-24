@@ -205,7 +205,14 @@ class Choices(BaseModel):
     conflicts: list[tuple[UUID, UUID]]
 
 
+class Concept(Choices):
+    id: UUID
+    rules: list[str]
+    base_cents: int
+
+
 class Quote(BaseModel):
+    rules: list[str] = Field(default_factory=list)
     revision: int
     base_cents: int
     currency: str

@@ -138,6 +138,13 @@ def compare(db: DB, p: s.Compare) -> Any:
     return service.compare(db, p)
 
 
+@router.get("/configurations/concepts/{slug}", response_model=s.Concept)
+def concept_options(slug: s.Slug) -> Any:
+    from app.services.concepts import concept
+
+    return concept(slug)
+
+
 @router.post("/configurations/preview", response_model=s.Quote)
 def preview(db: DB, p: s.Preview) -> Any:
     """Use option_ids=[] for defaults. Seed prices are simulated USD cents."""

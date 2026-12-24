@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.models import catalog as m
 from app.repositories import catalog as repo
 from app.schemas.catalog import Compare, Preview, Row, Specs
+from app.services import concepts
 
 
 def distinct(ids: list[UUID]) -> None:
@@ -17,12 +18,15 @@ def distinct(ids: list[UUID]) -> None:
 
 def quote(db: Session, p: Preview) -> dict[str, Any]:
     distinct(p.option_ids)
-    vehicle = repo.one(db, repo.public.where(repo.v.id == p.vehicle_id))
+    fixture = concepts.lookup(p.vehicle_id)
+    vehicle = fixture or repo.one(db, repo.public.where(repo.v.id == p.vehicle_id))
     if not vehicle["configurable"]:
         raise HTTPException(422, "Configurator unavailable")
     if vehicle["revision"] != p.revision:
         raise HTTPException(409, "Refresh options")
-    data = repo.choices(db, p.vehicle_id)
+    if vehicle["currency"] != "USD" or vehicle["base_cents"] is None:
+        raise HTTPException(422, "Price unavailable")
+    data = fixture or repo.choices(db, p.vehicle_id)
     options = data["options"]
     chosen = {o.group_key: o for o in options if o.is_default}
     explicit = [o for o in options if o.id in p.option_ids]
@@ -42,6 +46,7 @@ def quote(db: Session, p: Preview) -> dict[str, Any]:
         "demo_price": vehicle["demo_price"],
         "currency": vehicle["currency"],
         "lines": list(chosen.values()),
+        "rules": data.get("rules", []),
         "total_cents": vehicle["base_cents"] + sum(o.delta_cents for o in chosen.values()),
     }
 
