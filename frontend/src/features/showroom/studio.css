@@ -151,7 +151,7 @@
   display: block;
   max-width: min(100%, 19rem);
 }
-.mvStudio :is(button:hover, button[aria-pressed="true"]) {
+.discovery .mvStudio :is(button:hover, button[aria-pressed="true"]) {
   color: #041431;
   background: var(--ice);
 }

@@ -363,10 +363,16 @@ function Frame({ children }: { children: ReactNode }) {
           <X />
         </button>
         {garage ? (
-          <Shelf garage />
+          <>
+            <Link href="/configurator" onClick={() => modal.current?.close()}>
+              Studio builds →
+            </Link>
+            <Shelf garage />
+          </>
         ) : (
           <>
             <nav onClick={() => modal.current?.close()}>
+              <Link href="/configurator">Studio</Link>
               {links}
               <Link href="/compare">Compare</Link>
               <Link href="/brands/yamaha">Yamaha</Link>
@@ -387,6 +393,7 @@ function Frame({ children }: { children: ReactNode }) {
         <Shelf />
       </main>
       <footer>
+        <Link href="/configurator">Studio</Link>
         <Link href="/compare">Compare</Link>
         <Link href="/brands/yamaha">Yamaha</Link>
         <nav aria-label="More">{links}</nav>

@@ -120,6 +120,9 @@ export default function Experience({ data }: { data: Data }) {
         </div>
         <div className="actions">
           <Controls v={v} />
+          <Link href={"/configurator/" + (bike ? "r-sport" : "gt")}>
+            Build a {bike ? "R-Sport" : "GT"} concept
+          </Link>
           <button onClick={share}>Share</button>
           <a href="#similar">Similar ↓</a>
           {!v.competition_only && <a href="#ownership">Costs</a>}

@@ -26,6 +26,13 @@ export const archive = z.object({
 export const credits: Record<string, string[]> = Object.fromEntries(
   [
     [
+      "r15m",
+      "2026 R15M ABS 70th Anniversary · edition reference, Indian trim unconfirmed",
+      "オーバードライブ83",
+      "https://commons.wikimedia.org/wiki/File:2026_Yamaha_YZF-R15M_ABS_70th_Anniversary_Edition_155_(20260208).jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+    ],
+    [
       "donington",
       "Rossi on the Yamaha at Donington, 2005",
       "Oz",
@@ -147,6 +154,7 @@ export const credits: Record<string, string[]> = Object.fromEntries(
   ].map(([id, ...rest]) => [id, rest]),
 );
 export const photoIds: Record<string, string[]> = {
+  "yamaha-r15m": ["r15m"],
   "yamaha-r15-v1": ["r15"],
   "yamaha-r15-v2": ["r15v2", "r15blue"],
   "yamaha-r15-v3": ["r15v3"],
@@ -162,4 +170,5 @@ export const photoIds: Record<string, string[]> = {
   "yamaha-m1-2009": ["sachsenring"],
   "yamaha-m1-2015": ["assen"],
 };
-export const photoSrc = (id: string) => "/images/heritage/" + id + ".webp";
+export const photoSrc = (id: string) =>
+  "/images/heritage/" + id + (id === "r15m" ? ".jpg" : ".webp");

@@ -56,7 +56,10 @@ export function Gallery({ items, low }: { items: Photo[]; low: boolean }) {
           ↗ View {current.group.toLowerCase()} · {i + 1}/{items.length}
         </span>
       </button>
-      <small>{credit}</small>
+      <small>
+        {credit}
+        {current.src.endsWith("r15m.jpg") && " · " + current.alt}
+      </small>
       <dialog
         ref={modal}
         aria-label="Vehicle gallery"

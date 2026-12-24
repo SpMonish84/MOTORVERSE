@@ -1,4 +1,5 @@
-﻿import Image from "next/image";
+import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
@@ -145,8 +146,11 @@ export function Studio() {
           silhouette<em>.</em>
         </h2>
         <p>
-          Switch between two concept machines. Paint, wheel finishes and 3D
-          controls are in development.
+          Explore two original concepts with custom paint, wheels and 3D
+          controls.{" "}
+          <Link href={"/configurator/" + (bike ? "r-sport" : "gt")}>
+            Open MOTORVERSE Studio →
+          </Link>
         </p>
         <div className="tabs">
           {["Sports car", "Superbike"].map((name, i) => (

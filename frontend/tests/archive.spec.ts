@@ -55,7 +55,14 @@ test("archive navigation and photography", async ({ page: p }) => {
       await p.locator(".mvTools select").nth(1).selectOption("India");
       await expect(p.locator(".mvRelease")).toHaveCount(7);
     }
-    if (i === 7) await expect(p.locator(".noPhoto").first()).toBeVisible();
+    if (i === 7) {
+      await expect(p.locator(".vehicleArt img").first()).toHaveAttribute(
+        "alt",
+        /70th Anniversary/,
+      );
+      await p.goto("/motorcycles/yamaha-r15s-v3");
+      await expect(p.locator(".noPhoto").first()).toBeVisible();
+    }
     if (i === 8) {
       await p.locator(".mvTools select").last().selectOption({ index: 1 });
       await expect(p.locator(".mvRelease")).toHaveCount(1);
@@ -97,6 +104,10 @@ test("comparison, history, export and private costs", async ({ page: p }) => {
   await audit(p);
   await p.setViewportSize({ width: 390, height: 844 });
   await shot(p, 18);
+  await p.getByText("Pair 2 + 3", { exact: true }).click();
+  await expect(p.locator(".mvHead")).toHaveCount(3);
+  await p.getByText("All columns", { exact: true }).click();
+  await expect(p.locator(".mvHead")).toHaveCount(5);
   expect(
     await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   ).toBeTruthy();

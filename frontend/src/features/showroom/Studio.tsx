@@ -26,6 +26,10 @@ export default function Studio({ initial }: { initial?: Entry[] }) {
       .refine((a) => new Set(a).size === a.length)
       .safeParse(query === null ? selected : query ? query.split(",") : []);
   const ids = parsed.success ? parsed.data : selected;
+  const [pair, showPair] = useState(-1);
+  const offset =
+    pair < 0 || ids.length <= 2 ? 0 : Math.min(pair, ids.length - 2);
+  const visible = pair < 0 ? ids : ids.slice(offset, offset + 2);
   const [number, turn] = useState(1);
   const list = useQuery({
     queryKey: ["pick-list", search, number],
@@ -166,6 +170,22 @@ export default function Studio({ initial }: { initial?: Entry[] }) {
           Machine unavailable or connection failed. Retry
         </button>
       )}
+      {ids.length > 2 && (
+        <div className="mvTools">
+          <button aria-pressed={pair < 0} onClick={() => showPair(-1)}>
+            All columns
+          </button>
+          {ids.slice(1).map((id, i) => (
+            <button
+              key={id}
+              aria-pressed={pair >= 0 && offset === i}
+              onClick={() => showPair(i)}
+            >
+              Pair {i + 1} + {i + 2}
+            </button>
+          ))}
+        </div>
+      )}
       {ids.length >= 2 && (
         <div className="mvScroll">
           <div
@@ -173,7 +193,7 @@ export default function Studio({ initial }: { initial?: Entry[] }) {
             style={{
               gridTemplateColumns:
                 "var(--label) repeat(" +
-                ids.length +
+                visible.length +
                 ",minmax(var(--cell),1fr))",
             }}
           >
@@ -182,7 +202,8 @@ export default function Studio({ initial }: { initial?: Entry[] }) {
               <br />
               Scroll for more →
             </div>
-            {ids.map((id, i) => {
+            {visible.map((id, j) => {
+              const i = j + offset;
               const v =
                   result.data?.[i]?.vehicle ||
                   list.data?.items.find((v) => v.id === id),
@@ -217,7 +238,9 @@ export default function Studio({ initial }: { initial?: Entry[] }) {
                         ←
                       </button>
                     )}
-                    <button disabled={!ready} onClick={() => replace(id)}>Replace</button>
+                    <button disabled={!ready} onClick={() => replace(id)}>
+                      Replace
+                    </button>
                     <button
                       aria-label={"Remove slot " + (i + 1)}
                       onClick={() => set(ids.filter((x) => x !== id))}
@@ -228,7 +251,12 @@ export default function Studio({ initial }: { initial?: Entry[] }) {
                 </div>
               );
             })}
-            {result.data && <Matrix key={ids.join()} data={result.data} />}
+            {result.data && (
+              <Matrix
+                key={visible.join()}
+                data={result.data.slice(offset, offset + visible.length)}
+              />
+            )}
           </div>
         </div>
       )}

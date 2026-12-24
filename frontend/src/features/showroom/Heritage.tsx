@@ -39,7 +39,7 @@ function Photo({ id, hero = false }: { id: string; hero?: boolean }) {
       )}
       <figcaption>
         {caption} · <a href={url}>{author}</a> · <a href={license}>Licence</a> ·
-        WebP
+        {id === "r15m" ? "JPEG" : "WebP"}
       </figcaption>
     </figure>
   );
@@ -60,6 +60,13 @@ function History() {
         next year Yamaha took all three crowns.
       </p>
       <Photo id="donington" />
+      <p>
+        Yamaha’s{" "}
+        <a href="https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0wp4/">
+          2005 YZR-M1 (0WP4)
+        </a>{" "}
+        used a short-stroke 990 cc inline four with gear-driven camshafts.
+      </p>
       <h3>2006–10 / The fight back</h3>
       <p>
         Hayden edged Rossi in 2006. The 800 cc era began with third place in
@@ -190,6 +197,15 @@ export default function Heritage({
         <Link href="/compare">Compare →</Link>
       </nav>
       {rossi && <History />}
+      {code === "r6" && (
+        <p>
+          <a href="https://www.moto.it/news/nuova-yzf-r6-liscia-ovalentino-rossi-785.html">
+            R46 archive · Valencia, October 2004
+          </a>{" "}
+          — Rossi introduced a yellow and black R6 with Aldo Drudi graphics.
+          Exact market specifications remain under review.
+        </p>
+      )}
       <h2>
         {rossi ? "Selected M1 seasons" : "Evolution"}{" "}
         <small>{total} records</small>
@@ -280,8 +296,8 @@ export default function Heritage({
               </p>
               <Controls v={v} />
             </div>
-            {a.photos.length && !special ? (
-              <Photo id={a.photos[0]} />
+            {(a.photos.length || v.slug === "yamaha-r15m") && !special ? (
+              <Photo id={a.photos[0] || "r15m"} />
             ) : (
               <div className="mvBlank">
                 {a.family} / {a.year}
