@@ -225,12 +225,8 @@ dialog > .between button {
   z-index: -2;
 }
 .scene img {
-  object-fit: cover;
+  object-fit: contain;
   object-position: 72% 50%;
-  transition: transform 10s linear;
-}
-.current img {
-  transform: scale(1.025);
 }
 .hero:before {
   content: "";
@@ -298,7 +294,7 @@ h1 {
   height: 100%;
   background: #ff302f;
   transform-origin: left;
-  animation: progress 9s linear forwards;
+  animation: progress 5s linear forwards;
 }
 @keyframes progress {
   from {
@@ -349,11 +345,13 @@ h1 {
   overflow: hidden;
   transition: flex 0.6s var(--ease);
 }
-.split img,
-.photo img {
+.racing .photo img {
   object-fit: cover;
 }
-.split button:after,
+.split button:after {
+  content: "";
+  background: linear-gradient(transparent 55%, #000d);
+}
 .racing:after {
   content: "";
   background: linear-gradient(transparent 20%, #000c);
@@ -381,10 +379,10 @@ h1 {
 }
 @media (hover: hover) {
   .split button:hover {
-    flex: 1.28;
+    flex: 1.05;
   }
   .split:hover button:not(:hover) {
-    filter: brightness(0.73);
+    filter: brightness(0.94);
   }
   .split button:hover span {
     transform: translateY(-8px);
@@ -518,7 +516,7 @@ footer {
   gap: 20px;
   font-size: clamp(16px, 1.4vw, 26px);
 }
-.topic button[aria-pressed="true"] small {
+.topic button[aria-expanded="true"] small {
   color: #ff625f;
 }
 .topic p,
@@ -539,12 +537,64 @@ dialog p:not(.eyebrow) {
 .studio p:not(.eyebrow) {
   color: #454547;
 }
-.studio .photo {
+.studio .studioFrame {
   position: relative;
   aspect-ratio: 1.36;
 }
-.studio img {
-  object-position: right;
+.studioFrame,
+.plate,
+.split button,
+.scene {
+  background: radial-gradient(ellipse, #26282c, #0b0c0e);
+}
+.studio img,
+.split img,
+.plate img,
+.hero .scene img,
+.scene video {
+  object-fit: contain;
+  object-position: center;
+}
+.scene video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero .scene img,
+.hero .scene video {
+  padding-left: 36%;
+  mask-image: linear-gradient(90deg, transparent 36%, black 39%);
+}
+@media (max-aspect-ratio: 6/5), (max-width: 700px) {
+  .hero .scene img,
+  .hero .scene video {
+    mask-image: none;
+    padding-left: 0;
+  }
+}
+.plate img {
+  padding-bottom: 48px;
+}
+.topic p {
+  min-height: 12em;
+}
+.split span {
+  background: linear-gradient(90deg, #000a, transparent);
+  padding: 8px;
+  text-shadow: 0 2px 5px #000;
+}
+.selects button,
+.compare > button {
+  min-height: 44px;
+}
+.selects > div {
+  min-width: 0;
+}
+@media (max-width: 500px) {
+  .topic p {
+    min-height: 16em;
+  }
 }
 .tabs {
   flex-wrap: wrap;
@@ -889,7 +939,7 @@ dialog dl {
   .plate {
     height: 74vw;
   }
-  .studio .photo {
+  .studio .studioFrame {
     grid-row: 1;
   }
   .racing h2 {

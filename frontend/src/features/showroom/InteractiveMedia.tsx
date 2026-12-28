@@ -3,18 +3,21 @@ import { useRef, useState } from "react";
 import type { Photo } from "./media";
 export function Gallery({ items, low }: { items: Photo[]; low: boolean }) {
   const [i, set] = useState(0),
-    [error, fail] = useState(""),
+    [errors, setErrors] = useState<string[]>([]),
     [open, setOpen] = useState(false);
   const modal = useRef<HTMLDialogElement>(null),
     trigger = useRef<HTMLButtonElement>(null),
     touch = useRef(0);
   const entry = items[i],
-    current = entry?.src === error ? entry.fallback : entry,
+    current = entry && errors.includes(entry.src) ? entry.fallback : entry,
     many = items.length > 1;
+  function fail(src: string) {
+    setErrors((prev) => [...prev, src]);
+  }
   function move(delta: number) {
     set((i + items.length + delta) % items.length);
   }
-  if (!current || current.src === error)
+  if (!current || errors.includes(current.src))
     return (
       <div className="noPhoto">
         <span>MV</span>Model imagery unavailable
@@ -60,7 +63,7 @@ export function Gallery({ items, low }: { items: Photo[]; low: boolean }) {
           style={
             current.preview
               ? {
-                  objectFit: current.preview.fit,
+                  objectFit: "scale-down",
                   objectPosition: current.preview.position,
                 }
               : undefined

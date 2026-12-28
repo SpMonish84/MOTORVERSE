@@ -1,0 +1,78 @@
+import { test, expect } from "@playwright/test";
+test("two posters, six engineering figures and shared photography", async ({
+  page: p,
+}) => {
+  await p.goto("/");
+  await expect(p.locator(".scene")).toHaveCount(2);
+  await expect(p.locator(".hero video")).toHaveCount(0);
+  await expect(p.locator(".count")).toContainText("01/ 02");
+  for (const width of [360, 390, 768, 1440, 1920]) {
+    await p.setViewportSize({ width, height: 900 });
+    expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBe(
+      width,
+    );
+  }
+  await p.getByLabel("Next slide").click();
+  await expect(p.locator(".count")).toContainText("02/ 02");
+  await p.getByLabel("Next slide").click();
+  await expect(p.locator("h1")).toContainText("Beyond");
+  const images = new Set();
+  for (let i = 0; i < 6; i++) {
+    await p.locator(".topic button").nth(i).click();
+    await expect(p.locator(".plate small")).toContainText("0" + (i + 1));
+    await expect(p.locator(".plate img")).toHaveCount(1);
+    images.add(
+      await p.locator(".plate img").evaluate(async (e) => {
+        const im = e as HTMLImageElement;
+        await im.decode();
+        return im.src;
+      }),
+    );
+  }
+  expect(images.size).toBe(6);
+  for (let i = 0; i < 2; i++) {
+    await p.locator(".studio .tabs button").nth(i).click();
+    await expect(p.locator(".studio img")).toHaveCount(1);
+    const src = await p.locator(".split img").nth(i).getAttribute("src");
+    await expect(p.locator(".studio img")).toHaveAttribute("src", src!);
+  }
+});
+test("independent slots, ordinary reload and explicit links", async ({
+  page: p,
+}) => {
+  await p.goto("/");
+  const a = p.locator("#compare select").first(),
+    b = p.locator("#compare select").last();
+  const x = await a.selectOption({ index: 1 }),
+    y = await b.selectOption({ index: 2 });
+  await p.getByRole("button", { name: "Clear Vehicle 1" }).click();
+  await expect(b).toHaveValue(y[0]);
+  await a.selectOption(x);
+  await p.getByRole("button", { name: "Clear Vehicle 2" }).click();
+  await expect(a).toHaveValue(x[0]);
+  await b.selectOption(y);
+  await p.getByRole("button", { name: "Clear All" }).click();
+  await expect(a).toHaveValue("");
+  await expect(b).toHaveValue("");
+  await a.selectOption(x);
+  await b.selectOption(y);
+  await p.reload();
+  await expect(a).toHaveValue("");
+  await expect(b).toHaveValue("");
+  await p.goto("/compare?ids=" + x + "," + y);
+  await p.reload();
+  await expect(p.locator(".mvHead > a")).toHaveCount(2);
+});
+test("five second autoplay, pause and data saving", async ({ page: p }) => {
+  await p.emulateMedia({ reducedMotion: "no-preference" });
+  await p.goto("/");
+  await p.getByLabel("Pause slideshow").click();
+  await p.waitForTimeout(5100);
+  await expect(p.locator("h1")).toContainText("Beyond");
+  await p.getByLabel("Play slideshow").click();
+  await expect(p.locator("h1")).toContainText("Born", { timeout: 5700 });
+  await p.evaluate(() => localStorage.setItem("mv-low", "true"));
+  await p.reload();
+  await expect(p.locator(".scene")).toHaveCount(1);
+  await expect(p.locator(".hero video")).toHaveCount(0);
+});

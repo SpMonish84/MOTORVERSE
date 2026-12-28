@@ -242,7 +242,7 @@
   background: #17191d;
 }
 .art img {
-  object-fit: cover;
+  object-fit: scale-down;
   object-position: 60% 53%;
   transition: transform 0.6s var(--ease);
 }
@@ -288,7 +288,7 @@
   transition: transform 0.3s;
 }
 .machine:hover .art img {
-  transform: scale(1.04);
+  transform: none;
 }
 .machine:hover .identity p {
   transform: translateX(3px);

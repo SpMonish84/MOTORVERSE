@@ -56,7 +56,7 @@ for (const width of [1440, 390])
             first.evaluate((e) => (e as HTMLImageElement).naturalWidth),
           )
           .toBeGreaterThan(0);
-        await expect(first).toHaveCSS("object-fit", "contain");
+        await expect(first).toHaveCSS("object-fit", "scale-down");
       }
       expect
         .soft(

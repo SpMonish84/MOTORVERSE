@@ -6,6 +6,11 @@ const api =
 const preview = "public/vehicle-preview/manifest.json";
 const config: NextConfig = {
   env: {
+    NEXT_PUBLIC_HOME_MEDIA:
+      process.env.MOTORVERSE_PUBLIC_BUILD !== "1" &&
+      existsSync("public/vehicle-preview/home.json")
+        ? readFileSync("public/vehicle-preview/home.json", "utf8")
+        : "{}",
     NEXT_PUBLIC_VEHICLE_PREVIEW:
       process.env.MOTORVERSE_PUBLIC_BUILD !== "1" && existsSync(preview)
         ? readFileSync(preview, "utf8")

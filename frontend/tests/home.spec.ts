@@ -12,7 +12,7 @@ test("responsive catalogue, navigation and accessibility", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Beyond the ordinary." }),
   ).toBeVisible();
-  await expect(page.locator("table")).toContainText("386");
+  await expect(page.locator("#compare select").first()).toHaveValue("");
   await expect(page.getByLabel("Play slideshow")).toBeVisible();
   for (const width of [320, 375, 390, 430, 768, 1024, 1366, 1440, 1920]) {
     await page.setViewportSize({
@@ -65,10 +65,10 @@ test("responsive catalogue, navigation and accessibility", async ({ page }) => {
 test("slide controls, dialog, save and real comparison", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("Next slide").click();
-  await expect(page.locator("h1")).toContainText("Lean into");
+  await expect(page.locator("h1")).toContainText("Born to");
   await page.keyboard.press("ArrowLeft");
   await page
-    .getByRole("button", { name: "Explore cars", exact: true })
+    .getByRole("button", { name: "Explore Cars", exact: true })
     .first()
     .click();
   const dialog = page.getByRole("dialog");
@@ -78,7 +78,7 @@ test("slide controls, dialog, save and real comparison", async ({ page }) => {
   await expect(page).toHaveURL(/cars\/porsche-911-gt3-rs#specifications$/);
   await page.goto("/");
   await page.getByText("Compare +", { exact: true }).first().click();
-  await expect(page.locator("table")).toContainText("158.9");
+  await expect(page.locator("#compare select").last()).toHaveValue("");
   await page.locator("select").last().selectOption({ label: "BMW S 1000 RR" });
   await expect(page.locator("table")).toContainText("154 kW");
   await page.reload();
@@ -158,14 +158,18 @@ test("pause and swipe controls", async ({ browser }) => {
         { type, x },
       );
   }
-  await expect(page.locator("h1")).toContainText("Lean into");
+  await expect(page.locator("h1")).toContainText("Born to");
   await page.locator(".heroCopy").evaluate(async (element) => {
     await Promise.all(
       element.getAnimations().map((animation) => animation.finished),
     );
   });
   await page.locator(".studio").getByText("Superbike").tap();
-  await expect(page.locator(".studio img")).toHaveAttribute("src", /rider/);
+  await expect(page.locator(".studio img")).toHaveCount(1);
+  await expect(page.locator(".studio img")).toHaveAttribute(
+    "src",
+    (await page.locator(".split img").last().getAttribute("src"))!,
+  );
   await page.close();
 });
 
@@ -173,10 +177,14 @@ test.describe("touch previews", () => {
   test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
   test("studio and race controls", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("table")).toContainText("386");
+    await expect(page.locator("#compare select").first()).toHaveValue("");
     await page.locator(".studio").scrollIntoViewIfNeeded();
     await page.locator(".studio").getByText("Superbike").tap();
-    await expect(page.locator(".studio img")).toHaveAttribute("src", /rider/);
+    await expect(page.locator(".studio img")).toHaveCount(1);
+    await expect(page.locator(".studio img")).toHaveAttribute(
+      "src",
+      (await page.locator(".split img").last().getAttribute("src"))!,
+    );
     await page.locator(".racing").getByText("MotoGP").tap();
     await page.getByText("View machines").tap();
     await expect(page.getByRole("dialog")).toContainText("Desmosedici");

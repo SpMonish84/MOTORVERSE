@@ -72,7 +72,7 @@
   overflow: hidden;
 }
 .vehicle .zoom img {
-  object-fit: cover;
+  object-fit: scale-down;
   object-position: 50% 55%;
 }
 .vehicle .zoom span,
@@ -109,7 +109,7 @@
   height: 72dvh;
 }
 .fullPhoto img {
-  object-fit: contain;
+  object-fit: scale-down;
 }
 .noPhoto {
   display: grid;

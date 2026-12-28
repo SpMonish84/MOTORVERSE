@@ -93,7 +93,8 @@ export const usePrefs = create<State>((set) => ({
     set(patch);
     try {
       for (const k of Object.keys(patch) as (keyof Values)[])
-        localStorage.setItem(keys[k], JSON.stringify(patch[k]));
+        if (k !== "selected")
+          localStorage.setItem(keys[k], JSON.stringify(patch[k]));
     } catch {
       set({ temporary: true });
     }
@@ -111,6 +112,7 @@ export function useLoadPrefs() {
           Object.fromEntries(
             Object.entries(keys).map(([k, key]) => {
               try {
+                if (k === "selected") return [k, []];
                 return [k, JSON.parse(localStorage.getItem(key) || "null")];
               } catch {
                 return [k, null];
@@ -119,7 +121,7 @@ export function useLoadPrefs() {
           ),
         );
         values.recent = [...new Set(values.recent)].slice(0, 10);
-        values.selected = [...new Set(values.selected)].slice(0, 4);
+        values.selected = usePrefs.getState().selected;
         localStorage.getItem(keys.low);
         usePrefs.setState({
           ...values,

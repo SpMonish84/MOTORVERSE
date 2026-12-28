@@ -60,3 +60,9 @@ For a repeat run, serve the frontend on 127.0.0.1:3105 and set TEST_URL to http:
 Reproduced browser restoration to Compare at scroll offset 4,126 on a hash-free homepage reload. No alternating redirect was observed from the top. Scoped scroll handling to homepage reloads and restored intentional targets after catalogue loading. Routed selected search results to specifications. Grouped model words and units. Updated new-password rules without migrating stored credentials. Ignored local vehicle image staging.
 
 72 backend tests passed at 95.67% coverage. Nine Chrome scenarios passed, including disposable account and booking runs, plus four extra reload repeats. Checked model wrapping at 320, 390, 768 and 1440 px. Lint, typecheck, Ruff, Pyright, dependency and schema checks passed. Next production build exited successfully despite the existing Windows libuv worker shutdown diagnostic. Image integration remains deferred.
+
+## Phase 11D · 2026-12-28
+
+Two five-second slides use photographic posters pending genuine footage. Discovery and Studio share the Hellcat and an R1 display fallback pending a verified post-2021 Rossi riding photo. Six illustrated engineering topics and manual comparison slots are live in the local build. Ordinary selections stay in memory. Explicit comparison links retain their IDs.
+
+Checked all 105 detail routes in Chrome. The 88 supplied images and four credited alternatives decoded. Thirteen records still need an accurate reference. See the private Phase 11D review folder for replacement priorities. Lint, TypeScript, production build and 12 focused Playwright cases passed, including retries after updating obsolete expectations. Playback lifecycle and failure were tested with mocked browser methods only. No deployment.

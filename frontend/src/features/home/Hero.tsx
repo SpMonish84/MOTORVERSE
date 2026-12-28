@@ -4,52 +4,93 @@ import Image from "next/image";
 import { ArrowDown, ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import { media } from "./media";
 const slides = [
   [
-    "scarlet",
+    "porsche-911",
     "Performance cars",
     "Beyond the",
     "ordinary",
-    "Explore cars",
+    "Explore Cars",
     "car",
+    "/images/engineering/wing.webp",
   ],
   [
-    "rider",
+    "rossi-yamaha-victory",
     "Superbikes",
-    "Lean into",
-    "the curve",
-    "Explore motorcycles",
+    "Born to",
+    "race",
+    "Explore Motorcycles",
     "bike",
-  ],
-  [
-    "tunnel",
-    "Hypercars",
-    "Chase the",
-    "horizon",
-    "Explore hypercars",
-    "hypercar",
+    "/images/heritage/assen.webp",
   ],
 ];
+function Clip({
+  src,
+  poster,
+  stopped,
+}: {
+  src: string;
+  poster: string;
+  stopped: boolean;
+}) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [failed, fail] = useState(false);
+  useEffect(() => {
+    const el = video.current;
+    if (!el || stopped) return;
+    let active = true;
+    el.play().catch(() => {
+      if (active) fail(true);
+    });
+    return () => {
+      active = false;
+      el.pause();
+    };
+  }, [stopped, src]);
+  return failed ? null : (
+    <video
+      ref={video}
+      muted
+      playsInline
+      preload="none"
+      poster={poster}
+      src={src}
+      aria-hidden
+      onError={() => fail(true)}
+    />
+  );
+}
 export function Hero({ browse }: { browse: (kind: string) => void }) {
   const [index, setIndex] = useState(0),
     [paused, pause] = useState(false),
-    [away, setAway] = useState(false),
+    [away, setAway] = useState(true),
     [hidden, setHidden] = useState(false),
     [hover, setHover] = useState(false);
   const root = useRef<HTMLElement>(null),
     start = useRef([0, 0]);
   const [img, category, line, end, action, kind] = slides[index];
   const { low, ready } = usePrefs();
-  const stopped = low || paused || hidden || away || hover;
+  const [reduced, reduce] = useState(true);
+  const stopped = !ready || low || paused || hidden || away || hover;
+  const clock = useRef({ index: 0, left: 5000 });
   useEffect(() => {
-    if (stopped || !matchMedia("(prefers-reduced-motion: reduce)").matches)
-      return;
-    const timer = setTimeout(() => setIndex((i) => (i + 1) % 3), 9000);
-    return () => clearTimeout(timer);
+    if (clock.current.index !== index) clock.current = { index, left: 5000 };
+    if (stopped) return;
+    const start = performance.now();
+    const timer = setTimeout(() => setIndex((i) => 1 - i), clock.current.left);
+    return () => {
+      clearTimeout(timer);
+      clock.current.left = Math.max(
+        0,
+        clock.current.left - (performance.now() - start),
+      );
+    };
   }, [index, stopped]);
   useEffect(() => {
     const mq = matchMedia("(prefers-reduced-motion: reduce)");
     const motion = () => {
+      reduce(mq.matches);
       if (mq.matches) pause(true);
     };
     const visibility = () => setHidden(document.hidden);
@@ -69,7 +110,7 @@ export function Hero({ browse }: { browse: (kind: string) => void }) {
   }, []);
   function move(delta: number) {
     pause(true);
-    setIndex((i) => (i + delta + 3) % 3);
+    setIndex((i) => (i + delta + 2) % 2);
   }
   return (
     <section
@@ -84,7 +125,8 @@ export function Hero({ browse }: { browse: (kind: string) => void }) {
         if (e.key === "ArrowLeft") move(-1);
       }}
       onFocus={(e) => {
-        if (e.target.matches(":focus-visible")) pause(true);
+        if (e.target.matches(":focus-visible") && !e.target.closest(".count"))
+          pause(true);
       }}
       onTouchStart={(e) => {
         start.current = [e.touches[0].clientX, e.touches[0].clientY];
@@ -99,23 +141,20 @@ export function Hero({ browse }: { browse: (kind: string) => void }) {
           move(dx > 0 ? -1 : 1);
       }}
     >
-      {slides.map(([id], i) =>
+      {slides.map(([id, , , , , , poster], i) =>
         (!ready || low) && id !== img ? null : (
           <div key={id} className={"scene " + (id === img ? "current" : "")}>
-            <picture>
-              <source
-                media="(max-width: 700px)"
-                srcSet={`/images/hero/${id}-mobile.webp`}
-              />
-              <Image
-                src={`/images/hero/${id}.webp`}
-                alt=""
-                fill
-                unoptimized
-                fetchPriority={i === 0 ? "high" : "low"}
-                loading={i === 0 ? "eager" : "lazy"}
-              />
-            </picture>
+            <Image
+              src={poster}
+              alt=""
+              fill
+              sizes="100vw"
+              fetchPriority={i === 0 ? "high" : "low"}
+              loading={i === 0 ? "eager" : "lazy"}
+            />
+            {id === img && ready && !low && !reduced && media(id) && (
+              <Clip src={media(id)} poster={poster} stopped={stopped} />
+            )}
           </div>
         ),
       )}
@@ -147,10 +186,9 @@ export function Hero({ browse }: { browse: (kind: string) => void }) {
             <i
               key={index}
               style={{ animationPlayState: stopped ? "paused" : "running" }}
-              onAnimationEnd={() => setIndex((i) => (i + 1) % 3)}
             />
           </div>
-          <span>03</span>
+          <span>/ 02</span>
           <button
             hidden={low}
             aria-label={paused ? "Play slideshow" : "Pause slideshow"}

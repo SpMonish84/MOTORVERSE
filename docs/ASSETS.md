@@ -68,3 +68,23 @@ The showroom uses the three catalogue references above. Each has a single-image 
 ## MOTORVERSE Studio · 2026-12-24
 
 [3D approval register](3D_ASSETS.md) records the two original procedures and the external candidates excluded from the repository. The new R15M reference shows the 2026 ABS 70th Anniversary edition. See [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2026_Yamaha_YZF-R15M_ABS_70th_Anniversary_Edition_155_(20260208).jpg) for the original by オーバードライブ83 under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The register now contains 15 Yamaha motorcycle references and three Rossi racing photographs.
+
+## Phase 11D · Homepage photographs
+
+The following files in `frontend/public/images/engineering` are oriented, size-limited WebP adaptations. Each adaptation retains the linked source licence. The carbon image uses the Commons 1280 px rendition.
+
+- [hellcat.webp](https://commons.wikimedia.org/wiki/File:Dodge_Challenger_SRT_Hellcat_front_%2820418607854%29.jpg) by Zytonits · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [wing.webp](https://commons.wikimedia.org/wiki/File:2022_Porsche_911_%28992%29_GT3_RS.jpg) by Pelicanactor · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- [carbon.webp](https://commons.wikimedia.org/wiki/File:Carbon_fibre_weave.jpg) by Christine Twigg · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- [ecu.webp](https://commons.wikimedia.org/wiki/File:Jetta_ECU.JPG) by Mkamara9540 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- [coilover.webp](https://commons.wikimedia.org/wiki/File:AllJ_Frankenlift_Rev2_Coilover_Left.jpg) by Michael Robinson (unixxx) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+
+The Porsche and the [2015 Assen photograph by Box Repsol](../frontend/public/images/heritage/CREDITS.md) serve as posters. Discovery and Studio share the Hellcat and the R1 GYTR VR46 display photograph by 802xr from that same credits register. The display photograph does not depict Rossi riding. The Prompt 04 hero entries above describe earlier usage.
+
+### Optional authorised local overrides
+
+From `frontend`, run `npm run images:home`, then restart development or rebuild. Originals stay in the ignored `vehicle-images/homepage/` tree. The script writes only to ignored `frontend/public/vehicle-preview/`. Keep preview servers on loopback and use a clean checkout for public builds.
+
+- `videos/` accepts `porsche-911` and `rossi-yamaha-victory` in MP4 or WebM. Supply genuine 4–5 second driving and Yamaha YZR-M1 victory clips respectively. Prefer GT3 RS and Assen 2017. Verify duration, identity and rights before staging.
+- `discovery/` accepts `dodge-challenger` and `rossi-yamaha-r1`. For the latter, verify an editorial photograph after 2021 showing Rossi riding an R1, preferably Portimão 2024.
+- `engineering/` accepts `engine`, `aerodynamics`, `braking`, `suspension`, `lightweight-materials` and `electronics`. Image formats include WebP, JPEG, PNG and AVIF. File stems select overrides, without granting permission to publish them.

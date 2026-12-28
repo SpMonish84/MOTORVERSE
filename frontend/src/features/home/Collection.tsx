@@ -248,19 +248,20 @@ export function Comparison({
   initial?: Machine;
   second?: Machine;
 }) {
-  const update = usePrefs((s) => s.update);
-  const [pair, setPair] = useState(["", ""]);
-  const a =
-    pair[0] ||
-    initial?.id ||
-    list.find((v) => v.slug === "porsche-911-gt3-rs")?.id ||
-    list[0]?.id;
-  const b =
-    pair[1] ||
-    second?.id ||
-    list.find((v) => v.slug === "ducati-panigale-v4" && v.id !== a)?.id ||
-    list.find((v) => v.id !== a)?.id ||
-    "";
+  const { selected, update } = usePrefs();
+  const [extras] = useState(() => selected.slice(2));
+  const fixed = !!initial && !!second;
+  const [pair, setPair] = useState(() => [
+    initial?.id ?? selected[0] ?? "",
+    second?.id ?? selected[1] ?? "",
+  ]);
+  const [a, b] = fixed ? [initial.id, second.id] : pair;
+  function choose(next: string[]) {
+    setPair(next);
+    update({
+      selected: [...new Set([...next.filter(Boolean), ...extras])],
+    });
+  }
   const { data, isError, refetch } = useQuery({
     queryKey: ["compare", a, b],
     queryFn: () => compare([a, b]),
@@ -269,35 +270,60 @@ export function Comparison({
   if (list.length < 2) return <p>Two machines are needed for comparison.</p>;
   return (
     <>
-      <div className="selects">
-        {[a, b].map((id, i) => (
-          <label key={i}>
-            Machine 0{i + 1}
-            <select
-              value={id}
-              onChange={(e) => {
-                const next = i ? [a, e.target.value] : [e.target.value, b];
-                setPair(next);
-                update({
-                  selected: [
-                    ...new Set([
-                      ...next,
-                      ...usePrefs.getState().selected.slice(2),
-                    ]),
-                  ],
-                });
-              }}
-            >
-              {list.map((v) => (
-                <option key={v.id} disabled={v.id === (i ? a : b)} value={v.id}>
-                  {title(v)}
-                </option>
-              ))}
-            </select>
-          </label>
-        ))}
-      </div>
-      {isError ? (
+      {!fixed && (
+        <>
+          <div className="selects">
+            {pair.map((id, i) => (
+              <div key={i}>
+                <label>
+                  {id ? "Replace Vehicle " : "Select Vehicle "}
+                  {i + 1}
+                  <select
+                    value={id}
+                    autoComplete="off"
+                    onChange={(e) =>
+                      choose(pair.map((x, j) => (i === j ? e.target.value : x)))
+                    }
+                  >
+                    <option value="">Select Vehicle {i + 1}</option>
+                    {list.map((v) => (
+                      <option
+                        key={v.id}
+                        disabled={v.id === pair[1 - i]}
+                        value={v.id}
+                      >
+                        {title(v)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {id && (
+                  <>
+                    <button
+                      onClick={() =>
+                        choose(pair.map((x, j) => (i === j ? "" : x)))
+                      }
+                    >
+                      {" "}
+                      <span aria-hidden>&times;</span> Clear Vehicle {i + 1}
+                    </button>
+                    <VehiclePhoto
+                      view="comparison"
+                      slug={list.find((v) => v.id === id)?.slug}
+                    />
+                  </>
+                )}
+              </div>
+            ))}
+          </div>
+          <button disabled={!a && !b} onClick={() => choose(["", ""])}>
+            Clear All
+          </button>
+        </>
+      )}
+      {!a || !b ? (
+        <p role="status">Select two vehicles to compare specifications.</p>
+      ) : isError ? (
         <button onClick={() => refetch()}>Retry comparison</button>
       ) : !data ? (
         <p role="status">Comparing…</p>

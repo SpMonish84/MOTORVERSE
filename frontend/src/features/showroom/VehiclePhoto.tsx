@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { usePrefs } from "@/stores/preferences";
@@ -32,10 +32,17 @@ export function VehiclePhoto({
   fallback?: ReactNode;
   localOnly?: boolean;
 }) {
-  const first = slug ? photos[slug]?.[0] : undefined;
-  const [failed, set] = useState("");
+  const source = slug ? photos[slug]?.[0] : undefined;
+  const [failed, set] = useState<string[]>([]);
+  const first =
+    source && failed.includes(source.src) ? source.fallback : source;
   const low = usePrefs((s) => s.low);
-  if (low || !first || (localOnly && !first.preview) || failed === first.src)
+  if (
+    low ||
+    !first ||
+    (localOnly && !first.preview) ||
+    failed.includes(first.src)
+  )
     return fallback;
   return (
     <span className={"vehiclePhoto vehiclePhoto-" + view}>
@@ -45,10 +52,10 @@ export function VehiclePhoto({
         alt={view === "thumb" ? "" : first.alt}
         sizes={widths[view]}
         style={{
-          objectFit: first.preview?.fit ?? "contain",
+          objectFit: "scale-down",
           objectPosition: first.preview?.position ?? "center",
         }}
-        onError={() => set(first.src)}
+        onError={() => set((prev) => [...prev, first.src])}
       />
     </span>
   );

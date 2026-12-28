@@ -53,10 +53,10 @@ function Home() {
   useReveals();
   const modal = useRef<HTMLDialogElement>(null),
     header = useRef<HTMLElement>(null);
+  const [comparisonVersion, bump] = useState(0);
   const [panel, setPanel] = useState(""),
     [text, setText] = useState(""),
-    [current, setCurrent] = useState<Machine>(),
-    [first, setFirst] = useState<Machine>();
+    [current, setCurrent] = useState<Machine>();
   const { saved, temporary, selected, update, account, issue } = usePrefs();
   const { data, isError, refetch } = useQuery({
     queryKey: ["catalogue"],
@@ -137,10 +137,11 @@ function Home() {
     open("detail");
   }
   function choose(v: Machine) {
+    bump((n) => n + 1);
     update({
       selected: [v.id, ...selected.filter((id) => id !== v.id)].slice(0, 4),
     });
-    setFirst(v);
+
     close();
     const compare = document.getElementById("compare");
     if (location.hash !== "#compare") history.pushState(null, "", "#compare");
@@ -267,14 +268,7 @@ function Home() {
           </h2>
           <Link href="/compare">Four-vehicle studio →</Link>{" "}
           <Link href="/brands/yamaha">Yamaha heritage →</Link>
-          {status(
-            <Comparison
-              key={first?.id}
-              initial={first ?? list.find((v) => v.id === selected[0])}
-              second={list.find((v) => v.id === selected[1])}
-              list={list}
-            />,
-          )}
+          {status(<Comparison key={comparisonVersion} list={list} />)}
         </section>
         <section className="garage blockSpace">
           {issue && <p role="alert">{issue}</p>}

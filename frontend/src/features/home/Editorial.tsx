@@ -1,23 +1,19 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { media, discovery } from "./media";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 
 export function Split({ browse }: { browse: (kind: string) => void }) {
   return (
     <section className="split" id="discover" aria-label="Choose your universe">
       {[
-        ["cars/road", "Four wheels", "Cars", "car"],
-        ["motorcycles/apex", "Two wheels", "Motorcycles", "bike"],
+        [discovery[0], "Four wheels", "Cars", "car"],
+        [discovery[1], "Two wheels", "Motorcycles", "bike"],
       ].map(([file, label, action, kind]) => (
-        <button key={file} onClick={() => browse(kind)}>
-          <Image
-            src={"/images/" + file + ".webp"}
-            fill
-            sizes="(max-width:700px) 100vw, 60vw"
-            alt=""
-          />
+        <button key={kind} onClick={() => browse(kind)}>
+          <Image src={file} fill sizes="(max-width:700px) 100vw, 60vw" alt="" />
           <span>
             <small>{label}</small>Explore {action}
             <ArrowUpRight />
@@ -31,33 +27,45 @@ export function Split({ browse }: { browse: (kind: string) => void }) {
 const topics = [
   [
     "Engine",
-    "A turning crankshaft carries combustion energy to the transmission. Gear ratios trade wheel speed for torque.",
-    "engineering/engine",
+    "Combustion raises pressure in each cylinder, pushing a piston that turns the crankshaft. Torque measures the twisting force at that shaft. Power depends on both torque and rotational speed, measured in RPM. An engine with a broad torque curve can pull strongly without frequent gear changes.",
+    "engine",
+    "engine",
+    "Engine intake and power delivery",
   ],
   [
     "Aerodynamics",
-    "Air pressure above and below a wing can push the tyres into the road. More downforce often brings more drag.",
-    "hero/tunnel",
+    "Air flowing around the body creates pressure differences. A rear wing can generate downforce, increasing the load on the tyres. It also adds drag. At a fixed aerodynamic setting, doubling speed roughly quadruples both forces. Balancing the load between the axles helps keep the car stable at speed.",
+    "aerodynamics",
+    "wing",
+    "Airflow across a rear wing",
   ],
   [
     "Braking",
-    "Pads squeeze a spinning disc, converting motion to heat. Air flowing across the disc carries heat away.",
-    "engineering/brakes",
+    "Hydraulic pressure carries force from the master cylinder to pistons in the caliper. Pads squeeze the disc and friction converts kinetic energy into heat. Doubling speed gives the brakes four times as much energy to dissipate for a stop. Ventilation helps prevent heat from reducing friction and causing brake fade.",
+    "braking",
+    "brakes",
+    "Disc cooling and pad friction",
   ],
   [
     "Suspension",
-    "Springs support the chassis. Dampers control how quickly it settles after a bump.",
-    "motorcycles/street",
+    "A spring compresses as a wheel rises over a bump. The damper controls how quickly it compresses and rebounds, dissipating energy as heat. Under braking, load transfers towards the front tyres. Well-chosen damping limits oscillation while letting the wheels follow uneven surfaces and maintain tyre contact.",
+    "suspension",
+    "coilover",
+    "Spring and damper assembly",
   ],
   [
     "Lightweight materials",
-    "Reducing wheel mass gives the suspension less weight to move as the road rises and falls.",
-    "cars/twilight",
+    "Reducing mass improves the power-to-weight ratio without changing engine output. Carbon fibre composites can provide high stiffness along the fibres, so engineers orient each layer to carry specific loads. The tradeoffs include costly manufacturing and impact damage that can be difficult to detect beneath the surface.",
+    "lightweight-materials",
+    "carbon",
+    "Fibre orientation and stiffness",
   ],
   [
     "Performance electronics",
-    "Traction control uses sensor signals to detect wheel slip and adjust drive torque.",
-    "cars/electric",
+    "Wheel-speed sensors help ABS detect impending wheel lock and reduce brake pressure. Traction control monitors driven-wheel slip and can reduce torque through the electronic throttle. An inertial measurement unit senses acceleration and rotation, helping a motorcycle controller adapt its intervention as the rider leans into a corner.",
+    "electronics",
+    "ecu",
+    "Electronic control and sensor inputs",
   ],
 ];
 const races = [
@@ -87,18 +95,26 @@ const races = [
   ],
 ];
 function Photo({ file }: { file: string }) {
+  return (
+    <AnimatePresence initial={false}>
+      <Frame key={file} file={file} />
+    </AnimatePresence>
+  );
+}
+function Frame({ file }: { file: string }) {
   const reduced = useReducedMotion();
   return (
     <motion.div
       className="photo"
       key={file}
-      initial={{ opacity: reduced ? 1 : 0.45 }}
+      initial={{ opacity: reduced ? 1 : 0 }}
+      exit={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.4 }}
+      transition={{ duration: reduced ? 0 : 0.4 }}
     >
       <Image
         fill
-        src={"/images/" + file + ".webp"}
+        src={file.startsWith("/") ? file : "/images/" + file + ".webp"}
         alt=""
         sizes="(max-width:760px) 100vw, 65vw"
       />
@@ -111,9 +127,14 @@ export function Engineering() {
   return (
     <section className="engineering blockSpace">
       <div className="plate">
-        <Photo file={topics[active][2]} />
+        <Photo
+          file={media(
+            topics[active][2],
+            "/images/engineering/" + topics[active][3] + ".webp",
+          )}
+        />
         <small>
-          FIG. 0{active + 1} — {topics[active][0]}
+          FIG. 0{active + 1} — {topics[active][4]}
         </small>
       </div>
       <div>
@@ -123,11 +144,17 @@ export function Engineering() {
         </h2>
         {topics.map(([name, caption], i) => (
           <div className="topic" key={name}>
-            <button aria-pressed={active === i} onClick={() => set(i)}>
+            <button
+              aria-expanded={active === i}
+              aria-controls={"topic-" + i}
+              onClick={() => set(i)}
+            >
               <small>0{i + 1}</small>
               {name}
             </button>
-            {active === i && <p>{caption}</p>}
+            <p id={"topic-" + i} hidden={active !== i}>
+              {caption}
+            </p>
           </div>
         ))}
       </div>
@@ -146,8 +173,8 @@ export function Studio() {
           silhouette<em>.</em>
         </h2>
         <p>
-          Explore two original concepts with custom paint, wheels and 3D
-          controls.{" "}
+          Photography for inspiration. Explore two original MOTORVERSE concepts
+          with custom paint, wheels and 3D controls.{" "}
           <Link href={"/configurator/" + (bike ? "r-sport" : "gt")}>
             Open MOTORVERSE Studio →
           </Link>
@@ -164,7 +191,9 @@ export function Studio() {
           ))}
         </div>
       </div>
-      <Photo file={bike ? "hero/rider" : "hero/scarlet"} />
+      <div className="studioFrame">
+        <Photo file={discovery[Number(bike)]} />
+      </div>
     </section>
   );
 }
