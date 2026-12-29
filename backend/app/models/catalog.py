@@ -57,6 +57,13 @@ def named(name: str, *args: sa.Column | sa.Constraint) -> sa.Table:
 users = table(
     "users",
     field("email_normalized", unique=True),
+    field("phone", optional=True, unique=True),
+    C("phone ~ '^[+][1-9][0-9]{6,14}$'"),
+    field("otp_digest", optional=True),
+    field("otp_sent_at", T, optional=True),
+    sa.Column("otp_attempts", sa.Integer, nullable=False, server_default=sa.text("0")),
+    field("reset_digest", optional=True),
+    field("reset_until", T, optional=True),
     field("password_hash"),
     field("display_name"),
     field("role"),

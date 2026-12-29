@@ -42,3 +42,7 @@ Phase 11E hero posters are private video frames. A public checkout has no licens
 ## Phase 11F
 
 All six engineering images are now available locally. Their redistribution rights remain unverified.
+
+## Phase 12A · Delivery limitations
+
+Only local Mailpit delivery has been exercised. External SMTP and mailbox placement remain unverified. Messages run after the response without durable retries. After a delivery failure request another recovery code after cooldown. Verify proxy client addresses before public use. Phone ownership and signup email verification remain outside this flow.

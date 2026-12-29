@@ -195,7 +195,7 @@ function Home() {
   );
   function openResult(vehicle: Machine) {
     close();
-    router.push(href(vehicle) + "#specifications");
+    router.push(href(vehicle));
   }
   const links = (
     <>
@@ -260,7 +260,7 @@ function Home() {
             <Featured
               featured={data?.featured ?? []}
               list={list}
-              inspect={inspect}
+              inspect={openResult}
               choose={choose}
             />,
           )}
@@ -299,10 +299,7 @@ function Home() {
       </main>
       <footer>
         <BrandHome />
-        <div className="between">
-          <strong>Two Wheels. Four Wheels. One Passion.</strong>
-          <nav aria-label="Footer">{links}</nav>
-        </div>
+        <strong>Two Wheels. Four Wheels. One Passion.</strong>
         <div className="between">
           <p>© 2026 MOTORVERSE · Independent portfolio demonstration</p>
           <div>

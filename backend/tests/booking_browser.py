@@ -33,6 +33,16 @@ def run():
             calendar(conn)
         db.dispose()
         env = dict(os.environ, POSTGRES_DB=name, MV_ISOLATED="1", MV_PYTHON=sys.executable)
+        tests = ["booking.spec.ts"]
+        if env.get("MV_MAILPIT") == "1":
+            env.update(
+                SMTP_HOST="127.0.0.1",
+                SMTP_PORT="1025",
+                SMTP_STARTTLS="false",
+                SMTP_USER="",
+                SMTP_PASSWORD="",
+            )
+            tests.append("recovery.spec.ts")
         with subprocess.Popen(
             [
                 sys.executable,
@@ -61,7 +71,7 @@ def run():
                 if server.poll() is not None:
                     raise RuntimeError("Port unavailable")
                 subprocess.run(
-                    ["npm.cmd" if os.name == "nt" else "npm", "test", "--", "booking.spec.ts"],
+                    ["npm.cmd" if os.name == "nt" else "npm", "test", "--", *tests],
                     cwd="../frontend",
                     env=env,
                     check=True,

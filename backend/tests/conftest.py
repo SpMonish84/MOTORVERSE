@@ -40,6 +40,11 @@ def database() -> Iterator[sa.Engine]:
         admin.dispose()
 
 
+@pytest.fixture(autouse=True)
+def disable_external_mail(monkeypatch):
+    monkeypatch.setattr(settings, "smtp_host", "")
+
+
 @pytest.fixture
 def client(database: sa.Engine) -> Iterator[TestClient]:
     with TestClient(app, base_url="http://testserver/api/v1/") as http:

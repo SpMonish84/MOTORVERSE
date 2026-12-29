@@ -15,6 +15,7 @@ from app.api.v1.accounts import router as accounts
 from app.api.v1.admin import router as admin
 from app.api.v1.catalog import router as catalog
 from app.api.v1.health import router
+from app.api.v1.recovery import router as recovery
 from app.api.v1.reservations import router as reservations
 from app.core.config import Settings
 from app.core.database import open_engine
@@ -38,6 +39,7 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="MOTORVERSE", version="1.0.0", lifespan=lifespan)
+app.state.settings = settings
 app.state.secure = settings.environment != "development"
 app.state.cookie = ("__Host-" if app.state.secure else "") + "mv_session"
 app.state.origins = {settings.frontend_origin}
@@ -46,6 +48,7 @@ if not app.state.secure:
         {"http://127.0.0.1:3000", "http://127.0.0.1:3105", "http://localhost:3000"}
     )
 app.include_router(accounts)
+app.include_router(recovery)
 app.include_router(admin)
 app.include_router(reservations)
 app.include_router(router)
@@ -72,9 +75,11 @@ async def http_error(request: Request, exc: HTTPException) -> JSONResponse:
 
 @app.exception_handler(RequestValidationError)
 async def invalid(request: Request, exc: RequestValidationError) -> JSONResponse:
-    if request.url.path in ("/api/v1/auth/register", "/api/v1/account/password") and any(
-        error["loc"] == ("body", "password") for error in exc.errors()
-    ):
+    if request.url.path in (
+        "/api/v1/auth/register",
+        "/api/v1/account/password",
+        "/api/v1/auth/recovery/reset",
+    ) and any(error["loc"] == ("body", "password") for error in exc.errors()):
         return failure(request, 422, POLICY)
     return failure(request, 422, "Invalid request parameters")
 

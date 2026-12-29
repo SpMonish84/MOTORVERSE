@@ -40,8 +40,10 @@ test("driver account, guest import, restore and logout isolation", async ({
     ),
   );
   await p.goto("/register");
-  await p.getByLabel("Display name").fill("Alex");
+  await p.getByLabel("Full name").fill("Alex");
   await p.getByLabel("Email").fill(email);
+  await p.getByLabel("Mobile phone").fill("+12025550165");
+  await p.locator("#confirm").fill(password);
   await p.locator("#password").fill(password);
   await button("Create account →").click();
   await button("Import guest garage").click();

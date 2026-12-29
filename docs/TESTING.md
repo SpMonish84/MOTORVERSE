@@ -70,3 +70,7 @@ Run the development seed after migration, then start the frontend with MOTORVERS
 ## MOTORVERSE Studio · 2026-12-24
 
 With the frontend configured to reach the backend, set TEST_URL to the web origin. Run npm.cmd test -- configurator.spec from frontend. The tests validate geometry and versioned history without a GPU, cover low data and missing graphics, and launch a separate WebGL-enabled Chrome context for actual materials, wheel meshes, camera motion, environment changes, PNG download, context loss and recovery. Firefox and WebKit skip that Chrome-only scenario. The ordinary Chromium profile deliberately disables WebGL. The archive suite now checks both R15M attribution context and an actual missing-asset case, plus two-column switching.
+
+## Phase 12A · Recovery test
+
+Start the Compose mail profile and serve the frontend on loopback. In the backend virtual environment set TEST_URL to the frontend origin, MV_MAILPIT=1 and PYTHONPATH to the backend directory. Run python tests/booking_browser.py from backend. This exercises booking and recovery with a disposable database and API on port 8110. Mailpit uses 1025 and 8025. Keep the inbox private. Unit tests disable SMTP.

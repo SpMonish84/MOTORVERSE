@@ -4,7 +4,7 @@ from typing import Annotated
 from uuid import UUID
 
 import sqlalchemy as sa
-from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, Response
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
@@ -14,6 +14,7 @@ from app.models.catalog import limits as l
 from app.models.catalog import sessions as s
 from app.models.catalog import users as u
 from app.services import accounts as a
+from app.services import mail
 
 router = APIRouter(prefix="/api/v1")
 
@@ -58,7 +59,7 @@ def account(db: DB, user: User):
     return a.snapshot(db, user)
 
 
-def authenticate(req: Request, res: Response, db: Session, data: a.Login):
+def authenticate(req: Request, res: Response, db: Session, data: a.Login | a.Register):
     a.csrf(req, db)
     a.throttle(db, "ip:" + (req.client.host if req.client else "unknown"), 30)
     key = a.throttle(db, "email:" + data.email, 5)
@@ -69,6 +70,7 @@ def authenticate(req: Request, res: Response, db: Session, data: a.Login):
             insert(u)
             .values(
                 email_normalized=data.email,
+                phone=data.phone,
                 display_name=data.display_name,
                 password_hash=encoded,
                 role="member",
@@ -82,7 +84,10 @@ def authenticate(req: Request, res: Response, db: Session, data: a.Login):
     else:
         row = db.execute(
             sa.select(u)
-            .where(u.c.email_normalized == data.email, u.c.disabled_at.is_(None))
+            .where(
+                (u.c.phone if "@" not in data.email else u.c.email_normalized) == data.email,
+                u.c.disabled_at.is_(None),
+            )
             .with_for_update()
         ).first()
         a.verify(db, row.password_hash if row else a.dummy, data.password)
@@ -100,8 +105,12 @@ def login(req: Request, res: Response, db: DB, data: a.Login):
 
 
 @router.post("/auth/register", status_code=201)
-def register(req: Request, res: Response, db: DB, data: a.Register):
-    return authenticate(req, res, db, data)
+def register(req: Request, res: Response, db: DB, data: a.Register, tasks: BackgroundTasks):
+    if data.confirm != data.password:
+        raise HTTPException(422, "Passwords must match.")
+    result = authenticate(req, res, db, data)
+    tasks.add_task(mail.deliver, req.app.state.settings, data.email, data.display_name, "welcome")
+    return result
 
 
 @router.post("/auth/logout")
@@ -120,7 +129,9 @@ def profile(db: DB, user: User, data: a.Profile):
 
 
 @router.post("/account/password")
-def password(req: Request, res: Response, db: DB, user: User, data: a.Change):
+def password(
+    req: Request, res: Response, db: DB, user: User, data: a.Change, tasks: BackgroundTasks
+):
     key = a.throttle(db, "password:" + str(user.id), 5)
     a.verify(
         db, str(db.scalar(sa.select(u.c.password_hash).where(u.c.id == user.id))), data.current
@@ -130,8 +141,13 @@ def password(req: Request, res: Response, db: DB, user: User, data: a.Change):
     db.execute(l.delete().where(l.c.bucket == key))
     with a.workers:
         encoded = a.hasher.hash(data.password)
-    db.execute(u.update().where(u.c.id == user.id).values(password_hash=encoded))
+    db.execute(
+        u.update()
+        .where(u.c.id == user.id)
+        .values(password_hash=encoded, otp_digest=None, reset_digest=None, reset_until=None)
+    )
     db.execute(s.update().where(s.c.user_id == user.id).values(revoked_at=sa.func.now()))
+    tasks.add_task(mail.deliver, req.app.state.settings, user.email, user.display_name, "changed")
     a.rotate(req, res, db, user.id)
     return {"ok": True}
 

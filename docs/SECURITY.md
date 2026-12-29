@@ -40,7 +40,13 @@ Set ENVIRONMENT=production and FRONTEND_ORIGIN to the exact HTTPS origin before 
 
 Argon2id verification has three concurrent slots per process. PostgreSQL counts attempts per peer and account digest. Sessions expire at 30 minutes idle or 12 hours absolute. Login and password changes rotate the opaque cookie. Account POSTs check Origin and a token derived from the HttpOnly guest or session cookie. Only digests are stored. Responses use no-store. Account state lives in memory. Guest local storage survives logout. Shared configuration links reveal option codes.
 
-Email verification and recovery require a mail provider. Before launch, schedule retention cleanup for expired session and throttle rows and verify TLS, proxy address handling and production limits.
+New accounts require a full name, normalized email, internationally valid E.164 phone number, password and matching confirmation. The phone column allows null for existing users. Phone numbers are unverified sign-in identifiers. The login request retains the existing email field and accepts either identifier there. Registration does not require email verification.
+
+All three recovery POSTs under `/api/v1/auth/recovery/` require the normal CSRF cookie, header and allowed origin. The request endpoint returns the same response for unknown addresses and cooldowns. A six-digit email code lasts five minutes with a 60-second resend interval and five guesses. Only an HMAC bound to the address and issue time is stored. Verification consumes it and sets a five-minute HttpOnly cookie with a random grant. Reset requires that grant, email, password and confirmation. Row locks serialize attempts. A resend invalidates the prior challenge and grant. Reset revokes all sessions without signing the member in. Per 15 minutes, each stage permits 40 requests per client IP and 10 per address for issue or 20 per address for verification and reset. See the [OWASP recovery guidance](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html).
+
+Outside development, configure a private random OTP_KEY of at least 32 characters shared across workers, SMTP_HOST, SMTP_PORT, SMTP_STARTTLS=true, SMTP_FROM and the correct HTTPS FRONTEND_ORIGIN. Set SMTP_USER and SMTP_PASSWORD when required. Development generates a process-local key if omitted, so restarting invalidates outstanding codes. Never publish Mailpit or expose the inbox to untrusted users.
+
+ Before launch, schedule retention cleanup for expired session and throttle rows and verify TLS, proxy address handling and production limits.
 
 ## Reservations and administration · 2026-12-24
 

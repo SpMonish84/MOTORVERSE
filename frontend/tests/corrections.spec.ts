@@ -62,26 +62,12 @@ test("new password boundaries and character classes", async ({ page: p }) => {
   await expect(field).toHaveAttribute("type", "text");
 });
 async function anchored(p: Page, slug: string) {
-  await expect(p).toHaveURL(new RegExp(slug + "#specifications$"));
+  await expect(p).toHaveURL(new RegExp(slug + "$"));
   await expect(p.locator("dialog[open]")).toHaveCount(0);
-  const heading = p.getByRole("heading", {
-    name: "Technical specifications",
-    exact: true,
-  });
-  await expect(heading).toBeInViewport();
-  await expect
-    .poll(() =>
-      heading.evaluate(
-        (el) =>
-          el.getBoundingClientRect().top >=
-          document.querySelector(".vehicle .actions")!.getBoundingClientRect()
-            .bottom -
-            1,
-      ),
-    )
-    .toBe(true);
+  await expect(p.locator(".headline h1")).toBeInViewport();
+  await expect.poll(() => p.evaluate(() => scrollY)).toBe(0);
 }
-test("search opens the exact showroom and specs", async ({ page: p }) => {
+test("search opens the exact showroom at the top", async ({ page: p }) => {
   for (const [q, slug] of [
     ["911 GT3 RS", "cars/porsche-911-gt3-rs"],
     ["Panigale V4", "motorcycles/ducati-panigale-v4"],
@@ -115,7 +101,7 @@ test("touch suggestion for an archive variant", async ({
     await expect(option).toBeVisible();
     const result = await option.textContent();
     await option.tap();
-    await expect(p).toHaveURL(/motorcycles\/yamaha-.*#specifications$/);
+    await expect(p).toHaveURL(/motorcycles\/yamaha-.*$/);
     await expect(p.locator(".headline h1")).toContainText(
       result!.replace(/^Yamaha /i, ""),
     );

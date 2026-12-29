@@ -75,7 +75,7 @@ test("slide controls, dialog, save and real comparison", async ({ page }) => {
   await dialog.getByRole("textbox").fill("911 GT3");
   await dialog.getByLabel("Save to garage").click();
   await dialog.getByText("Porsche 911 GT3 RS").click();
-  await expect(page).toHaveURL(/cars\/porsche-911-gt3-rs#specifications$/);
+  await expect(page).toHaveURL(/cars\/porsche-911-gt3-rs$/);
   await page.goto("/");
   await page.getByText("Compare +", { exact: true }).first().click();
   await expect(page.locator("#compare select").last()).toHaveValue("");

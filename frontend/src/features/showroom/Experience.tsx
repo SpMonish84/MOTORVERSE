@@ -24,6 +24,13 @@ export default function Experience({ data }: { data: Data }) {
   const low = usePrefs((s) => s.low);
   useEffect(() => remember(v.id), [v.id]);
   useEffect(() => {
+    if (!location.hash) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      const topFrame = requestAnimationFrame(() => {
+        if (!location.hash) window.scrollTo({ top: 0, behavior: "instant" });
+      });
+      return () => cancelAnimationFrame(topFrame);
+    }
     if (location.hash !== "#specifications") return;
     const frame = requestAnimationFrame(() => {
       if (location.hash === "#specifications")

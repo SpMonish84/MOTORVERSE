@@ -1,4 +1,5 @@
 from datetime import timedelta
+from itertools import count
 from uuid import uuid4
 
 import sqlalchemy as sa
@@ -17,10 +18,24 @@ def bootstrap(client):
     return data["account"]
 
 
+phones = count(10)
+
+
 def register(client):
     info = credentials()
     bootstrap(client)
-    assert client.post("auth/register", json=dict(**info, display_name="Driver")).status_code == 201
+    assert (
+        client.post(
+            "auth/register",
+            json=dict(
+                **info,
+                display_name="Driver",
+                phone=f"+120255501{next(phones)}",
+                confirm=info["password"],
+            ),
+        ).status_code
+        == 201
+    )
     assert bootstrap(client)["email"] == info["email"]
     return info
 
@@ -44,7 +59,13 @@ def test_sessions(client, database):
         ).status_code
         == 422
     )
-    assert client.post("auth/register", json=dict(**info, display_name="Name")).status_code == 400
+    assert (
+        client.post(
+            "auth/register",
+            json=dict(**info, display_name="Name", phone="+12025550180", confirm=info["password"]),
+        ).status_code
+        == 400
+    )
     assert client.post("auth/login", json=dict(info, password=uuid4().hex)).status_code == 401
     assert client.post("auth/login", json=info).is_success
     bootstrap(client)
@@ -168,7 +189,12 @@ def test_new_password_rules_and_legacy_login(client, database):
         assert (
             client.post(
                 "auth/register",
-                json=dict(**credentials() | {"password": password}, display_name="Driver"),
+                json=dict(
+                    **credentials() | {"password": password},
+                    display_name="Driver",
+                    phone="+12025550188",
+                    confirm=password,
+                ),
             ).status_code
             == 422
         )
@@ -192,7 +218,13 @@ def test_new_password_rules_and_legacy_login(client, database):
     assert (
         client.post(
             "auth/register",
-            json={"email": credentials()["email"], "password": "Ab1!abcd", "display_name": "Test"},
+            json={
+                "email": credentials()["email"],
+                "password": "Ab1!abcd",
+                "display_name": "Test",
+                "phone": "+12025550190",
+                "confirm": "Ab1!abcd",
+            },
         ).status_code
         == 201
     )

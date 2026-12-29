@@ -45,8 +45,10 @@ test("guest selection, reservation history and operator confirmation", async ({
   await shot("booking");
   await p.getByText("Log in to confirm").click();
   await p.getByText("New here?", { exact: false }).click();
-  await p.getByLabel("Display name").fill("Driver");
+  await p.getByLabel("Full name").fill("Driver");
   await p.getByLabel("Email").fill(email);
+  await p.getByLabel("Mobile phone").fill("+12025550166");
+  await p.locator("#confirm").fill(password);
   await p.locator("#password").fill(password);
   await p.getByRole("button", { name: /Create account/ }).click();
   await p.getByText("Confirm reservation").click();

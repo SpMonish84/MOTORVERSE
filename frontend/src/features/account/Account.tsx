@@ -10,6 +10,7 @@ import {
   useLoadPrefs,
   usePrefs,
   mutate,
+  post,
   guestData,
 } from "@/stores/preferences";
 import "./account.css";
@@ -58,7 +59,9 @@ function Secret({
             );
           }}
           required
-          autoComplete={fresh ? "new-password" : "current-password"}
+          autoComplete={
+            fresh || name === "confirm" ? "new-password" : "current-password"
+          }
         />
         <button
           type="button"
@@ -104,7 +107,8 @@ export default function Account({ view }: { view: string }) {
     if (/^\/book\/[a-z0-9-]{1,100}\?slot=[a-f0-9-]{36}$/.test(value))
       queueMicrotask(() => setBack(value));
   }, []);
-  const auth = view === "login" || view === "register",
+  const recovery = view === "recovery",
+    auth = view === "login" || view === "register" || recovery,
     join = view === "register",
     home = view === "overview";
   useEffect(() => {
@@ -144,18 +148,23 @@ export default function Account({ view }: { view: string }) {
     return (e: FormEvent<HTMLFormElement>) => {
       e.preventDefault();
       const form = e.currentTarget;
-      void send(path, Object.fromEntries(new FormData(form)), to);
+      const values = Object.fromEntries(new FormData(form));
+      if (join && values.password !== values.confirm) {
+        say("Passwords must match.");
+        return;
+      }
+      void send(path, values, to);
       if (path === "account/password") reset((x) => x + 1);
     };
   }
   const name = (
     <label>
-      Display name
+      {join ? "Full name" : "Display name"}
       <input
         name="display_name"
         required
         maxLength={48}
-        autoComplete="nickname"
+        autoComplete={join ? "name" : "nickname"}
         defaultValue={user?.display_name}
       />
     </label>
@@ -189,38 +198,65 @@ export default function Account({ view }: { view: string }) {
         </div>
         <div>
           {bar}
-          <form onSubmit={submit("auth/" + view, back || "/account")}>
-            <small>Member access</small>
-            <h1>
-              {join ? "Create account" : "Welcome back"}
-              <span>.</span>
-            </h1>
-            {join && name}
-            <label>
-              Email
-              <input
-                name="email"
-                required
-                type="email"
-                autoComplete="username"
-                maxLength={254}
-              />
-            </label>
-            <Secret label="Password" name="password" fresh={join} />
+          {recovery ? (
+            <Recovery ready={checked && !issue} />
+          ) : (
+            <form onSubmit={submit("auth/" + view, back || "/account")}>
+              <small>Member access</small>
+              <h1>
+                {join ? "Create account" : "Welcome back"}
+                <span>.</span>
+              </h1>
+              {join && name}
+              <label>
+                {join
+                  ? "Email address"
+                  : "Email or phone (include country code)"}
+                <input
+                  name="email"
+                  required
+                  type={join ? "email" : "text"}
+                  autoComplete="username"
+                  maxLength={254}
+                />
+              </label>
+              {join && (
+                <label>
+                  Mobile phone with country code
+                  <input
+                    name="phone"
+                    required
+                    type="tel"
+                    autoComplete="tel"
+                    defaultValue="+91"
+                    maxLength={32}
+                    pattern="[+][0-9 .\(\)\-]{7,31}"
+                  />
+                </label>
+              )}
+              <Secret label="Password" name="password" fresh={join} />
+              {join ? (
+                <Secret label="Confirm password" name="confirm" />
+              ) : (
+                <Link href="/forgot-password">Forgot password?</Link>
+              )}
 
-            <button className="go9" disabled={!checked || busy}>
-              {join ? "Create account" : "Log in"} →
-            </button>
-            {result}
-            <Link
-              href={
-                (join ? "/login" : "/register") +
-                (back ? "?return=" + encodeURIComponent(back) : "")
-              }
-            >
-              {join ? "Already registered? Log in" : "New here? Create account"}
-            </Link>
-          </form>
+              <button className="go9" disabled={!checked || busy}>
+                {join ? "Create account" : "Log in"} →
+              </button>
+              {result}
+              <Link
+                href={
+                  (join ? "/login" : "/register") +
+                  (back ? "?return=" + encodeURIComponent(back) : "")
+                }
+              >
+                {join
+                  ? "Already registered? Log in"
+                  : "New here? Create account"}
+              </Link>
+            </form>
+          )}
         </div>
       </main>
     );
@@ -483,5 +519,120 @@ export default function Account({ view }: { view: string }) {
         )}
       </div>
     </main>
+  );
+}
+
+function Recovery({ ready }: { ready: boolean }) {
+  const [stage, setStage] = useState<"request" | "verify" | "reset">("request");
+  const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    if (!seconds) return;
+    const timer = setTimeout(() => setSeconds(seconds - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [seconds]);
+  async function run(
+    action: typeof stage,
+    fields: Record<string, FormDataEntryValue> = {},
+  ) {
+    if (busy) return;
+    setBusy(true);
+    setMessage("");
+    try {
+      if (action === "reset" && fields.password !== fields.confirm)
+        throw Error("Passwords must match.");
+      await post("auth/recovery/" + action, { ...fields, email });
+      if (action === "request") {
+        setStage("verify");
+        setSeconds(60);
+        setMessage(
+          "If the email is registered, a six-digit code will arrive shortly. It expires in five minutes.",
+        );
+      } else if (action === "verify") setStage("reset");
+      else location.replace("/login");
+    } catch (e) {
+      setMessage(e instanceof Error ? e.message : "Please retry.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <form
+      key={stage}
+      onSubmit={(e) => {
+        e.preventDefault();
+        void run(stage, Object.fromEntries(new FormData(e.currentTarget)));
+      }}
+    >
+      <small>Driver access / Email recovery</small>
+      <h1>
+        {stage === "request"
+          ? "Forgot password?"
+          : stage === "verify"
+            ? "Check your email"
+            : "New password"}
+      </h1>
+      {stage === "request" ? (
+        <label>
+          Email address
+          <input
+            type="email"
+            autoComplete="email"
+            value={email}
+            required
+            maxLength={254}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </label>
+      ) : stage === "verify" ? (
+        <label>
+          Six-digit code
+          <input
+            name="code"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            required
+            maxLength={6}
+            pattern="[0-9]{6}"
+          />
+        </label>
+      ) : (
+        <>
+          <Secret label="New password" name="password" fresh />
+          <Secret label="Confirm password" name="confirm" />
+        </>
+      )}
+      <p role="status">{message}</p>
+      <button className="go9" disabled={!ready || busy}>
+        {stage === "request"
+          ? "Send code"
+          : stage === "verify"
+            ? "Verify code"
+            : "Reset password"}
+      </button>
+      {stage === "verify" && (
+        <button
+          type="button"
+          disabled={busy || seconds > 0}
+          onClick={() => run("request")}
+        >
+          Resend code{seconds > 0 ? " in " + seconds + "s" : ""}
+        </button>
+      )}
+      {stage !== "request" && (
+        <button
+          type="button"
+          onClick={() => {
+            setStage("request");
+            setMessage("");
+          }}
+        >
+          Start again
+        </button>
+      )}
+      <Link href="/login">Back to log in</Link>
+    </form>
   );
 }

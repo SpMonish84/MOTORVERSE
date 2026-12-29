@@ -760,3 +760,26 @@ dialog .shelf {
 .identity h3 {
   font-size: clamp(24px, 2.1vw, 38px);
 }
+.showroom .catalogueActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.showroom .catalogueActions .cta {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 24px;
+  gap: 16px;
+  font-size: 14px;
+  font-weight: 650;
+}
+@media (max-width: 600px) {
+  .showroom .catalogueActions .cta {
+    width: 100%;
+  }
+}

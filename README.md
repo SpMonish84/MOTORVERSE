@@ -22,7 +22,7 @@ Comparisons can mislead when one motorcycle reports dry weight, another reports 
 
 Explore the [Yamaha archive](docs/YAMAHA_COLLECTION.md), [Rossi and MotoGP history](docs/YAMAHA_MOTORSPORT.md) and [comparison studio](docs/COMPARISON_ENGINE.md).
 
-Fifty entries have partial technical sheets. Another 55 await specification research. Configurator prices are simulated. Archive launch prices are historical. [Register](http://localhost:3000/register) or [log in](http://localhost:3000/login) for the [dashboard](http://localhost:3000/account), [garage](http://localhost:3000/account/garage), [Studio builds](http://localhost:3000/account/builds) and [settings](http://localhost:3000/account/settings). Run Alembic through mv0004 first. Guests can still explore, compare and build. The dashboard offers to copy guest saves once per browser profile. Try a simulated [test drive](http://localhost:3000/book/porsche-911-gt3-rs) or [test ride](http://localhost:3000/book/ducati-panigale-v4). Manage [reservations](http://localhost:3000/account/bookings) after sign-in.
+Fifty entries have partial technical sheets. Another 55 await specification research. Configurator prices are simulated. Archive launch prices are historical. [Register](http://localhost:3000/register) or [log in](http://localhost:3000/login) for the [dashboard](http://localhost:3000/account), [garage](http://localhost:3000/account/garage), [Studio builds](http://localhost:3000/account/builds) and [settings](http://localhost:3000/account/settings). Run Alembic through mv0005 first. Existing members can still sign in with email. New members can use their normalized phone number with country code or their email address. Guests can still explore, compare and build. The dashboard offers to copy guest saves once per browser profile. Try a simulated [test drive](http://localhost:3000/book/porsche-911-gt3-rs) or [test ride](http://localhost:3000/book/ducati-panigale-v4). Manage [reservations](http://localhost:3000/account/bookings) after sign-in.
 
 ## MOTORVERSE Studio
 
@@ -63,12 +63,16 @@ Set-Location MOTORVERSE
 $env:npm_config_cache="$PWD\.cache\npm"
 $env:PIP_CACHE_DIR="$PWD\.cache\pip"
 if (!(Test-Path .env)) {
-  python -c "import secrets,pathlib; pathlib.Path('.env').write_text(pathlib.Path('.env.example').read_text().replace('PASSWORD=', 'PASSWORD='+secrets.token_hex(32)))"
+  python -c "import secrets,pathlib; pathlib.Path('.env').write_text(pathlib.Path('.env.example').read_text().replace('POSTGRES_PASSWORD=', 'POSTGRES_PASSWORD='+secrets.token_hex(32), 1))"
 }
 python -m venv backend\.venv
 .\backend\.venv\Scripts\python.exe -m pip install -r backend/requirements.lock
 npm.cmd --prefix frontend ci
 ```
+
+### Local email and password recovery
+
+For an existing checkout, add missing SMTP variables from `.env.example` to the private `.env` and restart the API. Run `docker compose --profile mail up -d mailpit` from the project root. Use [the local inbox](http://127.0.0.1:8025) to view the welcome, reset code and password change messages. This inbox captures mail locally. Open [Forgot password](http://localhost:3000/forgot-password) to request a code. Use the same browser for verification and reset, then sign in again. No SMS or phone ownership checks are involved.
 
 ### Start the database and API
 
@@ -120,7 +124,7 @@ npm.cmd --prefix frontend run build
 
 - **Security** — Keep services on loopback. Public writes are limited to stateless comparison and preview requests. [Security plan](docs/SECURITY.md) and [known issues](docs/KNOWN_ISSUES.md) cover the work required before public access.
 - **Performance** — Targets include API p95 below 300 ms and LCP at or below 2.5 s. [Local measurements](docs/PERFORMANCE.md) cover a small catalogue. Production performance remains unverified.
-- **Roadmap** — Review sources and asset rights, extend verified vehicle evidence, then add verified email and recovery. See [milestones](docs/ROADMAP.md) and [progress](docs/PROGRESS.md).
+- **Roadmap** — Review sources and asset rights, extend verified vehicle evidence, then verify production delivery and email ownership. See [milestones](docs/ROADMAP.md) and [progress](docs/PROGRESS.md).
 - **Attribution** — See the [rights register](docs/ASSETS.md) and [asset manifest](docs/ASSET_MANIFEST.csv). Includes editorial photos and concept artwork. The two procedural 3D concepts are original. No manufacturer 3D models are distributed.
 
 ## Homepage review

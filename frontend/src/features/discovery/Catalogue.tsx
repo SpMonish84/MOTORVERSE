@@ -249,7 +249,7 @@ function SearchBox({
       clean && term === clean ? suggestions.data?.items[i] : undefined;
     if (vehicle) {
       focus(false);
-      router.push(href(vehicle) + "#specifications");
+      router.push(href(vehicle));
       return;
     }
     find(items[i] || clean);
@@ -491,10 +491,16 @@ export default function Catalogue({ kind }: { kind: Kind }) {
             )}
             <em>.</em>
           </h1>
-          {!car && <Link href="/brands/yamaha">Explore Yamaha R-Series →</Link>}
-          <a href="#results" className="cta">
-            Explore {name.toLowerCase()} <ArrowDown size={18} />
-          </a>
+          <div className="catalogueActions">
+            {!car && (
+              <Link className="cta" href="/brands/yamaha">
+                Explore Yamaha R-Series <ArrowDown size={18} />
+              </Link>
+            )}
+            <a href="#results" className="cta">
+              Explore {name.toLowerCase()} <ArrowDown size={18} />
+            </a>
+          </div>
         </div>
       </section>
       <section id="results" className="inventory" aria-label="Inventory">

@@ -409,9 +409,10 @@ function Frame({ children }: { children: ReactNode }) {
       </main>
       <footer>
         <Link href="/configurator">Studio</Link>
-        <Link href="/compare">Compare</Link>
         <Link href="/brands/yamaha">Yamaha</Link>
-        <nav aria-label="More">{links}</nav>
+        <Link href={account ? "/account" : "/login"}>
+          {account ? "Account" : "Log in"}
+        </Link>
         <BrandHome>MOTORVERSE · Home</BrandHome>
       </footer>
       {path !== "/compare" && <Tray />}

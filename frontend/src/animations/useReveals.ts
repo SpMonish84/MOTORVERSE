@@ -24,6 +24,17 @@ export function useReveals() {
               scrollTrigger: { trigger: el, start: "top 96%", once: true },
             });
           }
+          for (const panel of document.querySelectorAll(".split button")) {
+            gsap.from(panel.querySelectorAll("img,span"), {
+              opacity: 0.35,
+              y: (i: number) => (i === 0 ? 0 : 14),
+              duration: 0.65,
+              stagger: 0.1,
+              ease: "power2.out",
+              clearProps: "transform,opacity",
+              scrollTrigger: { trigger: panel, start: "top 95%", once: true },
+            });
+          }
           gsap.fromTo(
             ".plate",
             { y: 12 },

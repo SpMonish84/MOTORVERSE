@@ -148,11 +148,9 @@ test("featured Yamaha and brand navigation keep deliberate comparisons", async (
   await expect(rail.nth(1)).toHaveText(/YZR-M1 2015/i);
   await expect(rail.filter({ hasText: /Panigale V4/i })).toHaveCount(0);
   await bike.getByText("Explore").click();
-  await expect(p.getByRole("dialog").getByText("Full details")).toHaveAttribute(
-    "href",
-    /yamaha-m1-2015/,
-  );
-  await p.keyboard.press("Escape");
+  await expect(p).toHaveURL(/motorcycles\/yamaha-m1-2015$/);
+  await expect.poll(() => p.evaluate(() => scrollY)).toBe(0);
+  await p.goto("/?source=test");
   await bike.getByText("Compare +").click();
   await expect(p).toHaveURL(/#compare$/);
   const id = await p.locator("#compare select").first().inputValue();

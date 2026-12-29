@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 12A
+
+- Added nullable, unique international phone numbers for existing account compatibility, email or phone sign-in, and email-only recovery. Added multipart transactional mail and a local Mailpit profile.
+- Vehicle selection opens the detail header. Restored discovery motion, aligned the motorcycle actions and removed duplicate footer navigation.
+
 ## Phase 11F
 
 - Featured the 2015 Yamaha YZR-M1, integrated local engineering images, tightened homepage spacing and made brand links return to the hero without clearing comparisons.

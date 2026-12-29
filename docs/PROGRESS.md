@@ -80,3 +80,9 @@ Phase 11E aligned Discovery and Studio, retained paused video frames and fitted 
 ## Phase 11F
 
 The featured rail uses the 2015 Yamaha M1 record instead of the Ducati Panigale V4. Imported six local engineering images, reduced homepage spacing and unified brand links. Checked Chrome layouts at 390, 768 and 1440 px. Four targeted Playwright cases, lint, type checking and production build passed. No catalogue or database changes.
+
+## Phase 12A · Account access and navigation
+
+Applied mv0005 locally. Upgrade, downgrade and re-upgrade ran on disposable databases. Alembic found no pending changes. Existing users retain email access, sessions and roles. Recovery is email-only.
+
+Ruff, Pyright, ESLint, TypeScript and production build passed. Backend tests passed 75 cases at 94.94% coverage. Six navigation and form checks and three isolated account, booking and recovery scenarios passed. Mailpit captured the welcome, code and change notification. At 390 and 1440 px both motorcycle actions measured 54 px high with 16 px spacing. Checked discovery motion, footer cleanup and top-of-page navigation. No media regeneration or deployment.

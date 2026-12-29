@@ -373,6 +373,7 @@ h1 {
   margin-bottom: 14px;
 }
 .split svg {
+  transition: transform 0.3s var(--ease);
   display: inline-block;
   width: 1em;
   height: 1em;
@@ -381,6 +382,14 @@ h1 {
 @media (hover: hover) {
   .split:hover button:not(:hover) {
     filter: brightness(0.94);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .split button:is(:hover, :focus-visible) span {
+    transform: translateY(-5px);
+  }
+  .split button:is(:hover, :focus-visible) svg {
+    transform: translate(4px, -4px);
   }
 }
 main:has(> .hero) > .blockSpace,

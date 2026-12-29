@@ -7,6 +7,7 @@ from threading import BoundedSemaphore
 from typing import Annotated, Literal
 from uuid import UUID
 
+import phonenumbers
 import sqlalchemy as sa
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
@@ -55,16 +56,34 @@ class Input(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+Email = Annotated[
+    str,
+    StringConstraints(
+        strip_whitespace=True,
+        to_lower=True,
+        max_length=254,
+        pattern=r"^[a-zA-Z0-9_+%-]+(\.[a-zA-Z0-9_+%-]+)*@([a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}$",
+    ),
+]
+
+
+def normalize_phone(value: str) -> str:
+    if not re.fullmatch(r"[+][0-9() .-]{6,32}", value.strip()):
+        raise ValueError("Include a country code")
+    try:
+        number = phonenumbers.parse(value.strip(), None)
+    except phonenumbers.NumberParseException:
+        raise ValueError("Invalid phone") from None
+    if not phonenumbers.is_valid_number(number):
+        raise ValueError("Invalid phone")
+    return phonenumbers.format_number(number, phonenumbers.PhoneNumberFormat.E164)
+
+
+Phone = Annotated[str, AfterValidator(normalize_phone)]
+
+
 class Login(Input):
-    email: Annotated[
-        str,
-        StringConstraints(
-            strip_whitespace=True,
-            to_lower=True,
-            max_length=254,
-            pattern=r"^[a-zA-Z0-9_+%-]+(\.[a-zA-Z0-9_+%-]+)*@([a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}$",
-        ),
-    ]
+    email: Email | Phone
     password: Password
 
 
@@ -72,8 +91,11 @@ class Profile(Input):
     display_name: Name
 
 
-class Register(Login, Profile):
+class Register(Profile):
+    phone: Phone
+    email: Email
     password: NewPassword
+    confirm: str = Field(max_length=15)
 
 
 class Change(Input):
