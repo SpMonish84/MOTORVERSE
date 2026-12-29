@@ -71,8 +71,9 @@ export function Featured({
 }) {
   const rail = useRef<HTMLDivElement>(null);
   const [position, set] = useState(0);
+  const m1 = list.find((v) => v.slug === "yamaha-m1-2015");
   const picks = [
-    ...featured,
+    ...featured.map((v) => (v.slug === "ducati-panigale-v4" && m1 ? m1 : v)),
     ...["supercar", "electric", "motogp", "hypercar", "formula-1"].flatMap(
       (k) => list.filter((v) => v.category === k).slice(0, 1),
     ),

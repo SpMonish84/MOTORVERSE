@@ -3,6 +3,7 @@ import { VehiclePhoto } from "../showroom/VehiclePhoto";
 import { ModelName } from "@/components/ModelName";
 import { Upcoming } from "@/features/appointments/Booking";
 import Link from "next/link";
+import { BrandHome } from "@/components/brand/Wordmark";
 import { useEffect, useState, type FormEvent } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import {
@@ -162,9 +163,9 @@ export default function Account({ view }: { view: string }) {
   const result = <p role="status">{issue || message}</p>;
   const bar = (
     <div className="bar9">
-      <Link href="/">
+      <BrandHome>
         MOTOR<span>VERSE</span>
-      </Link>
+      </BrandHome>
       <Link href="/discover">Discover ↗</Link>
       {user && (
         <button

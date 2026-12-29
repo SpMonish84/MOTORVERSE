@@ -383,6 +383,13 @@ h1 {
     filter: brightness(0.94);
   }
 }
+main:has(> .hero) > .blockSpace,
+main:has(> .hero) + footer {
+  --space: clamp(40px, 5vw, 88px);
+}
+footer .brandHome {
+  display: block;
+}
 .blockSpace,
 footer {
   padding: var(--space) var(--edge);
@@ -467,14 +474,19 @@ footer {
 }
 .plate {
   position: relative;
-  height: clamp(480px, 52vw, 900px);
+  height: clamp(460px, 46vw, 740px);
   overflow: hidden;
 }
 .plate small {
   position: absolute;
   bottom: 0;
   background: #070708;
-  padding: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 100%;
+  text-align: center;
+  padding: 10px 6px;
 }
 .plate:after {
   content: "";
@@ -539,7 +551,6 @@ dialog p:not(.eyebrow) {
   overflow: hidden;
 }
 .studioFrame,
-.plate,
 .split button,
 .scene {
   background: radial-gradient(ellipse, #26282c, #0b0c0e);
@@ -578,11 +589,11 @@ dialog p:not(.eyebrow) {
     padding-left: 0;
   }
 }
-.plate img {
-  padding-bottom: 48px;
+.plate .photo {
+  bottom: 48px;
 }
 .topic p {
-  min-height: 12em;
+  min-height: 9em;
 }
 .split span {
   background: linear-gradient(90deg, #000a, transparent);
@@ -598,7 +609,7 @@ dialog p:not(.eyebrow) {
 }
 @media (max-width: 500px) {
   .topic p {
-    min-height: 16em;
+    min-height: 12em;
   }
 }
 .tabs {
@@ -616,7 +627,7 @@ dialog p:not(.eyebrow) {
 .garage {
   position: relative;
   isolation: isolate;
-  min-height: 74svh;
+  min-height: clamp(360px, 54svh, 620px);
   display: flex;
   flex-direction: column;
   align-items: start;
@@ -708,7 +719,7 @@ footer {
 }
 footer .wordmark {
   width: 100%;
-  margin-bottom: 5vw;
+  margin-bottom: clamp(20px, 3vw, 48px);
 }
 footer .between {
   margin: 28px 0;
@@ -954,7 +965,7 @@ dialog dl {
     gap: 8px 18px;
   }
   .racing {
-    min-height: 600px;
+    min-height: 460px;
   }
   table {
     font-size: 13px;

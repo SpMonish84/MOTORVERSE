@@ -3,6 +3,7 @@ import { VehiclePhoto } from "../showroom/VehiclePhoto";
 import { ModelName } from "@/components/ModelName";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { BrandHome } from "@/components/brand/Wordmark";
 import { useState, useEffect, type ReactNode } from "react";
 import {
   QueryClient,
@@ -82,9 +83,9 @@ export function Frame({
     <Cache>
       <main className="mv9 visits10">
         <div className="bar9">
-          <Link href="/">
+          <BrandHome>
             MOTOR<span>VERSE</span>
-          </Link>
+          </BrandHome>
           <Link href="/discover">Discover</Link>
           <Link href={account ? "/account" : "/login"}>
             {account ? "Account" : "Log in"}

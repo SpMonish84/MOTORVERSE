@@ -96,3 +96,7 @@ The supplied porsche-911.mp4 (936 ? 526, 7.44 s) and rossi-yamaha-victory.mp4 (1
 ### Phase 11E ? Private alignment
 
 With the current home manifest present, run `npm run images:home -- --align` in frontend to extract both video posters in local Chrome and extend the motorcycle background to the car's 2:1 aspect ratio. Discovery and Studio share that derivative. Keep the posters and aligned image private. Without private media the hero retains its text and controls over a neutral background.
+
+## Phase 11F
+
+The six user-supplied Engineering.zip photographs are private overrides. Extracted light-weight-materials and performance-electronics as lightweight-materials and electronics. Engine, aerodynamics, braking and suspension retain their stems. Public builds use credited alternatives.

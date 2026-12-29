@@ -27,7 +27,11 @@ import {
 import { Hero } from "./Hero";
 import { Split, Engineering, Studio, Racing } from "./Editorial";
 import { Featured, Comparison, Save, Detail } from "./Collection";
-import { Wordmark } from "@/components/brand/Wordmark";
+import {
+  BrandHome,
+  finishBrandNavigation,
+  restoreBrandEntry,
+} from "@/components/brand/Wordmark";
 import { useReveals } from "@/animations/useReveals";
 import { catalogue, type Machine, title } from "@/services/catalog";
 
@@ -51,6 +55,11 @@ function Home() {
   const router = useRouter();
   useLoadPrefs();
   useReveals();
+  useEffect(() => {
+    finishBrandNavigation();
+    window.addEventListener("popstate", restoreBrandEntry);
+    return () => window.removeEventListener("popstate", restoreBrandEntry);
+  }, []);
   const modal = useRef<HTMLDialogElement>(null),
     header = useRef<HTMLElement>(null);
   const [comparisonVersion, bump] = useState(0);
@@ -207,9 +216,7 @@ function Home() {
         Skip to content
       </a>
       <header ref={header}>
-        <a href="#home" aria-label="Motorverse home">
-          <Wordmark />
-        </a>
+        <BrandHome />
         <nav aria-label="Main">{links}</nav>
         <div className="tools">
           <button
@@ -291,7 +298,7 @@ function Home() {
         </section>
       </main>
       <footer>
-        <Wordmark />
+        <BrandHome />
         <div className="between">
           <strong>Two Wheels. Four Wheels. One Passion.</strong>
           <nav aria-label="Footer">{links}</nav>

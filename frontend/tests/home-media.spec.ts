@@ -26,11 +26,25 @@ test("two posters, six engineering figures and shared photography", async ({
   await expect(p.locator(".count")).toContainText("02/ 02");
   await p.getByLabel("Next slide").click();
   await expect(p.locator("h1")).toContainText("Beyond");
+  const keys = [
+    "engine",
+    "aerodynamics",
+    "braking",
+    "suspension",
+    "lightweight-materials",
+    "electronics",
+  ];
   const images = new Set();
   for (let i = 0; i < 6; i++) {
     await p.locator(".topic button").nth(i).click();
     await expect(p.locator(".plate small")).toContainText("0" + (i + 1));
     await expect(p.locator(".plate img")).toHaveCount(1);
+    if (homePreview[keys[i]])
+      expect(
+        decodeURIComponent(
+          (await p.locator(".plate img").getAttribute("src")) || "",
+        ),
+      ).toContain(homePreview[keys[i]]);
     images.add(
       await p.locator(".plate img").evaluate(async (e) => {
         const im = e as HTMLImageElement;
@@ -123,4 +137,49 @@ test("active slide plays its own muted clip or uses the public poster", async ({
       await expect(p.locator(".scene.current img")).toHaveCount(0);
     }
   }
+});
+test("featured Yamaha and brand navigation keep deliberate comparisons", async ({
+  page: p,
+}) => {
+  await p.goto("/?source=test");
+  const rail = p.locator(".ticket");
+  const bike = rail.filter({ hasText: /YZR-M1 2015/i });
+  await expect(bike).toHaveCount(1);
+  await expect(rail.nth(1)).toHaveText(/YZR-M1 2015/i);
+  await expect(rail.filter({ hasText: /Panigale V4/i })).toHaveCount(0);
+  await bike.getByText("Explore").click();
+  await expect(p.getByRole("dialog").getByText("Full details")).toHaveAttribute(
+    "href",
+    /yamaha-m1-2015/,
+  );
+  await p.keyboard.press("Escape");
+  await bike.getByText("Compare +").click();
+  await expect(p).toHaveURL(/#compare$/);
+  const id = await p.locator("#compare select").first().inputValue();
+  expect(id).toBeTruthy();
+  async function home() {
+    await p.locator("header .brandHome").click();
+    await expect(p).toHaveURL("/");
+    await expect(p.locator(".ticket").first()).toBeVisible();
+    await p
+      .locator(".scene.current img")
+      .evaluateAll((imgs) =>
+        Promise.all(imgs.map((i) => (i as HTMLImageElement).decode())),
+      );
+    await expect.poll(() => p.evaluate(() => scrollY)).toBe(0);
+  }
+  await home();
+  await p.goBack();
+  await expect(p).toHaveURL(/#compare$/);
+  await p.goForward();
+  await expect(p).toHaveURL("/");
+  await expect.poll(() => p.evaluate(() => scrollY)).toBe(0);
+  await expect(p.locator("#compare select").first()).toHaveValue(id);
+  await p.getByText("Four-vehicle studio", { exact: false }).click();
+  await expect(p).toHaveURL(/\/compare/);
+  await home();
+  await expect(p.locator("#compare select").first()).toHaveValue(id);
+  await p.goto("/motorcycles/ducati-panigale-v4");
+  await expect(p.locator("h1")).toContainText("Panigale V4");
+  await home();
 });

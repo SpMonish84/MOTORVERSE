@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 11F
+
+- Featured the 2015 Yamaha YZR-M1, integrated local engineering images, tightened homepage spacing and made brand links return to the hero without clearing comparisons.
+
 ## Phase 11E ? Media alignment
 
 - Used video frames for hero fallbacks, matched Discovery and Studio framing and aligned shared vehicle borders with supplied images.

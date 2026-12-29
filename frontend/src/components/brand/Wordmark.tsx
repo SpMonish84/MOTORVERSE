@@ -1,4 +1,52 @@
-﻿const glyphs = {
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+let returningHome = false;
+
+function topOfHome() {
+  if (location.pathname !== "/" || location.hash || location.search) return;
+  document
+    .querySelector<HTMLAnchorElement>("header .brandHome")
+    ?.focus({ preventScroll: true });
+  window.scrollTo({ left: 0, top: 0, behavior: "instant" });
+}
+
+// Only a brand navigation overrides restoration. Back and explicit hashes keep their targets.
+export function finishBrandNavigation() {
+  if (!returningHome) return;
+  returningHome = false;
+  history.replaceState({ ...history.state, brandHome: true }, "", "/");
+  topOfHome();
+  requestAnimationFrame(topOfHome);
+}
+
+export function restoreBrandEntry(event: PopStateEvent) {
+  if (event.state?.brandHome) requestAnimationFrame(topOfHome);
+}
+
+export function BrandHome({ children }: { children?: ReactNode }) {
+  return (
+    <Link
+      href="/"
+      className="brandHome"
+      aria-label="Motorverse home"
+      scroll={false}
+      onNavigate={(event) => {
+        returningHome = true;
+        if (location.pathname === "/") {
+          event.preventDefault();
+          if (location.hash || location.search)
+            history.pushState(null, "", "/");
+          finishBrandNavigation();
+        }
+      }}
+    >
+      {children ?? <Wordmark />}
+    </Link>
+  );
+}
+
+const glyphs = {
   M: "M0 14V0h4l4 7 4-7h4v14h-3V5l-5 8-5-8v9Z",
   O: "M3 0h10l3 3v8l-3 3H3l-3-3V3Zm1 3L3 4v6l1 1h8l1-1V4l-1-1Z",
   T: "M0 0h16v3H9.5v11h-3V3H0Z",

@@ -76,3 +76,7 @@ Chrome decoded the expected reference on each of 105 detail routes. The narrow F
 Six focused local media tests passed across runs, including the offscreen playback retest after the visibility threshold fix. Three public-mode checks and two isolated account and booking scenarios passed. Real hardware and browsers outside desktop Chrome were not tested. Keep the supplied sources and derivatives private pending identity and rights checks.
 
 Phase 11E aligned Discovery and Studio, retained paused video frames and fitted supplied photos to their native aspect ratios. Chrome checks passed at 390 and 1440 pixels, including pause, image dimensions and overflow. Three focused tests, lint, type checking and build passed. No catalogue regeneration.
+
+## Phase 11F
+
+The featured rail uses the 2015 Yamaha M1 record instead of the Ducati Panigale V4. Imported six local engineering images, reduced homepage spacing and unified brand links. Checked Chrome layouts at 390, 768 and 1440 px. Four targeted Playwright cases, lint, type checking and production build passed. No catalogue or database changes.

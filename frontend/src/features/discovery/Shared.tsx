@@ -10,7 +10,7 @@ import {
 } from "@tanstack/react-query";
 import { useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, Menu, X, Warehouse, Scale } from "lucide-react";
-import { Wordmark } from "@/components/brand/Wordmark";
+import { BrandHome, Wordmark } from "@/components/brand/Wordmark";
 import { useLoadPrefs, usePrefs, toggleId } from "@/stores/preferences";
 import { type Machine, title } from "@/services/catalog";
 import { href, label, selection, price } from "@/services/discovery";
@@ -344,9 +344,7 @@ function Frame({ children }: { children: ReactNode }) {
         Skip to catalogue
       </a>
       <header className="solid">
-        <Link aria-label="Motorverse home" href="/">
-          <Wordmark />
-        </Link>
+        <BrandHome />
         <nav aria-label="Catalogue">{links}</nav>
         <div className="tools">
           <button
@@ -414,7 +412,7 @@ function Frame({ children }: { children: ReactNode }) {
         <Link href="/compare">Compare</Link>
         <Link href="/brands/yamaha">Yamaha</Link>
         <nav aria-label="More">{links}</nav>
-        <Link href="/">MOTORVERSE · Home</Link>
+        <BrandHome>MOTORVERSE · Home</BrandHome>
       </footer>
       {path !== "/compare" && <Tray />}
     </div>
