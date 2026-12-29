@@ -539,7 +539,7 @@ dialog p:not(.eyebrow) {
 }
 .studio .studioFrame {
   position: relative;
-  aspect-ratio: 1.36;
+  aspect-ratio: 16/9;
 }
 .studioFrame,
 .plate,
@@ -556,10 +556,18 @@ dialog p:not(.eyebrow) {
   object-position: center;
 }
 .scene video {
+  opacity: 0;
+  transition: opacity 0.35s ease;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+.hero .scene:has(video.isPlaying) img {
+  opacity: 0;
+}
+.scene video.isPlaying {
+  opacity: 1;
 }
 .hero .scene img,
 .hero .scene video {
@@ -1042,7 +1050,7 @@ span.vehiclePhoto-thumb {
   margin-right: 10px;
 }
 .vehiclePhoto-card {
-  aspect-ratio: 1.63;
+  aspect-ratio: 16/9;
 }
 .vehiclePhoto-feature {
   height: clamp(120px, 14vw, 200px);

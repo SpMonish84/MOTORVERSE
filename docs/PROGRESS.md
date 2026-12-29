@@ -66,3 +66,11 @@ Reproduced browser restoration to Compare at scroll offset 4,126 on a hash-free 
 Two five-second slides use photographic posters pending genuine footage. Discovery and Studio share the Hellcat and an R1 display fallback pending a verified post-2021 Rossi riding photo. Six illustrated engineering topics and manual comparison slots are live in the local build. Ordinary selections stay in memory. Explicit comparison links retain their IDs.
 
 Checked all 105 detail routes in Chrome. The 88 supplied images and four credited alternatives decoded. Thirteen records still need an accurate reference. See the private Phase 11D review folder for replacement priorities. Lint, TypeScript, production build and 12 focused Playwright cases passed, including retries after updating obsolete expectations. Playback lifecycle and failure were tested with mocked browser methods only. No deployment.
+
+## 29 December 2026 · Final local media verification
+
+Imported all 105 new sources and four homepage files against the existing seeded API. Removed 88 obsolete masters after checking their hashes and both current manifests. The private import and public fallback production builds succeeded. No schema, account or catalogue data changes were needed.
+
+Chrome decoded the expected reference on each of 105 detail routes. The narrow Fireblade history row now wraps. At 360, 768 and 1440 pixels the two muted videos played, the split and Studio references matched, and observed homepage layout shift stayed below 0.002. All six engineering topics retained credited imagery.
+
+Six focused local media tests passed across runs, including the offscreen playback retest after the visibility threshold fix. Three public-mode checks and two isolated account and booking scenarios passed. Real hardware and browsers outside desktop Chrome were not tested. Keep the supplied sources and derivatives private pending identity and rights checks.

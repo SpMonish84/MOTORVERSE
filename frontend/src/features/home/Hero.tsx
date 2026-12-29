@@ -5,6 +5,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { media } from "./media";
+const slideMs = 5000;
 const slides = [
   [
     "porsche-911",
@@ -36,6 +37,7 @@ function Clip({
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const [failed, fail] = useState(false);
+  const [playing, setPlaying] = useState(false);
   useEffect(() => {
     const el = video.current;
     if (!el || stopped) return;
@@ -54,6 +56,15 @@ function Clip({
       muted
       playsInline
       preload="none"
+      className={playing ? "isPlaying" : ""}
+      onPlaying={() => setPlaying(true)}
+      onLoadedMetadata={({ currentTarget: clip }) => {
+        // Fit shorter clips to one slide without looping the action.
+        clip.playbackRate = Math.min(
+          1,
+          Math.max(0.75, (clip.duration * 1000) / slideMs),
+        );
+      }}
       poster={poster}
       src={src}
       aria-hidden
@@ -73,9 +84,9 @@ export function Hero({ browse }: { browse: (kind: string) => void }) {
   const { low, ready } = usePrefs();
   const [reduced, reduce] = useState(true);
   const stopped = !ready || low || paused || hidden || away || hover;
-  const clock = useRef({ index: 0, left: 5000 });
+  const clock = useRef({ index: 0, left: slideMs });
   useEffect(() => {
-    if (clock.current.index !== index) clock.current = { index, left: 5000 };
+    if (clock.current.index !== index) clock.current = { index, left: slideMs };
     if (stopped) return;
     const start = performance.now();
     const timer = setTimeout(() => setIndex((i) => 1 - i), clock.current.left);
@@ -96,8 +107,10 @@ export function Hero({ browse }: { browse: (kind: string) => void }) {
     const visibility = () => setHidden(document.hidden);
     motion();
     visibility();
-    const observer = new IntersectionObserver(([entry]) =>
-      setAway(!entry.isIntersecting),
+    // A narrow strip behind the fixed navigation still intersects the viewport.
+    const observer = new IntersectionObserver(
+      ([entry]) => setAway(entry.intersectionRatio < 0.2),
+      { threshold: 0.2 },
     );
     observer.observe(root.current!);
     mq.addEventListener("change", motion);

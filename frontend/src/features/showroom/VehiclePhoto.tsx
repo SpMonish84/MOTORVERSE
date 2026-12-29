@@ -52,7 +52,7 @@ export function VehiclePhoto({
         alt={view === "thumb" ? "" : first.alt}
         sizes={widths[view]}
         style={{
-          objectFit: "scale-down",
+          objectFit: first.preview?.fit ?? "scale-down",
           objectPosition: first.preview?.position ?? "center",
         }}
         onError={() => set((prev) => [...prev, first.src])}

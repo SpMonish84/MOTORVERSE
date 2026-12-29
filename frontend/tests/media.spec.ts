@@ -25,6 +25,7 @@ for (const width of [1440, 390])
       "/motorsport/legends/valentino-rossi",
       "/cars/porsche-911-gt3-rs",
       "/motorcycles/ducati-panigale-v4",
+      "/motorcycles/honda-cbr1000rr-r-fireblade",
       "/compare?ids=" + ids.join(","),
       "/book/porsche-911-gt3-rs",
     ]) {
@@ -56,7 +57,13 @@ for (const width of [1440, 390])
             first.evaluate((e) => (e as HTMLImageElement).naturalWidth),
           )
           .toBeGreaterThan(0);
-        await expect(first).toHaveCSS("object-fit", "scale-down");
+        const supplied = (await first.getAttribute("src"))?.includes(
+          "vehicle-preview",
+        );
+        await expect(first).toHaveCSS(
+          "object-fit",
+          supplied ? "contain" : "scale-down",
+        );
       }
       expect
         .soft(

@@ -63,7 +63,7 @@ export function Gallery({ items, low }: { items: Photo[]; low: boolean }) {
           style={
             current.preview
               ? {
-                  objectFit: "scale-down",
+                  objectFit: current.preview.fit,
                   objectPosition: current.preview.position,
                 }
               : undefined

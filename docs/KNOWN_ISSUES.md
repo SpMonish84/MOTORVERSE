@@ -23,7 +23,7 @@ No entry has full market and model-year verification. Missing values restrict av
 
 ## Vehicle showrooms · 2026-12-23
 
-Model-specific imagery covers three vehicles. No authenticated engine recordings, videos or factory paint images are enabled. Lower-seat suggestions currently check the S 1000 RR reference. Some road-eligible vehicles, including the 911 GT3 RS, have no compatible public alternative. Source coverage remains partial and calculator inputs are user estimates. Automated checks do not establish physical fit, field performance or full assistive-technology conformance.
+Public imagery remains limited to credited assets. Private previews include 105 vehicle photographs and two homepage clips. No authenticated engine recordings or factory paint images are enabled. Lower-seat suggestions currently check the S 1000 RR reference. Some road-eligible vehicles, including the 911 GT3 RS, have no compatible public alternative. Source coverage remains partial and calculator inputs are user estimates. Automated checks do not establish physical fit, field performance or full assistive-technology conformance.
 
 ## Yamaha archive and studio · 2026-12-24
 
@@ -32,3 +32,7 @@ The timeline is selective. 55 vehicles lack technical sheets and no sheet is com
 ## MOTORVERSE Studio · 2026-12-24
 
 Branded models remain unapproved. No vehicle GLB, detailed GT interior, official paint matching or manufacturer pricing is included. The static drawing communicates a subset of visible changes. A build uses one renderer and an original/custom toggle. Changing concept or graphics quality recreates the scene. Physical iPhone and Android performance is unverified. The test runner reports Three.js CommonJS and Clock deprecation messages. Local garage storage is device-specific.
+
+## 29 December 2026 ? Local media
+
+The supplied car discovery image appears to show a Challenger coupe despite its Charger filename. The motorcycle photo appears to show a Yamaha MotoGP machine. Neither the R1 designation nor the race or victory context of the Rossi clip has been authenticated. Keep generic category labels and verify identity and permissions before publishing. No local engineering replacements were supplied.

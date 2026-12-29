@@ -1,10 +1,10 @@
-﻿import fs from "node:fs/promises";
+import fs from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { createHash } from "node:crypto";
 const directories = {
   videos: ["porsche-911", "rossi-yamaha-victory"],
-  discovery: ["dodge-challenger", "rossi-yamaha-r1"],
+  discovery: ["dodge-charger", "dodge-challenger", "rossi-yamaha-r1"],
   engineering: [
     "engine",
     "aerodynamics",

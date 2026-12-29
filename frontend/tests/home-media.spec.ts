@@ -1,3 +1,4 @@
+import { homePreview } from "./preview";
 import { test, expect } from "@playwright/test";
 test("two posters, six engineering figures and shared photography", async ({
   page: p,
@@ -75,4 +76,44 @@ test("five second autoplay, pause and data saving", async ({ page: p }) => {
   await p.reload();
   await expect(p.locator(".scene")).toHaveCount(1);
   await expect(p.locator(".hero video")).toHaveCount(0);
+});
+test("active slide plays its own muted clip or uses the public poster", async ({
+  page: p,
+}) => {
+  await p.emulateMedia({ reducedMotion: "no-preference" });
+  await p.goto("/");
+  const clip = p.locator(".hero video");
+  for (const [i, stem] of ["porsche-911", "rossi-yamaha-victory"].entries()) {
+    await expect(p.locator(".count")).toContainText("0" + (i + 1) + "/ 02", {
+      timeout: 7000,
+    });
+    if (homePreview[stem]) {
+      await expect(clip).toHaveAttribute("src", homePreview[stem]);
+      await expect
+        .poll(() =>
+          clip.evaluate(
+            (v: HTMLVideoElement) =>
+              v.muted &&
+              v.playsInline &&
+              !v.paused &&
+              v.videoWidth > 0 &&
+              v.currentTime > 0.1,
+          ),
+        )
+        .toBe(true);
+      if (i === 1) {
+        await p
+          .locator("#discover")
+          .evaluate((e) => e.scrollIntoView({ behavior: "instant" }));
+        await expect
+          .poll(() => clip.evaluate((v: HTMLVideoElement) => v.paused))
+          .toBe(true);
+      }
+    } else {
+      await expect(clip).toHaveCount(0);
+      await p
+        .locator(".scene.current img")
+        .evaluate((e: HTMLImageElement) => e.decode());
+    }
+  }
 });

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 ? Local media integration
+
+- Matched 105 replacement photographs by slug and scoped previous review holds to source digests. Preserved provisional local references and credited public alternatives.
+- Added Charger filename support, shared discovery images, 16:9 framing, muted clip transitions and checks for playback, offscreen pause and poster fallback.
+- Kept long model names beside recent-history thumbnails within the mobile viewport.
+
 ## 2026-12-24 · Vehicle imagery
 
 - Added local image validation, a searchable review sheet and responsive previews across discovery, galleries, Yamaha collections, comparison, garage, booking and vehicle administration.

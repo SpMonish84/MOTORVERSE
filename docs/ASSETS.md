@@ -86,5 +86,9 @@ The Porsche and the [2015 Assen photograph by Box Repsol](../frontend/public/ima
 From `frontend`, run `npm run images:home`, then restart development or rebuild. Originals stay in the ignored `vehicle-images/homepage/` tree. The script writes only to ignored `frontend/public/vehicle-preview/`. Keep preview servers on loopback and use a clean checkout for public builds.
 
 - `videos/` accepts `porsche-911` and `rossi-yamaha-victory` in MP4 or WebM. Supply genuine 4–5 second driving and Yamaha YZR-M1 victory clips respectively. Prefer GT3 RS and Assen 2017. Verify duration, identity and rights before staging.
-- `discovery/` accepts `dodge-challenger` and `rossi-yamaha-r1`. For the latter, verify an editorial photograph after 2021 showing Rossi riding an R1, preferably Portimão 2024.
+- `discovery/` prefers `dodge-charger` and accepts `dodge-challenger` as a legacy fallback alongside `rossi-yamaha-r1`. For the latter, verify an editorial photograph after 2021 showing Rossi riding an R1, preferably Portimão 2024.
 - `engineering/` accepts `engine`, `aerodynamics`, `braking`, `suspension`, `lightweight-materials` and `electronics`. Image formats include WebP, JPEG, PNG and AVIF. File stems select overrides, without granting permission to publish them.
+
+### 29 December 2026 ? Local homepage register
+
+The supplied porsche-911.mp4 (936 ? 526, 7.44 s) and rossi-yamaha-victory.mp4 (1280 ? 720, 3.81 s) occupy five-second slots. The shorter clip plays at approximately 0.76?. Discovery and Studio share dodge-charger.jpg and rossi-yamaha-r1.jpg. All four sources and their derivatives remain private and pending rights review. The engineering directory contained no overrides. Engine, wing, brakes, coilover, carbon and ECU references use the credited assets above. Public builds continue to use the still posters and credited discovery images.

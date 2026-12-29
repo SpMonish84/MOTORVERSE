@@ -227,7 +227,9 @@ function Shelf({ garage = false }: { garage?: boolean }) {
             {v ? (
               <Link href={href(v)} prefetch={false}>
                 <VehiclePhoto slug={v.slug} />
-                <ModelName text={title(v)} />
+                <span>
+                  <ModelName text={title(v)} />
+                </span>
               </Link>
             ) : (
               <span>Unavailable machine</span>

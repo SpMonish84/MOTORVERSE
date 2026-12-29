@@ -94,7 +94,9 @@ async function walk(dir) {
         ? notes[slug]
         : null;
     info.reason =
-      holds[digest] || note?.review || (!v ? "Unmatched filename" : "");
+      holds[digest] ||
+      (note?.digest === digest && note.review) ||
+      (!v ? "Unmatched filename" : "");
     try {
       const image = sharp(data, {
         failOn: "warning",
