@@ -48,6 +48,16 @@ const keys = {
   low: "mv-low",
   list: "mv-list",
 };
+function restoreComparison(owner: string | null) {
+  try {
+    const item = JSON.parse(sessionStorage.getItem(keys.selected) || "null");
+    if (item?.owner === owner)
+      return [...new Set(identifiers.parse(item.ids))].slice(0, 4);
+  } catch {
+    /* URL selections still work when storage is disabled. */
+  }
+  return [];
+}
 export const usePrefs = create<State>((set) => ({
   ...schema.parse({}),
   account: null,
@@ -73,6 +83,19 @@ export const usePrefs = create<State>((set) => ({
         });
       });
       return;
+    }
+    if (patch.selected) {
+      try {
+        sessionStorage.setItem(
+          keys.selected,
+          JSON.stringify({
+            owner: prev.account?.id ?? null,
+            ids: patch.selected,
+          }),
+        );
+      } catch {
+        set({ temporary: true });
+      }
     }
     if (prev.account) {
       set(patch);
@@ -121,7 +144,9 @@ export function useLoadPrefs() {
           ),
         );
         values.recent = [...new Set(values.recent)].slice(0, 10);
-        values.selected = usePrefs.getState().selected;
+        values.selected = usePrefs.getState().ready
+          ? usePrefs.getState().selected
+          : restoreComparison(null);
         localStorage.getItem(keys.low);
         usePrefs.setState({
           ...values,
@@ -188,7 +213,13 @@ export function refresh() {
         ...(account
           ? {
               saved: account.vehicles.map((v) => v.id),
-              ...(!old ? { recent: [], selected: [], searches: [] } : {}),
+              ...(!old
+                ? {
+                    recent: [],
+                    selected: restoreComparison(account.id),
+                    searches: [],
+                  }
+                : {}),
             }
           : {}),
       });

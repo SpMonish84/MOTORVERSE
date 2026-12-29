@@ -88,3 +88,7 @@ Added separate catalogues, shareable filters, keyboard search, list and grid vie
 ## Vehicle showrooms · 2026-12-23
 
 Upgraded the two vehicle routes to server-validated showrooms. Added the sitemap, source-specific technical sheets, engineering diagrams, gallery controls, Performance Lab, rider measurements, parking comparison and an INR ownership calculator. Moved mobile catalogue imagery earlier in rendering. Shortened database session lifetimes for read operations.
+
+## 2026-12-29 - Catalogue reference sheets
+
+Added 54 local evidence groups and a 105-row catalogue audit. Detail and comparison views identify reference variants, separate qualified claims from numeric values and restore selections in the current tab. No database or media migration.

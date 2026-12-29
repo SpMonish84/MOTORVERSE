@@ -1,0 +1,870 @@
+{
+  "rimac-nevera": {
+    "title": "Nevera · Engineering - Rimac Automobili",
+    "source": "https://www.rimac-automobili.com/nevera/engineering/",
+    "variant": "Nevera",
+    "market": "Global",
+    "year": null,
+    "published": null,
+    "fields": {
+      "battery_kwh": 120,
+      "cooling": "Liquid (battery)",
+      "torque_nm": 2340,
+      "motor_configuration": "Individual wheel drive",
+      "frame": "Carbon fibre monocoque"
+    },
+    "conflict": null
+  },
+  "lotus-evija": {
+    "title": "Evija · Models | Lotus Press | Evija",
+    "source": "https://www.lotuscars.com/en/press/models/evija?channel=app",
+    "variant": "Evija",
+    "market": "Global",
+    "year": null,
+    "published": null,
+    "fields": {
+      "battery_kwh": 91,
+      "output_claim": "Over 2,000 PS",
+      "sprint_claim": "0–100 km/h under 3 s",
+      "limited_kmh": 350,
+      "length_mm": 4459,
+      "width_mm": 2000,
+      "height_mm": 1122,
+      "charging": "10–80% in under 7.5 h at 11 kW"
+    },
+    "conflict": null
+  },
+  "pagani-utopia": {
+    "title": "Utopia · Pagani Utopia_Dati tecnici_ENG",
+    "source": "https://www.pagani.com/app/uploads/2022/09/Pagani-Utopia_Dati-tecnici_ENG-2.pdf#page=1",
+    "variant": "Utopia",
+    "market": "Global",
+    "year": null,
+    "published": null,
+    "fields": {
+      "dry_kg": 1280,
+      "power_kw": 635,
+      "power_rpm": 6000,
+      "gears": 7,
+      "transmission": "Manual or automated manual",
+      "front_disc_mm": 410,
+      "rear_disc_mm": 390,
+      "front_brakes": "Carbon ceramic, six pistons",
+      "rear_brakes": "Carbon ceramic, four pistons"
+    },
+    "conflict": null
+  },
+  "bugatti-chiron": {
+    "title": "Chiron · Manufacturer release",
+    "source": "https://newsroom.bugatti.com/en/press-releases/geneva-international-motor-show-2016",
+    "variant": "Chiron · Geneva 2016",
+    "market": "Global",
+    "year": null,
+    "published": null,
+    "fields": {
+      "torque_nm": 1600,
+      "torque_band": "2,000–6,000 rpm",
+      "output_claim": "1,500 HP (launch release)"
+    },
+    "conflict": null
+  },
+  "mercedes-amg-one": {
+    "title": "ONE · Mercedes-AMG ONE",
+    "source": "https://www.mercedes-amg.com/en/amg-one?pubDate=20250717",
+    "variant": "ONE",
+    "market": "Global",
+    "year": null,
+    "published": null,
+    "fields": {
+      "power_kw": 782,
+      "output_basis": "Hybrid system",
+      "zero_100_s": 2.9,
+      "limited_kmh": 352,
+      "gears": 7,
+      "transmission": "Automated manual",
+      "max_rpm": 11000
+    },
+    "conflict": null
+  },
+  "mercedes-amg-gt": {
+    "title": "GT 63 S E Performance Coupé · Mercedes-AMG GT Coupé",
+    "source": "https://www.mercedes-amg.com/en/gt-coupe",
+    "variant": "GT 63 S E Performance Coupé",
+    "market": "Global",
+    "year": null,
+    "published": null,
+    "fields": {
+      "power_kw": 600,
+      "output_basis": "Hybrid system",
+      "torque_nm": 1420,
+      "motor_configuration": "Rear axle, 150 kW"
+    },
+    "conflict": null
+  },
+  "mclaren-750s": {
+    "title": "750S · McLaren 750S FAQs | Engine, Performance & Track Specs",
+    "source": "https://www.mclaren.com/cars/gl_en/750s/750s-faqs",
+    "variant": "750S",
+    "market": "Global",
+    "year": null,
+    "published": null,
+    "fields": {
+      "engine_configuration": "4.0 L V8",
+      "aspiration": "Twin turbo",
+      "cylinders": 8,
+      "power_bhp": 740,
+      "torque_nm": 800
+    },
+    "conflict": null
+  },
+  "koenigsegg-jesko": {
+    "title": "Jesko Attack technical specifications",
+    "source": "https://www.koenigsegg.com/technical-specifications-jesko-attack",
+    "variant": "Jesko Attack",
+    "market": "Global",
+    "year": null,
+    "published": null,
+    "fields": {
+      "engine_configuration": "5.0 L V8",
+      "cylinders": 8,
+      "aspiration": "Twin turbo",
+      "output_claim": "1,600 hp on E85",
+      "torque_nm": 1500,
+      "torque_rpm": 5100,
+      "gears": 9,
+      "length_mm": 4626,
+      "aerodynamics": "700 kg downforce at 250 km/h"
+    },
+    "conflict": null
+  },
+  "bmw-m5": {
+    "title": "M5 · 2024 introduction · The all-new BMW M5.",
+    "source": "https://www.press.bmwgroup.com/global/article/detail/T0443252EN/the-all-new-bmw-m5",
+    "variant": "M5 · 2024 introduction",
+    "market": "Global",
+    "year": null,
+    "published": null,
+    "fields": {
+      "power_kw": 535,
+      "torque_nm": 1000,
+      "output_basis": "Hybrid system",
+      "engine_configuration": "V8",
+      "cylinders": 8,
+      "zero_100_s": 3.5
+    },
+    "conflict": null
+  },
+  "bentley-continental-gt": {
+    "title": "Continental GT · fourth generation · Press Information",
+    "source": "https://www.bentleymedia.com/attachment/6e539dad-7fcc-4edd-9f98-e687bcacf074#page=1",
+    "variant": "Continental GT · fourth generation",
+    "market": "Global",
+    "year": null,
+    "published": null,
+    "fields": {
+      "power_ps": 680,
+      "torque_nm": 930,
+      "output_basis": "High Performance Hybrid"
+    },
+    "conflict": null
+  },
+  "toyota-gr-supra": {
+    "title": "GR Supra · Take a Victory Lap in the 2025 Toyota GR Supra - Toyota USA Newsroom",
+    "source": "https://pressroom.toyota.com/take-a-victory-lap-in-the-2025-toyota-gr-supra/",
+    "variant": "GR Supra",
+    "market": "USA",
+    "year": 2025,
+    "published": null,
+    "fields": {
+      "engine_configuration": "Inline six",
+      "cylinders": 6,
+      "aspiration": "Turbocharged",
+      "output_claim": "Up to 382 hp",
+      "front_suspension": "Double joint MacPherson",
+      "rear_suspension": "Independent multi-link"
+    },
+    "conflict": null
+  },
+  "nissan-gt-r-nismo": {
+    "title": "GT-R NISMO · Manufacturer release",
+    "source": "https://global.nissannews.com/en/releases/160527-02-e",
+    "variant": "GT-R NISMO",
+    "market": "Global",
+    "year": 2017,
+    "published": null,
+    "fields": {
+      "power_kw": 441,
+      "power_ps": 600,
+      "engine_configuration": "3.8 L V6",
+      "cylinders": 6,
+      "aspiration": "Twin turbo"
+    },
+    "conflict": null
+  },
+  "porsche-911-turbo-s": {
+    "title": "911 Turbo S · Manufacturer release",
+    "source": "https://newsroom.porsche.com/en/2020/products/porsche-new-911-turbo-s-coupe-cabriolet-top-of-the-range-premiere-20110.html",
+    "variant": "911 Turbo S · 2020 introduction",
+    "market": "Global",
+    "year": null,
+    "published": null,
+    "fields": {
+      "power_kw": 478,
+      "power_ps": 650,
+      "displacement_cc": 3745,
+      "engine_configuration": "Boxer",
+      "aspiration": "Twin VTG turbo",
+      "gears": 8,
+      "zero_100_s": 2.7,
+      "top_kmh": 330
+    },
+    "conflict": null
+  },
+  "porsche-taycan-turbo-gt": {
+    "title": "Taycan Turbo GT · Manufacturer release",
+    "source": "https://newsroom.porsche.com/de/2024/produkte/porsche-der-neue-taycan-turbo-gt-35472.html",
+    "variant": "Taycan Turbo GT · 2024 introduction",
+    "market": "Germany",
+    "year": null,
+    "published": null,
+    "fields": {
+      "power_kw": 580,
+      "output_basis": "Standard output",
+      "launch_control": "Up to 760 kW overboost, 815 kW peak for 2 s",
+      "consumption": "20.5–21.2 kWh/100 km WLTP"
+    },
+    "conflict": null
+  },
+  "ktm-1390-super-duke-r": {
+    "title": "KTM Ireland 2024 technical specifications",
+    "source": "https://www.ktm.com/en-ie/models/naked-bike/2024-ktm-1390-superduker/technical-specifications.html",
+    "variant": "1390 Super Duke R",
+    "market": "Ireland",
+    "year": 2024,
+    "published": null,
+    "fields": {
+      "engine_configuration": "75° V-twin",
+      "displacement_cc": 1350,
+      "cylinders": 2,
+      "gears": 6,
+      "wet_no_fuel_kg": 200.5
+    },
+    "conflict": null
+  },
+  "kawasaki-ninja-h2r": {
+    "title": "Kawasaki Europe 2024 full line brochure",
+    "source": "https://www.kawasaki.eu/content/dam/europe/master/pdf-files/brochures/Kawasaki_Brochure_FullLine_2024.pdf#page=7",
+    "variant": "Ninja H2R",
+    "market": "Europe",
+    "year": 2024,
+    "published": null,
+    "fields": {
+      "tank_l": 17,
+      "length_mm": 2070,
+      "width_mm": 850,
+      "height_mm": 1160,
+      "seat_height_mm": 830,
+      "kerb_kg": 216,
+      "front_disc_mm": 330,
+      "rear_disc_mm": 250,
+      "front_brakes": "Dual Brembo Stylema, four pistons",
+      "rear_brakes": "Brembo, two pistons",
+      "front_suspension": "43 mm inverted fork",
+      "power_kw": 228,
+      "power_rpm": 14000,
+      "output_basis": "Without RAM air (240 kW with RAM air)",
+      "torque_nm": 165,
+      "torque_rpm": 12500,
+      "displacement_cc": 998
+    },
+    "conflict": null
+  },
+  "kawasaki-ninja-zx-10r": {
+    "title": "Ninja ZX-10R · Ninja ZX-10R | Kawasaki",
+    "source": "https://www.kawasaki.eu/en/EICMA/Ninja_ZX-10R.html",
+    "variant": "Ninja ZX-10R",
+    "market": "Europe",
+    "year": null,
+    "published": null,
+    "fields": {
+      "displacement_cc": 998,
+      "cylinders": 4,
+      "power_kw": 144,
+      "power_rpm": 13000,
+      "output_basis": "Without RAM air (151.2 kW with RAM air)",
+      "torque_nm": 110,
+      "torque_rpm": 11400
+    },
+    "conflict": null
+  },
+  "suzuki-hayabusa": {
+    "title": "Hayabusa · Suzuki Hayabusa Price, Mileage, Images, Colours, and Features",
+    "source": "https://www.suzukimotorcycle.co.in/product-details/hayabusa",
+    "variant": "Hayabusa",
+    "market": "India",
+    "year": null,
+    "published": null,
+    "fields": {
+      "displacement_cc": 1340,
+      "bore_mm": 81,
+      "stroke_mm": 65,
+      "compression_ratio": 12.5,
+      "gears": 6,
+      "length_mm": 2180,
+      "width_mm": 735,
+      "height_mm": 1165,
+      "wheelbase_mm": 1480,
+      "clearance_mm": 125,
+      "seat_height_mm": 800,
+      "launch_control": "4,000 / 6,000 / 8,000 rpm"
+    },
+    "conflict": "266 kg technical table vs 264 kg FAQ. Mass withheld."
+  },
+  "royal-enfield-continental-gt-650": {
+    "title": "Continental GT 650 · Royal Enfield Continental GT 650 Bike Price & Colours",
+    "source": "https://www.royalenfield.com/in/en/motorcycles/continental-gt/",
+    "variant": "Continental GT 650",
+    "market": "India",
+    "year": null,
+    "published": null,
+    "fields": {
+      "engine_configuration": "Parallel twin",
+      "cylinders": 2,
+      "displacement_cc": 648,
+      "power_kw": 34.9,
+      "power_ps": 47.4,
+      "gears": 6,
+      "kerb_kg": 214,
+      "front_disc_mm": 320,
+      "rear_disc_mm": 240
+    },
+    "conflict": "Conflicting torque and peak speeds in product copy and press note."
+  },
+  "ducati-multistrada-v4": {
+    "title": "Multistrada V4 · New Ducati Multistrada V4 - Stretch Your Limits",
+    "source": "https://www.ducati.com/ww/en/bikes/multistrada/multistrada-v4?tab=Spec",
+    "variant": "Multistrada V4",
+    "market": "Global",
+    "year": null,
+    "published": null,
+    "fields": {
+      "engine_configuration": "V4 Granturismo",
+      "cylinders": 4,
+      "displacement_cc": 1158,
+      "power_kw": 125,
+      "power_rpm": 10750,
+      "torque_nm": 124,
+      "torque_rpm": 9000
+    },
+    "conflict": null
+  },
+  "harley-davidson-fat-boy": {
+    "title": "Fat Boy · 2025 Fat Boy Motorcycle | Harley-Davidson USA",
+    "source": "https://members.staging.harley-davidson.com/us/en/motorcycles/2025/fat-boy.html",
+    "variant": "Fat Boy",
+    "market": "USA",
+    "year": 2025,
+    "published": null,
+    "fields": {
+      "engine_configuration": "Milwaukee-Eight 117 Custom V-twin",
+      "cylinders": 2,
+      "front_disc_mm": 300,
+      "rear_disc_mm": 292
+    },
+    "conflict": null
+  },
+  "honda-cbr1000rr-r-fireblade": {
+    "title": "CBR1000RR-R Fireblade · CBR FIREBLADE",
+    "source": "https://www.honda.co.uk/content/dam/local/uk/brochures/motorcycles/20YMBrochures/HUKMC2020RangeBrochureSupersports.pdf#page=4",
+    "variant": "CBR1000RR-R Fireblade",
+    "market": "UK",
+    "year": 2020,
+    "published": null,
+    "fields": {
+      "engine_configuration": "Inline four",
+      "cylinders": 4,
+      "power_bhp": 214.6,
+      "power_rpm": 14500,
+      "torque_nm": 113,
+      "torque_rpm": 12500
+    },
+    "conflict": null
+  },
+  "yamaha-mt-10": {
+    "title": "MT-10 · Manufacturer release",
+    "source": "https://global.yamaha-motor.com/jp/news/2022/0722/mt-10.html",
+    "variant": "MT-10",
+    "market": "Japan",
+    "year": 2022,
+    "published": "2022-07-22",
+    "fields": {
+      "electronics": "IMU",
+      "release_date": "2022-10-26"
+    },
+    "conflict": null
+  },
+  "yamaha-yzf-r1": {
+    "title": "YZF-R1 · Manufacturer release",
+    "source": "https://global.yamaha-motor.com/jp/news/2020/0528/yzf-r1.html",
+    "variant": "YZF-R1 · Japan launch",
+    "market": "Japan",
+    "year": null,
+    "published": "2020-05-28",
+    "fields": {
+      "displacement_cc": 997,
+      "engine_configuration": "Crossplane inline four DOHC",
+      "cylinders": 4,
+      "cooling": "Liquid",
+      "length_mm": 2055,
+      "width_mm": 690,
+      "height_mm": 1165,
+      "electronics": "YCC-T, engine brake management and brake control"
+    },
+    "conflict": null
+  },
+  "ktm-rc16": {
+    "title": "RC16 · Red Bull KTM all-in for 2025 MotoGP™ glory - KTM Sportmotorcycle",
+    "source": "https://press.ktm.com/news-red-bull-ktm-all-in-for-2025-motogp-glory?id=212177&l=international&menueid=7311",
+    "variant": "RC16",
+    "market": "MotoGP",
+    "year": null,
+    "published": null,
+    "fields": {
+      "season": 2025,
+      "team": "Red Bull KTM Factory Racing",
+      "riders": "Brad Binder, Pedro Acosta"
+    },
+    "conflict": null
+  },
+  "ducati-desmosedici-gp": {
+    "title": "Desmosedici GP25 · Manufacturer release",
+    "source": "https://www.ducati.com/us/en/news/campioni-in-pista-the-2025-ducati-lenovo-team-launch-in-madonna-di-campiglio",
+    "variant": "Desmosedici GP25",
+    "market": "MotoGP",
+    "year": null,
+    "published": null,
+    "fields": {
+      "season": 2025,
+      "team": "Ducati Lenovo Team",
+      "riders": "Francesco Bagnaia, Marc Márquez"
+    },
+    "conflict": null
+  },
+  "honda-rc213v": {
+    "title": "Honda RC213V-S launch - race and road comparison",
+    "source": "https://global.honda/en/newsroom/news/2015/2150611eng-rc213v-s.html",
+    "variant": "RC213V · race column",
+    "market": "MotoGP",
+    "year": null,
+    "published": "2015-06-11",
+    "fields": {
+      "engine_configuration": "DOHC V4",
+      "cooling": "Liquid",
+      "cylinders": 4,
+      "output_claim": "Over 175 kW"
+    },
+    "conflict": null
+  },
+  "bmw-worldsbk-competition-motorcycle": {
+    "title": "Team context only · Manufacturer release",
+    "source": "https://www.worldsbk.com/en/news/2025/02/05/les-moteurs-chauffent-toutes-les-dates-de-lancement-des-equipes-du-worldsbk-confirmees-pour-2025/970795",
+    "variant": "Team context only",
+    "market": "WorldSBK",
+    "year": null,
+    "published": null,
+    "fields": {
+      "season": 2025,
+      "team": "ROKiT BMW Motorrad WorldSBK"
+    },
+    "conflict": null
+  },
+  "ducati-worldsbk-competition-motorcycle": {
+    "title": "Team context only · Manufacturer release",
+    "source": "https://www.worldsbk.com/en/news/2025/02/05/les-moteurs-chauffent-toutes-les-dates-de-lancement-des-equipes-du-worldsbk-confirmees-pour-2025/970795",
+    "variant": "Team context only",
+    "market": "WorldSBK",
+    "year": null,
+    "published": null,
+    "fields": {
+      "season": 2025,
+      "team": "Aruba.it Racing – Ducati"
+    },
+    "conflict": null
+  },
+  "demo-formula-1-racing-vehicle": {
+    "title": "FIA 2025 Formula 1 Technical Regulations",
+    "source": "https://www.fia.com/system/files/documents/fia_2025_formula_1_technical_regulations_-_issue_02_-_2025-02-26.pdf#page=1",
+    "variant": "Demo · class rules only",
+    "market": "Formula 1",
+    "year": null,
+    "published": null,
+    "fields": {},
+    "conflict": null
+  },
+  "demo-le-mans-hypercar": {
+    "title": "FIA 2026 Le Mans Hypercar Technical Regulations",
+    "source": "https://www.fia.com/system/files/documents/2026_lmh_technical_regs_2025.10.16_published_2025.10.17_clean_version_0.pdf#page=14",
+    "variant": "Demo · class rules only",
+    "market": "Le Mans Hypercar",
+    "year": null,
+    "published": null,
+    "fields": {},
+    "conflict": null
+  },
+  "yamaha-yzr-m1": {
+    "title": "YZR-M1 0WM1 · 2002 YZR-M1 (0WM1) - Communication Plaza | Yamaha Motor Co., Ltd.",
+    "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0wm1/",
+    "variant": "YZR-M1 0WM1",
+    "market": "MotoGP",
+    "year": null,
+    "published": null,
+    "fields": {
+      "gears": 6,
+      "cooling": "Liquid",
+      "engine_configuration": "DOHC inline four",
+      "cylinders": 4,
+      "output_claim": "Over 147 kW",
+      "season": 2002,
+      "riders": "Max Biaggi",
+      "results": "Two wins, second in championship",
+      "fuel_delivery": "Carburettor"
+    },
+    "conflict": null
+  },
+  "yamaha-m1-2002": {
+    "title": "YZR-M1 0WM1 · 2002 YZR-M1 (0WM1) - Communication Plaza | Yamaha Motor Co., Ltd.",
+    "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0wm1/",
+    "variant": "YZR-M1 0WM1",
+    "market": "MotoGP",
+    "year": null,
+    "published": null,
+    "fields": {
+      "gears": 6,
+      "cooling": "Liquid",
+      "engine_configuration": "DOHC inline four",
+      "cylinders": 4,
+      "output_claim": "Over 147 kW",
+      "season": 2002,
+      "riders": "Max Biaggi",
+      "results": "Two wins, second in championship",
+      "fuel_delivery": "Carburettor"
+    },
+    "conflict": null
+  },
+  "yamaha-r125-2023": {
+    "title": "YZF-R125 · YAMAHA Revs Your Heart",
+    "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2023/YZF-R125/Factsheets/2023-YZF-R125_en.pdf#page=4",
+    "variant": "YZF-R125",
+    "market": "Europe",
+    "year": 2023,
+    "published": null,
+    "fields": {
+      "displacement_cc": 125,
+      "cooling": "Liquid",
+      "power_kw": 11,
+      "power_rpm": 10000,
+      "torque_nm": 11.5,
+      "torque_rpm": 8000,
+      "gears": 6,
+      "front_travel_mm": 130,
+      "rear_disc_mm": 220
+    },
+    "conflict": null
+  },
+  "yamaha-r6-2003": {
+    "title": "YZF-R6 · Manufacturer release",
+    "source": "https://global.yamaha-motor.com/news/2002/0911/yzf-r6.html",
+    "variant": "YZF-R6",
+    "market": "Europe",
+    "year": 2003,
+    "published": "2002-09-11",
+    "fields": {
+      "fuel_delivery": "Injection",
+      "frame": "Cast",
+      "aspiration": "Ram air"
+    },
+    "conflict": null
+  },
+  "yamaha-r1-2007": {
+    "title": "YZF-R1 · Manufacturer release",
+    "source": "https://global.yamaha-motor.com/news/2006/1010/yzf-r1.html",
+    "variant": "YZF-R1",
+    "market": "Europe",
+    "year": 2007,
+    "published": "2006-10-10",
+    "fields": {
+      "cooling": "Liquid",
+      "cylinders": 4,
+      "frame": "Aluminium",
+      "electronics": "YCC-I variable intake"
+    },
+    "conflict": null
+  },
+  "yamaha-r1-gytr-2025": {
+    "title": "R1 GYTR · R1 GYTR | Supersport Motorcycle | 1000cc | 2025 | Yamaha Motor",
+    "source": "https://www.yamaha-motor.eu/gb/en/motorcycles/supersport/pdp/r1-gytr-2025/",
+    "variant": "R1 GYTR",
+    "market": "UK",
+    "year": 2025,
+    "published": null,
+    "fields": {
+      "aerodynamics": "Upper fairing winglets",
+      "availability": "GYTR PRO shops"
+    },
+    "conflict": null
+  },
+  "yamaha-r125-2019": {
+    "title": "YZF-R125 · 2019 European factsheet",
+    "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2019/YZF-R125/Factsheets/2019-YZF-R125_en.pdf#page=3",
+    "variant": "YZF-R125",
+    "market": "Europe",
+    "year": 2019,
+    "published": null,
+    "fields": {
+      "vva": "Variable valve actuation"
+    },
+    "conflict": null
+  },
+  "yamaha-r25-2019": {
+    "title": "Yamaha Motor · R25 2019",
+    "variant": "R25 2019",
+    "year": null,
+    "market": "Indonesia",
+    "source": "https://global.yamaha-motor.com/news/2018/1015/yzf-r3-r25.html",
+    "fields": {
+      "front_suspension": "Inverted fork",
+      "instrumentation": "Digital",
+      "aerodynamics": "Revised bodywork"
+    }
+  },
+  "yamaha-r3-2019": {
+    "title": "Yamaha Motor · R3 2019",
+    "variant": "R3 2019",
+    "year": null,
+    "market": "USA",
+    "source": "https://global.yamaha-motor.com/news/2018/1015/yzf-r3-r25.html",
+    "fields": {
+      "front_suspension": "Inverted fork",
+      "instrumentation": "Digital",
+      "aerodynamics": "Revised bodywork"
+    }
+  },
+  "yamaha-r3-2015": {
+    "title": "Yamaha Motor · First release 2015",
+    "variant": "First release",
+    "year": null,
+    "market": "Global",
+    "source": "https://global.yamaha-motor.com/news/2014/1017/yzf-r3.html",
+    "fields": {
+      "engine_configuration": "Inline twin",
+      "cooling": "Liquid",
+      "cylinders": 2
+    }
+  },
+  "yamaha-r1-2012": {
+    "title": "Yamaha Motor · R1 2012",
+    "variant": "R1 2012",
+    "year": null,
+    "market": "Japan",
+    "source": "https://global.yamaha-motor.com/jp/news/2011/1207/yzf-r1.html",
+    "fields": {
+      "traction_control": "Six levels plus off",
+      "modes": "STD / A / B",
+      "electronics": "YCC-T"
+    }
+  },
+  "yamaha-m1-2004": {
+    "title": "Yamaha Motor · M1 2004",
+    "variant": "M1 2004",
+    "year": null,
+    "market": "MotoGP",
+    "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0wp3/",
+    "fields": {
+      "season": 2004,
+      "displacement_cc": 990,
+      "engine_configuration": "DOHC inline four",
+      "gears": 6,
+      "cylinders": 4,
+      "cooling": "Liquid",
+      "fuel_delivery": "Injection",
+      "output_claim": "Over 176.5 kW"
+    }
+  },
+  "yamaha-m1-2008": {
+    "title": "Yamaha Motor · M1 2008",
+    "variant": "M1 2008",
+    "year": null,
+    "market": "MotoGP",
+    "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0ws5/",
+    "fields": {
+      "season": 2008,
+      "displacement_cc": 800,
+      "engine_configuration": "DOHC inline four",
+      "gears": 6,
+      "cylinders": 4,
+      "cooling": "Liquid",
+      "fuel_delivery": "Injection",
+      "output_claim": "Approximately 154.5 kW"
+    }
+  },
+  "yamaha-m1-2009": {
+    "title": "Yamaha Motor · M1 2009",
+    "variant": "M1 2009",
+    "year": null,
+    "market": "MotoGP",
+    "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0ws8/",
+    "fields": {
+      "season": 2009,
+      "displacement_cc": 800,
+      "engine_configuration": "DOHC inline four",
+      "gears": 6,
+      "cylinders": 4,
+      "cooling": "Liquid",
+      "fuel_delivery": "Injection",
+      "output_claim": "Over 149.1 kW"
+    }
+  },
+  "yamaha-m1-2013": {
+    "title": "Yamaha Motor · M1 2013",
+    "variant": "M1 2013",
+    "year": null,
+    "market": "MotoGP",
+    "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0wt5/",
+    "fields": {
+      "season": 2013,
+      "displacement_cc": 1000,
+      "engine_configuration": "DOHC inline four",
+      "gears": 6,
+      "cylinders": 4,
+      "cooling": "Liquid",
+      "fuel_delivery": "Injection",
+      "output_claim": "Over 176 kW"
+    }
+  },
+  "yamaha-m1-2015": {
+    "title": "Yamaha Motor · M1 2015",
+    "variant": "M1 2015",
+    "year": null,
+    "market": "MotoGP",
+    "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0wv0/",
+    "fields": {
+      "season": 2015,
+      "displacement_cc": 1000,
+      "engine_configuration": "DOHC inline four",
+      "gears": 6,
+      "cylinders": 4,
+      "cooling": "Liquid",
+      "fuel_delivery": "Injection",
+      "output_claim": "Over 176 kW"
+    }
+  },
+  "yamaha-m1-2021": {
+    "title": "Yamaha Motor · M1 2021",
+    "variant": "M1 2021",
+    "year": null,
+    "market": "MotoGP",
+    "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0wx1/",
+    "fields": {
+      "season": 2021,
+      "displacement_cc": 1000,
+      "engine_configuration": "DOHC inline four",
+      "gears": 6,
+      "cylinders": 4,
+      "cooling": "Liquid",
+      "fuel_delivery": "Injection",
+      "output_claim": "Over 176 kW"
+    }
+  },
+  "yamaha-m1-2026": {
+    "title": "Yamaha Motor · M1 2026",
+    "variant": "M1 2026",
+    "year": null,
+    "market": "MotoGP",
+    "source": "https://global.yamaha-motor.com/race/release/2026/003/",
+    "fields": {
+      "season": 2026,
+      "engine_configuration": "V4",
+      "cylinders": 4,
+      "team": "Monster Energy Yamaha MotoGP",
+      "riders": "Fabio Quartararo, Álex Rins"
+    }
+  },
+  "yamaha-r1-2002": {
+    "title": "YZF-R1 European model debut at Milan",
+    "source": "https://global.yamaha-motor.com/news/2001/0918/yzf-r1.html",
+    "variant": "YZF-R1",
+    "market": "Europe",
+    "year": 2002,
+    "published": "2001-09-18",
+    "fields": {
+      "displacement_cc": 998,
+      "cooling": "Liquid",
+      "cylinders": 4,
+      "fuel_delivery": "Injection",
+      "rear_disc_mm": 220
+    },
+    "conflict": null
+  },
+  "yamaha-r6-race-2022": {
+    "title": "R6 RACE · Yamaha Motor Europe factsheet",
+    "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2022/YZF600R6RCOMP/Factsheets/2022-YZF600R6RCOMP_en-GB.pdf#page=2",
+    "variant": "R6 RACE",
+    "market": "UK",
+    "year": 2022,
+    "published": null,
+    "fields": {
+      "displacement_cc": 599,
+      "engine_configuration": "Inline four",
+      "cylinders": 4,
+      "clutch": "Slipper",
+      "quickshifter": "QSS",
+      "frame": "Deltabox with magnesium subframe"
+    },
+    "conflict": null
+  },
+  "yamaha-r1-race-2025": {
+    "title": "R1 RACE · Yamaha Motor Europe factsheet",
+    "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/YZF1000R1COMP/Factsheets/2025-YZF1000R1COMP_uk-UA.pdf#page=1",
+    "variant": "R1 RACE",
+    "market": "Europe",
+    "year": 2025,
+    "published": null,
+    "fields": {
+      "aerodynamics": "Carbon fibre winglets",
+      "front_brakes": "Brembo master cylinder"
+    },
+    "conflict": null
+  },
+  "yamaha-r1-sp-2006": {
+    "title": "YZF-R1 SP · exhibition specification · YAMAHA PRESS INFORMATION - News releases | Yamaha Motor Co., Ltd.",
+    "source": "https://global.yamaha-motor.com/news/2005/1019/tms-07.html",
+    "variant": "YZF-R1 SP · exhibition specification",
+    "market": "Export",
+    "year": 2006,
+    "published": "2005-10-19",
+    "fields": {
+      "front_suspension": "Öhlins",
+      "rear_suspension": "Öhlins",
+      "clutch": "Slipper",
+      "length_mm": 2085,
+      "width_mm": 720,
+      "height_mm": 1105,
+      "cooling": "Liquid",
+      "cylinders": 4,
+      "displacement_cc": 998,
+      "wheels": "Marchesini forged aluminium wheels"
+    },
+    "conflict": null
+  },
+  "yamaha-r15-id-2014": {
+    "title": "Yamaha Motor · Indonesian R15 production",
+    "market": "Indonesia",
+    "year": null,
+    "variant": "YZF-R15",
+    "source": "https://global.yamaha-motor.com/news/2014/0416/yzf-r15.html",
+    "published": "2014-04-16",
+    "fields": {
+      "availability": "Launch planned for May 2014"
+    }
+  }
+}

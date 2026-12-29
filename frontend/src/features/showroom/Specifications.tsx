@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Sheet } from "./server";
-const groups: Record<string, string[]> = {
+export const groups: Record<string, string[]> = {
   "Engine and powertrain": [
     "engine_configuration",
     "displacement_cc",
@@ -12,6 +12,15 @@ const groups: Record<string, string[]> = {
   ],
   Performance: [
     "power_kw",
+    "power_ps",
+    "power_bhp",
+    "power_rpm",
+    "torque_rpm",
+    "torque_band",
+    "output_basis",
+    "output_claim",
+    "sprint_claim",
+    "limited_kmh",
     "torque_nm",
     "zero_100_s",
     "zero_200_s",
@@ -37,6 +46,9 @@ const groups: Record<string, string[]> = {
     "seats",
   ],
   "Fuel and energy": [
+    "consumption",
+    "charging",
+    "emissions",
     "battery_kwh",
     "charge_min",
     "range_km",
@@ -44,9 +56,14 @@ const groups: Record<string, string[]> = {
     "tank_l",
   ],
   "Chassis and frame": ["frame"],
-  Suspension: ["front_suspension", "rear_suspension"],
+  Suspension: [
+    "front_travel_mm",
+    "rear_travel_mm",
+    "front_suspension",
+    "rear_suspension",
+  ],
   Brakes: ["front_disc_mm", "rear_disc_mm", "front_brakes", "rear_brakes"],
-  "Wheels and tyres": ["tyres"],
+  "Wheels and tyres": ["tyres", "wheels"],
   "Technology and electronics": ["electronics"],
   "Safety and assistance": ["assistance"],
   Interior: ["interior"],
@@ -62,15 +79,25 @@ const groups: Record<string, string[]> = {
     "clutch",
     "connectivity",
     "modes",
-    "power_ps",
+    "launch_control",
+    "aerodynamics",
   ],
+  "Pricing and availability": ["availability", "launch_price", "msrp"],
+  "Model history": ["release_date", "production_years"],
+  Motorsport: ["season", "team", "riders", "results", "regulation_minimum_kg"],
 };
 const names: Record<string, string> = {
   zero_100_s: "0–100 km/h",
   zero_200_s: "0–200 km/h",
   top_kmh: "Top speed",
   din_kg: "DIN unladen mass",
-  kerb_kg: "Road ready · full tank",
+  kerb_kg: "Kerb mass",
+  limited_kmh: "Limited speed",
+  power_rpm: "Peak power speed",
+  torque_rpm: "Peak torque speed",
+  power_bhp: "Brake power",
+  power_ps: "Metric horsepower",
+  msrp: "MSRP",
   dry_kg: "Dry mass",
   wet_no_fuel_kg: "Wet mass without fuel",
   seat_height_mm: "Standard seat height",
@@ -80,6 +107,8 @@ const names: Record<string, string> = {
   rear_disc_mm: "Rear disc diameter",
   max_rpm: "Maximum engine speed",
   kerb_kw_per_t: "Power / kerb mass (kW/t)",
+  din_kw_per_t: "Power / DIN mass (kW/t)",
+  wet_no_fuel_kw_per_t: "Power / wet mass without fuel (kW/t)",
   dry_kw_per_t: "Power / dry mass (kW/t)",
   kerb_nm_per_t: "Torque / kerb mass (Nm/t)",
   specific_kw_per_litre: "Specific power (kW/L)",
@@ -108,17 +137,25 @@ export function display(key: string, value: string | number, imperial = false) {
   const unit = c
     ? c[imperial ? 2 : 0]
     : (
-        { ps: "PS", s: "s", rpm: "rpm", kwh: "kWh", min: "min" } as Record<
-          string,
-          string
-        >
+        {
+          bhp: "bhp",
+          ps: "PS",
+          s: "s",
+          rpm: "rpm",
+          kwh: "kWh",
+          min: "min",
+        } as Record<string, string>
       )[tag] || "";
   return (
     Number((imperial && c ? value * c[1] : value).toFixed(3)) + "\u00a0" + unit
   );
 }
 export function citation(s: Sheet) {
-  return s.market + " · " + (s.year ? "MY " + s.year : "Year unconfirmed");
+  return (
+    [s.variant, s.market].filter(Boolean).join(" / ") +
+    " · " +
+    (s.year ? "MY " + s.year : "Year unconfirmed")
+  );
 }
 export function Source({ s }: { s: Sheet }) {
   return (
@@ -127,8 +164,11 @@ export function Source({ s }: { s: Sheet }) {
         {s.title} ↗
       </a>{" "}
       <span>
-        {citation(s)} · Checked {s.checked}
+        {citation(s)} /{" "}
+        {s.status === "context" ? "Reference only" : "Partial evidence"}{" "}
+        {s.published && " / Published " + s.published} · Checked {s.checked}
       </span>
+      {s.conflict && <p>{s.conflict}</p>}
     </div>
   );
 }
@@ -137,6 +177,7 @@ type Props = {
   imperial: boolean;
   toggle: () => void;
   bike: boolean;
+  competition?: boolean;
 };
 function Units({ imperial, toggle }: Pick<Props, "imperial" | "toggle">) {
   return (
@@ -145,12 +186,81 @@ function Units({ imperial, toggle }: Pick<Props, "imperial" | "toggle">) {
     </button>
   );
 }
-export function Specs({ sheets, bike, ...units }: Props) {
+export function Specs({ sheets, bike, competition, ...units }: Props) {
   const [search, set] = useState(""),
     [open, expand] = useState<string[]>(["Performance"]);
   const panels = Object.entries(groups)
     .map(([name, keys]) => {
+      const electric = sheets.some(
+        (s) =>
+          ["Nevera", "Evija"].includes(s.variant ?? "") ||
+          s.variant?.startsWith("Taycan"),
+      );
+      const race =
+        competition ||
+        sheets.some((s) =>
+          ["MotoGP", "WorldSBK", "Formula 1", "Le Mans Hypercar"].includes(
+            s.market,
+          ),
+        );
       const items = keys
+        .filter((k) => {
+          if (sheets.some((s) => s.fields[k] != null)) return true;
+          if (name === "Motorsport") return race;
+          if (race && name === "Pricing and availability") return false;
+          if (
+            electric &&
+            [
+              "engine_configuration",
+              "displacement_cc",
+              "cylinders",
+              "compression_ratio",
+              "aspiration",
+              "bore_mm",
+              "stroke_mm",
+              "fuel_delivery",
+              "tank_l",
+              "clutch",
+              "vva",
+              "emissions",
+            ].includes(k)
+          )
+            return false;
+          if (
+            [
+              "power_ps",
+              "power_bhp",
+              "output_claim",
+              "sprint_claim",
+              "limited_kmh",
+              "torque_band",
+              "output_basis",
+              "vva",
+            ].includes(k)
+          )
+            return false;
+          if (
+            [
+              "battery_kwh",
+              "range_km",
+              "range_standard",
+              "charging",
+              "charge_min",
+              "motor_configuration",
+            ].includes(k)
+          )
+            return (
+              electric ||
+              sheets.some(
+                (s) =>
+                  s.fields.battery_kwh ||
+                  String(s.fields.output_basis)
+                    .toLowerCase()
+                    .includes("hybrid"),
+              )
+            );
+          return true;
+        })
         .filter(
           (k) =>
             !(
@@ -170,7 +280,7 @@ export function Specs({ sheets, bike, ...units }: Props) {
           return (found.length ? found : [undefined]).map((s) => ({
             k,
             s,
-            value: s ? display(k, s.fields[k], units.imperial) : "Unavailable",
+            value: s ? display(k, s.fields[k], units.imperial) : "Not verified",
           }));
         })
         .filter(({ k, value }) =>
@@ -241,7 +351,7 @@ export function Specs({ sheets, bike, ...units }: Props) {
                     {value}
                     {s && (
                       <a href={s.source} target="_blank" rel="noreferrer">
-                        Manufacturer · {citation(s)} ↗
+                        Source · {citation(s)} ↗
                       </a>
                     )}
                   </dd>
@@ -251,6 +361,7 @@ export function Specs({ sheets, bike, ...units }: Props) {
           )}
         </div>
       ))}
+      <h3>Official sources</h3>
       {sheets.map((s) => (
         <Source key={s.source} s={s} />
       ))}

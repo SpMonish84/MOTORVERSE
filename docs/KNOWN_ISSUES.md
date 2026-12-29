@@ -46,3 +46,9 @@ All six engineering images are now available locally. Their redistribution right
 ## Phase 12A · Delivery limitations
 
 Only local Mailpit delivery has been exercised. External SMTP and mailbox placement remain unverified. Messages run after the response without durable retries. After a delivery failure request another recovery code after cooldown. Verify proxy client addresses before public use. Phone ownership and signup email verification remain outside this flow.
+
+## 2026-12-29 - Catalogue evidence
+
+No complete vehicle dossiers. Seven Yamaha entries have only a manufacturer directory link in the sheet. Other context-only records are the 2000 R1, R1 GYTR Pro anniversary edition, two WorldSBK team placeholders and two generic racing demos. Do not use a directory, class regulation or team page to establish bike specifications. Some Yamaha Europe pages require client-side rendering. Harley-Davidson's public US link redirected to a newer range, so the Fat Boy reference uses the manufacturer's staging host pending a durable brochure.
+
+Exact Indian prices, production periods, technical equipment and historic measurements remain incomplete. Hayabusa mass and Continental GT 650 peak figures conflict within manufacturer material. The R15S 2023 brochure does not establish 2021 values. Further research needs exact local brochures. The catalogue listing and filters retain their original database fields. Additional sheet values are available through showroom, specifications and comparison reads.

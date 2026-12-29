@@ -2,13 +2,12 @@ from typing import Any
 from uuid import UUID
 
 from fastapi import HTTPException
-from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models import catalog as m
 from app.repositories import catalog as repo
 from app.schemas.catalog import Compare, Preview, Row, Specs
-from app.services import concepts
+from app.services import concepts, showroom
 
 
 def distinct(ids: list[UUID]) -> None:
@@ -57,8 +56,8 @@ def compare(db: Session, p: Compare) -> dict[str, Any]:
     if len(found) != len(p.ids):
         raise HTTPException(404, "Record not found")
     specs = {
-        row.vehicle_id: Specs.model_validate(row)
-        for row in db.execute(select(m.specs).where(repo.s.vehicle_id.in_(p.ids))).mappings()
+        row.id: showroom.compact(dict(row))
+        for row in db.execute(showroom.query().where(repo.v.id.in_(p.ids))).mappings()
     }
     records = []
     for vid in p.ids:

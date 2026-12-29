@@ -39,5 +39,24 @@ def test_evidence(client: TestClient):
     dated, undated = client.get("showrooms/bike/bmw-s-1000-rr").json()["sheets"]
     assert dated["year"] == 2025 and undated["year"] is None
     assert undated["fields"]["seat_height_mm"] == 832
-    assert client.get("showrooms/car/lotus-evija").json()["sheets"] == []
+    evija = client.get("showrooms/car/lotus-evija").json()["sheets"][0]
+    assert evija["fields"]["limited_kmh"] == 350
+    assert "top_kmh" not in evija["fields"]
+    assert evija["fields"]["output_claim"] == "Over 2,000 PS"
     assert client.get("vehicles/bmw-s-1000-rr/similar").status_code == 200
+
+
+def test_published_research(client: TestClient):
+    from app.services.showroom import RESEARCH
+
+    assert all(s.source.startswith("https://") for s in RESEARCH.values())
+    assert RESEARCH["yamaha-m1-2021"].fields["output_claim"] == "Over 176 kW"
+    assert "power_kw" not in RESEARCH["yamaha-m1-2021"].fields
+    slugs = ["pagani-utopia", "lotus-evija"]
+    sheets = [client.get("showrooms/car/" + s).json() for s in slugs]
+    ids = [s["vehicle"]["id"] for s in sheets]
+    assert client.post("compare/studio", json={"ids": ids}).json() == sheets
+    rows = {r["key"]: r for r in client.post("compare", json={"ids": ids}).json()["rows"]}
+    assert rows["dry_kw_per_t"]["values"] == [496.09, None]
+    assert not rows["dry_kw_per_t"]["comparable"]
+    assert client.get("vehicles/pagani-utopia/specifications").json()["power_kw"] == 635

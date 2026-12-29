@@ -65,10 +65,7 @@ def detail(db: DB, slug: s.Slug) -> Any:
 @router.get("/vehicles/{slug}/specifications", response_model=s.Specs)
 def specifications(db: DB, slug: s.Slug) -> Any:
     """Null denotes unavailable evidence."""
-    vid = detail(db, slug)["id"]
-    return (
-        db.execute(select(m.specs).where(repo.s.vehicle_id == vid)).mappings().one_or_none() or {}
-    )
+    return showroom.compact(repo.one(db, showroom.query().where(repo.v.slug == slug.lower())))
 
 
 @router.get("/vehicles/{slug}/media", response_model=list[s.Asset])

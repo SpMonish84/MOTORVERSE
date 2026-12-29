@@ -111,7 +111,9 @@ for (const [path, desktop, mobile, full] of [
     }
     await page.locator("#lab").getByText("Use imperial").click();
     await page.getByLabel("Search specifications").fill("Torque");
-    await expect(page.locator("#specifications dd")).toContainText("lb-ft");
+    await expect(
+      page.locator("#specifications dd").filter({ has: page.locator("a") }),
+    ).toContainText("lb-ft");
     await expect(page.locator("#specifications dd a")).toHaveAttribute(
       "href",
       /^https:/,
@@ -179,7 +181,7 @@ test("visibility, history and low data", async ({ page }) => {
       "alt",
       preview["lotus-evija"][0].alt,
     );
-  else await expect(page.locator(".overview")).toContainText("unavailable");
+  await expect(page.locator(".overview")).toContainText("Over 2,000 PS");
   await shot(page, "18-missing-data-state");
   await page.locator(".dataSwitch").click();
   await page.goto("/motorcycles?brand=bmw");

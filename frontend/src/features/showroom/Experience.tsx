@@ -65,6 +65,17 @@ export default function Experience({ data }: { data: Data }) {
   const units = { bike, sheets, imperial, toggle: () => change(!imperial) };
   const keys = [
     "power_kw",
+    "limited_kmh",
+    "output_claim",
+    "team",
+    "electronics",
+    "availability",
+    "aerodynamics",
+    "front_suspension",
+    "vva",
+    "fuel_delivery",
+    "instrumentation",
+    "traction_control",
     "torque_nm",
     "zero_100_s",
     "top_kmh",
@@ -126,6 +137,13 @@ export default function Experience({ data }: { data: Data }) {
               </>
             )}
             {v.variant && v.variant !== v.name && <p>{v.variant}</p>}
+            {v.slug.startsWith("demo-") && (
+              <p>Generic demo vehicle. Class rules only.</p>
+            )}
+            {data.archive?.colours?.length ? (
+              <p>Colours / {data.archive.colours.join(", ")}</p>
+            ) : null}
+            {data.archive?.launch && <p>At launch / {data.archive.launch}</p>}
             <p>
               {v.competition_only
                 ? "Competition only"
@@ -167,9 +185,11 @@ export default function Experience({ data }: { data: Data }) {
         <div className="overview" id="performance">
           <small>
             01 / Performance ·{" "}
-            {sheets.length ? "Partial evidence" : "Research pending"}
+            {sheets.some((s) => s.status === "partial")
+              ? "Partial evidence"
+              : "Research pending"}
           </small>
-          {sheets.length ? (
+          {sheets.some((s) => s.status === "partial") ? (
             sheets.map((s) => (
               <div key={s.source}>
                 <p>
@@ -201,7 +221,7 @@ export default function Experience({ data }: { data: Data }) {
       <Lab {...units} />
       <Practical bike={bike} sheets={sheets} />
       {!v.competition_only && <Ownership />}
-      <Specs {...units} />
+      <Specs {...units} competition={v.competition_only} />
       <section id="similar">
         <small>07 / Explore</small>
         <h2>Similar machines</h2>

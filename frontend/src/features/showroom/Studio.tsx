@@ -10,7 +10,7 @@ import { page, request, title } from "@/services/catalog";
 import { usePrefs } from "@/stores/preferences";
 import { entry, type Entry } from "./entry";
 
-import { display, field } from "./Specifications";
+import { display, field, groups as categories } from "./Specifications";
 import { price, selection } from "@/services/discovery";
 import Ownership from "./Ownership";
 import "./studio.css";
@@ -261,8 +261,8 @@ export default function Studio({ initial }: { initial?: Entry[] }) {
         </div>
       )}
       <p>
-        First technical sheet per vehicle. Check year and market. A dash means
-        unavailable. Bars show magnitude.{" "}
+        First technical sheet per vehicle. Check year and market. Missing
+        figures are unverified. Bars show magnitude.{" "}
         <a href="/images/heritage/CREDITS.md">Archive credits</a>
       </p>
     </div>
@@ -273,31 +273,34 @@ function column({ vehicle: v, archive: a, sheets: [s] }: Entry, cost?: number) {
   const r: Row = {
     manufacturer: v.brand,
     model: v.name,
-    variant: v.variant,
+    variant: s?.variant || v.variant || "Not verified",
     generation: a?.generation,
     release_year: a?.year,
     launch_price: a?.launch,
     editions: a?.editions.map((e) => e.name).join(", ") || null,
     market: s?.market || a?.market,
-    year: s?.year ?? v.model_year,
+    year: s?.year ?? (a ? null : v.model_year) ?? "Not verified",
     classification: v.competition_only
       ? "Competition only"
       : v.road_legal
         ? "Road eligible (demo)"
         : "Unconfirmed",
-    price: price(v) || "Unavailable",
+    price: v.competition_only ? "Not applicable" : price(v) || "Not verified",
     evidence: s?.title || "Research pending",
     source: s?.source || v.source_url,
-    transmission: v.transmission,
-    fuel: v.fuel,
+    evidence_status: s?.status,
     ...s?.fields,
     annual_cost_INR: cost,
   };
   if (!r.power_kw && typeof r.power_ps === "number")
     r.power_kw = r.power_ps * 0.73549875;
+  if (!r.power_kw && typeof r.power_bhp === "number")
+    r.power_kw = r.power_bhp * 0.745699872;
   for (const [key, n, d] of [
     ["specific_kw_per_litre", "power_kw", "displacement_cc"],
     ["kerb_kw_per_t", "power_kw", "kerb_kg"],
+    ["din_kw_per_t", "power_kw", "din_kg"],
+    ["wet_no_fuel_kw_per_t", "power_kw", "wet_no_fuel_kg"],
     ["dry_kw_per_t", "power_kw", "dry_kg"],
     ["kerb_nm_per_t", "torque_nm", "kerb_kg"],
   ]) {
@@ -401,17 +404,12 @@ function Matrix({ data }: { data: Entry[] }) {
     )
       continue;
     const group =
-      /^(manufacturer|model|variant|generation|editions|market|year|classification|price|source|evidence)$/.test(
-        key,
-      )
-        ? "Identity and sources"
-        : /power|torque|zero|top|per_|rpm/.test(key)
-          ? "Performance"
-          : /kg|mm|tyre|brake|suspension/.test(key)
-            ? "Dimensions and chassis"
-            : key === "annual_cost_INR"
-              ? "Personal estimates"
-              : "Engineering and equipment";
+      key === "annual_cost_INR"
+        ? "Personal estimates"
+        : (Object.entries(categories).find(([, fields]) =>
+            fields.includes(key),
+          )?.[0] ??
+          (key.includes("_per_") ? "Performance" : "Identity and sources"));
     (groups[group] ??= []).push(key);
   }
   return (
@@ -463,7 +461,9 @@ function Matrix({ data }: { data: Entry[] }) {
                 start = values[ref],
                 chart =
                   max > 0 &&
+                  numbers.length === values.length &&
                   numbers.length >= 2 &&
+                  !["season", "gears", "cylinders"].includes(k) &&
                   !["year", "release_year", "range_km", "charge_min"].includes(
                     k,
                   );
@@ -476,7 +476,7 @@ function Matrix({ data }: { data: Entry[] }) {
                       className={n != null && n !== start ? "mvDelta" : ""}
                     >
                       {n == null ? (
-                        "—"
+                        "Not verified"
                       ) : k === "source" ? (
                         <a href={String(n)}>Evidence ↗</a>
                       ) : (

@@ -1,4 +1,4 @@
-﻿import { archive } from "./archive";
+import { archive } from "./archive";
 import { machine } from "@/services/catalog";
 import { z } from "zod";
 export const entry = z.object({
@@ -7,6 +7,10 @@ export const entry = z.object({
   sheets: z.array(
     z.object({
       market: z.string(),
+      variant: z.string().nullable(),
+      published: z.string().nullable(),
+      conflict: z.string().nullable(),
+      status: z.enum(["partial", "context"]),
       title: z.string(),
       source: z.url({ protocol: /^https$/ }),
       checked: z.string(),

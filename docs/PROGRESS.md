@@ -86,3 +86,13 @@ The featured rail uses the 2015 Yamaha M1 record instead of the Ducati Panigale 
 Applied mv0005 locally. Upgrade, downgrade and re-upgrade ran on disposable databases. Alembic found no pending changes. Existing users retain email access, sessions and roles. Recovery is email-only.
 
 Ruff, Pyright, ESLint, TypeScript and production build passed. Backend tests passed 75 cases at 94.94% coverage. Six navigation and form checks and three isolated account, booking and recovery scenarios passed. Mailpit captured the welcome, code and change notification. At 390 and 1440 px both motorcycle actions measured 54 px high with 16 px spacing. Checked discovery motion, footer cleanup and top-of-page navigation. No media regeneration or deployment.
+
+## 2026-12-29 - Phase 12B
+
+[Catalogue audit](CATALOGUE_AUDIT.csv) covers 20 cars and 85 motorcycles. No fully verified records. 92 partial, 13 context only. The audit counts distinct directly documented fields across the cited sheets per slug (489 total). This includes equipment, race history and availability. Derived ratios and secondary references do not count. Missing columns use a category checklist, not an exhaustive list of every possible option. Source sets can cover distinct markets and must stay separate. See backend/app/research.json for field groups, dates and conflicts. Legacy sources remain in showroom.json, heritage.json, evidence.py and the seeded records.
+
+An unspecified base name can have a named comparison reference. This does not establish a particular catalogue model year. Release and season are separate from MY. Studio uses the first sheet per vehicle, converts PS and mechanical bhp separately, and divides kW by tonnes only within a single mass definition. Unqualified top speed is a manufacturer figure. Qualified values remain separate. Prices in the demo catalogue do not establish MSRP.
+
+Next work is primary archive recovery and exact-market price verification. See KNOWN_ISSUES.md. No data writes, migration, media changes or deployment.
+
+Validation on the seeded catalogue passed Alembic upgrade/check with no schema drift, Ruff, Pyright, 76 pytest cases (95.09% coverage), ESLint, TypeScript and the production build. Chromium rendered 105 sheets across sampled mobile and desktop widths with matching first source hrefs and no horizontal overflow. All 13 focused Playwright cases passed across runs. The archive landing check required a rebuild with the API available after a transient unavailable response was prerendered. External link uptime was not tested exhaustively.
