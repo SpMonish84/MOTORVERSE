@@ -45,7 +45,18 @@ export function VehiclePhoto({
   )
     return fallback;
   return (
-    <span className={"vehiclePhoto vehiclePhoto-" + view}>
+    <span
+      className={"vehiclePhoto vehiclePhoto-" + view}
+      style={
+        first.preview
+          ? {
+              aspectRatio: first.preview.ratio,
+              height: "auto",
+              alignSelf: "center",
+            }
+          : undefined
+      }
+    >
       <Image
         src={first.src}
         fill

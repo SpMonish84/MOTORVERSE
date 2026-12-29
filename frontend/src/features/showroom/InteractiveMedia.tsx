@@ -33,7 +33,12 @@ export function Gallery({ items, low }: { items: Photo[]; low: boolean }) {
         ? " / Wikimedia Commons"
         : " / Unsplash");
   return (
-    <div className={"vehicleArt" + (current.preview ? " suppliedPhoto" : "")}>
+    <div
+      className={"vehicleArt" + (current.preview ? " suppliedPhoto" : "")}
+      style={
+        current.preview ? { aspectRatio: current.preview.ratio } : undefined
+      }
+    >
       <button
         className="zoom"
         aria-label={

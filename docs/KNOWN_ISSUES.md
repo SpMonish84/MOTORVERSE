@@ -36,3 +36,5 @@ Branded models remain unapproved. No vehicle GLB, detailed GT interior, official
 ## 29 December 2026 ? Local media
 
 The supplied car discovery image appears to show a Challenger coupe despite its Charger filename. The motorcycle photo appears to show a Yamaha MotoGP machine. Neither the R1 designation nor the race or victory context of the Rossi clip has been authenticated. Keep generic category labels and verify identity and permissions before publishing. No local engineering replacements were supplied.
+
+Phase 11E hero posters are private video frames. A public checkout has no licensed hero footage or frames and uses a neutral background.

@@ -79,7 +79,7 @@ The following files in `frontend/public/images/engineering` are oriented, size-l
 - [ecu.webp](https://commons.wikimedia.org/wiki/File:Jetta_ECU.JPG) by Mkamara9540 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - [coilover.webp](https://commons.wikimedia.org/wiki/File:AllJ_Frankenlift_Rev2_Coilover_Left.jpg) by Michael Robinson (unixxx) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 
-The Porsche and the [2015 Assen photograph by Box Repsol](../frontend/public/images/heritage/CREDITS.md) serve as posters. Discovery and Studio share the Hellcat and the R1 GYTR VR46 display photograph by 802xr from that same credits register. The display photograph does not depict Rossi riding. The Prompt 04 hero entries above describe earlier usage.
+The Porsche and the [2015 Assen photograph by Box Repsol](../frontend/public/images/heritage/CREDITS.md) served as the original posters. Discovery and Studio share the Hellcat and the R1 GYTR VR46 display photograph by 802xr from that same credits register. The display photograph does not depict Rossi riding. The Prompt 04 hero entries above describe earlier usage.
 
 ### Optional authorised local overrides
 
@@ -92,3 +92,7 @@ From `frontend`, run `npm run images:home`, then restart development or rebuild.
 ### 29 December 2026 ? Local homepage register
 
 The supplied porsche-911.mp4 (936 ? 526, 7.44 s) and rossi-yamaha-victory.mp4 (1280 ? 720, 3.81 s) occupy five-second slots. The shorter clip plays at approximately 0.76?. Discovery and Studio share dodge-charger.jpg and rossi-yamaha-r1.jpg. All four sources and their derivatives remain private and pending rights review. The engineering directory contained no overrides. Engine, wing, brakes, coilover, carbon and ECU references use the credited assets above. Public builds continue to use the still posters and credited discovery images.
+
+### Phase 11E ? Private alignment
+
+With the current home manifest present, run `npm run images:home -- --align` in frontend to extract both video posters in local Chrome and extend the motorcycle background to the car's 2:1 aspect ratio. Discovery and Studio share that derivative. Keep the posters and aligned image private. Without private media the hero retains its text and controls over a neutral background.

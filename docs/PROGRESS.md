@@ -74,3 +74,5 @@ Imported all 105 new sources and four homepage files against the existing seeded
 Chrome decoded the expected reference on each of 105 detail routes. The narrow Fireblade history row now wraps. At 360, 768 and 1440 pixels the two muted videos played, the split and Studio references matched, and observed homepage layout shift stayed below 0.002. All six engineering topics retained credited imagery.
 
 Six focused local media tests passed across runs, including the offscreen playback retest after the visibility threshold fix. Three public-mode checks and two isolated account and booking scenarios passed. Real hardware and browsers outside desktop Chrome were not tested. Keep the supplied sources and derivatives private pending identity and rights checks.
+
+Phase 11E aligned Discovery and Studio, retained paused video frames and fitted supplied photos to their native aspect ratios. Chrome checks passed at 390 and 1440 pixels, including pause, image dimensions and overflow. Three focused tests, lint, type checking and build passed. No catalogue regeneration.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 11E ? Media alignment
+
+- Used video frames for hero fallbacks, matched Discovery and Studio framing and aligned shared vehicle borders with supplied images.
+
 ## 2026-12-29 ? Local media integration
 
 - Matched 105 replacement photographs by slug and scoped previous review holds to source digests. Preserved provisional local references and credited public alternatives.

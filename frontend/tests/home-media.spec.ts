@@ -5,6 +5,15 @@ test("two posters, six engineering figures and shared photography", async ({
 }) => {
   await p.goto("/");
   await expect(p.locator(".scene")).toHaveCount(2);
+  for (const [i, stem] of ["porsche-911", "rossi-yamaha-victory"].entries()) {
+    const frame = homePreview[stem + "-poster"];
+    const image = p.locator(".scene").nth(i).locator("img");
+    if (frame)
+      expect(
+        decodeURIComponent((await image.getAttribute("src")) || ""),
+      ).toContain(frame);
+    else await expect(image).toHaveCount(0);
+  }
   await expect(p.locator(".hero video")).toHaveCount(0);
   await expect(p.locator(".count")).toContainText("01/ 02");
   for (const width of [360, 390, 768, 1440, 1920]) {
@@ -82,7 +91,7 @@ test("active slide plays its own muted clip or uses the public poster", async ({
 }) => {
   await p.emulateMedia({ reducedMotion: "no-preference" });
   await p.goto("/");
-  const clip = p.locator(".hero video");
+  const clip = p.locator(".scene.current video");
   for (const [i, stem] of ["porsche-911", "rossi-yamaha-victory"].entries()) {
     await expect(p.locator(".count")).toContainText("0" + (i + 1) + "/ 02", {
       timeout: 7000,
@@ -111,9 +120,7 @@ test("active slide plays its own muted clip or uses the public poster", async ({
       }
     } else {
       await expect(clip).toHaveCount(0);
-      await p
-        .locator(".scene.current img")
-        .evaluate((e: HTMLImageElement) => e.decode());
+      await expect(p.locator(".scene.current img")).toHaveCount(0);
     }
   }
 });

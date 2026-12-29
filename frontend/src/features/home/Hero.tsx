@@ -14,7 +14,7 @@ const slides = [
     "ordinary",
     "Explore Cars",
     "car",
-    "/images/engineering/wing.webp",
+    media("porsche-911-poster"),
   ],
   [
     "rossi-yamaha-victory",
@@ -23,21 +23,26 @@ const slides = [
     "race",
     "Explore Motorcycles",
     "bike",
-    "/images/heritage/assen.webp",
+    media("rossi-yamaha-victory-poster"),
   ],
 ];
 function Clip({
   src,
   poster,
   stopped,
+  activeSlide,
 }: {
   src: string;
   poster: string;
   stopped: boolean;
+  activeSlide: boolean;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const [failed, fail] = useState(false);
   const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    if (activeSlide && video.current?.readyState) video.current.currentTime = 0;
+  }, [activeSlide]);
   useEffect(() => {
     const el = video.current;
     if (!el || stopped) return;
@@ -65,7 +70,7 @@ function Clip({
           Math.max(0.75, (clip.duration * 1000) / slideMs),
         );
       }}
-      poster={poster}
+      poster={poster || undefined}
       src={src}
       aria-hidden
       onError={() => fail(true)}
@@ -157,16 +162,23 @@ export function Hero({ browse }: { browse: (kind: string) => void }) {
       {slides.map(([id, , , , , , poster], i) =>
         (!ready || low) && id !== img ? null : (
           <div key={id} className={"scene " + (id === img ? "current" : "")}>
-            <Image
-              src={poster}
-              alt=""
-              fill
-              sizes="100vw"
-              fetchPriority={i === 0 ? "high" : "low"}
-              loading={i === 0 ? "eager" : "lazy"}
-            />
-            {id === img && ready && !low && !reduced && media(id) && (
-              <Clip src={media(id)} poster={poster} stopped={stopped} />
+            {poster && (
+              <Image
+                src={poster}
+                alt=""
+                fill
+                sizes="100vw"
+                fetchPriority={i === 0 ? "high" : "low"}
+                loading={i === 0 ? "eager" : "lazy"}
+              />
+            )}
+            {ready && !low && !reduced && media(id) && (
+              <Clip
+                src={media(id)}
+                poster={poster}
+                activeSlide={id === img}
+                stopped={stopped || id !== img}
+              />
             )}
           </div>
         ),
