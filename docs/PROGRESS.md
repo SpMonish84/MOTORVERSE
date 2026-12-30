@@ -126,3 +126,9 @@ Ruff, Pyright, frontend lint and types, production build and 102 backend tests p
 Verified STARTTLS and Gmail authentication on port 587 using private settings. An isolated registration received the personalized MOTORVERSE welcome, six-digit recovery code and password-change notice at its registered address. Read-only inbox checks matched each message ID. The emailed code completed the reset. Removed the temporary database.
 
 104 backend tests and five browser tests passed, including phone login, reset safeguards, account deletion and slow login recovery. Checked 105 detail routes and sample comparison prices. Lint, types, migration check and production build passed.
+
+## Phase 12E | 2026-12-30
+
+Reviewed 15 Yamaha and motorsport banners. Checked 105 detail routes for rendering, overflow and a matching evidence link per record. Inspected public, unavailable and 404 states plus five account and six admin views. Sampled 320, 390, 768, 1024, 1440 and 1920 CSS pixels in Chrome. Protected flows used a disposable database and Mailpit. Production-mode cookie attributes and CORS passed a local check.
+
+104 backend tests passed with 93.59% coverage. 28 focused browser cases passed including reruns after correcting an obsolete reload expectation. Ruff, Pyright, migration drift, ESLint, TypeScript and production build passed. Next step is the [hosting checklist](DEPLOYMENT_READINESS.md).

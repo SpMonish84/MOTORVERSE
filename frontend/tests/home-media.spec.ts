@@ -61,7 +61,7 @@ test("two posters, six engineering figures and shared photography", async ({
     await expect(p.locator(".studio img")).toHaveAttribute("src", src!);
   }
 });
-test("independent slots, ordinary reload and explicit links", async ({
+test("independent slots, same-tab persistence and explicit links", async ({
   page: p,
 }) => {
   await p.goto("/");
@@ -81,8 +81,8 @@ test("independent slots, ordinary reload and explicit links", async ({
   await a.selectOption(x);
   await b.selectOption(y);
   await p.reload();
-  await expect(a).toHaveValue("");
-  await expect(b).toHaveValue("");
+  await expect(a).toHaveValue(x[0]);
+  await expect(b).toHaveValue(y[0]);
   await p.goto("/compare?ids=" + x + "," + y);
   await p.reload();
   await expect(p.locator(".mvHead > a")).toHaveCount(2);
@@ -180,4 +180,24 @@ test("featured Yamaha and brand navigation keep deliberate comparisons", async (
   await p.goto("/motorcycles/ducati-panigale-v4");
   await expect(p.locator("h1")).toContainText("Panigale V4");
   await home();
+});
+
+test("discovery and studio zoom reverses without resizing", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await expect(page.locator('main[data-low="false"]')).toBeVisible();
+  for (const selector of [".split button", ".studioFrame"]) {
+    const frame = page.locator(selector).first();
+    await frame.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    const size = () => frame.evaluate((el) => [el.clientWidth, el.clientHeight]);
+    const before = await size();
+    const scale = () => frame.locator("img").evaluate(
+      (el) => new DOMMatrix(getComputedStyle(el).transform).a,
+    );
+    await frame.hover();
+    await expect.poll(scale).toBeCloseTo(1.035, 3);
+    expect(await size()).toEqual(before);
+    await page.mouse.move(1, 1);
+    await expect.poll(scale).toBeCloseTo(1, 3);
+  }
 });

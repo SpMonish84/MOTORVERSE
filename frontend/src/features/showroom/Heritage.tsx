@@ -2,6 +2,8 @@
 import { ModelName } from "@/components/ModelName";
 import Link from "next/link";
 import { VehiclePhoto } from "./VehiclePhoto";
+import { useState } from "react";
+import { photos } from "./media";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
@@ -23,26 +25,35 @@ const sources = {
     "https://www.motogp.com/en/news/2021/11/14/valentino-rossi-named-motogp-legend/186201",
   wins: "https://global.yamaha-motor.com/news/2023/0501/corporate.html",
 };
-function Photo({ id, hero = false }: { id: string; hero?: boolean }) {
+function Photo({ id, family }: { id: string; family?: string }) {
+  const [failed, setFailed] = useState("");
+  const hero = !!family;
+  const local = family && photos["yamaha-" + banners[family]]?.[0]?.preview;
+  const preview = local && failed !== local.src ? local : undefined;
   const [caption, author, url, license] = credits[id],
     low = usePrefs((s) => s.low);
   return (
     <figure>
       {!low && (
         <Image
-          src={photoSrc(id)}
-          alt={caption}
+          src={preview?.src ?? photoSrc(id)}
+          onError={preview ? () => setFailed(preview.src) : undefined}
+          alt={preview?.alt ?? caption}
           width={1400}
           height={900}
-          sizes={hero ? "100vw" : "(max-width:700px) 100vw,50vw"}
+          sizes={hero ? "(max-width:760px) 100vw, 60vw" : "(max-width:700px) 100vw,50vw"}
           fetchPriority={hero ? "high" : "auto"}
           loading={hero ? "eager" : "lazy"}
         />
       )}
-      <figcaption>
-        {caption} · <a href={url}>{author}</a> · <a href={license}>Licence</a> ·
-        {id === "r15m" ? "JPEG" : "WebP"}
-      </figcaption>
+      {preview ? (
+        <figcaption>{preview.alt} / Local reference / Rights pending</figcaption>
+      ) : (
+        <figcaption>
+          {caption} · <a href={url}>{author}</a> · <a href={license}>Licence</a> ·
+          {id === "r15m" ? "JPEG" : "WebP"}
+        </figcaption>
+      )}
     </figure>
   );
 }
@@ -76,7 +87,6 @@ function History() {
         back-to-back titles in 2008 and 2009. Team-mate Jorge Lorenzo took the
         crown in 2010.
       </p>
-      <Photo id="sachsenring" />
       <h3>2013–17 / Back at Assen</h3>
       <p>
         After two Ducati seasons, the Italian returned to Yamaha and won at
@@ -91,6 +101,7 @@ function History() {
         in Andalusia in 2020. He closed his career with Petronas Yamaha SRT in
         Valencia and entered the MotoGP Legends hall in 2021.
       </p>
+      <Photo id="vr46" />
       <p>
         Independent editorial feature. No affiliation or endorsement. Sources{" "}
         {Object.entries(sources).map(([key, url]) => (
@@ -104,8 +115,26 @@ function History() {
     </article>
   );
 }
+const banners: Record<string, string> = {
+  yamaha: "r1-1998",
+  "r-series": "r1-gytr-2025",
+  r1: "r1m-2020",
+  r15: "r15-id-2017",
+  r125: "r125-2023",
+  r25: "r25-jp-2025",
+  r3: "r3-2019",
+  r6: "r6-2017",
+  r7: "r7-2022",
+  r9: "r9-2025",
+  "special-editions": "r1-sp-2006",
+  racing: "r6-race-2022",
+  motogp: "m1-2009",
+  m1: "m1-2004",
+};
+
 const covers: Record<string, string> = {
   yamaha: "r1m",
+  "r-series": "r15blue",
   r15: "r15v4",
   r1: "r1",
   r3: "r3",
@@ -117,7 +146,7 @@ const covers: Record<string, string> = {
   rossi: "sachsenring",
   motogp: "assen",
   racing: "vr46",
-  m1: "assen",
+  m1: "donington",
   "special-editions": "r15v3",
 };
 export default function Heritage({
@@ -150,6 +179,7 @@ export default function Heritage({
     (
       {
         yamaha: "Yamaha",
+        r1: "R1 & R1M",
         rossi: "Valentino Rossi",
         motogp: "Yamaha MotoGP",
         racing: "Racing",
@@ -160,7 +190,7 @@ export default function Heritage({
   return (
     <div className={"mvStudio " + (rossi ? "doctor" : "")}>
       <div className="mvCover">
-        <Photo hero id={covers[code] || "r1"} />
+        <Photo family={code} id={covers[code] || "r1"} />
         <div>
           <small>{rossi ? "46 / THE DOCTOR" : "YAMAHA / HERITAGE"}</small>
           <h1>{heading}</h1>

@@ -100,3 +100,7 @@ With the current home manifest present, run `npm run images:home -- --align` in 
 ## Phase 11F
 
 The six user-supplied Engineering.zip photographs are private overrides. Extracted light-weight-materials and performance-electronics as lightweight-materials and electronics. Engine, aerodynamics, braking and suspension retain their stems. Public builds use credited alternatives.
+
+## Phase 12E | 2026-12-30
+
+Yamaha banners reuse 14 slug-based vehicle previews from the private manifest. Each keeps its reference label and falls back to the credited archive photograph on load failure or a clean build. The Rossi banner uses the credited 2009 Sachsenring photograph. The VR46 tribute motorcycle appears after the career history. No new media files were added.

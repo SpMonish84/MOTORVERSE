@@ -1,3 +1,4 @@
+import { usePrefs } from "@/stores/preferences";
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
@@ -94,22 +95,23 @@ const races = [
     "endurance",
   ],
 ];
-function Photo({ file }: { file: string }) {
+function Photo({ file, slide = false }: { file: string; slide?: boolean }) {
   return (
     <AnimatePresence initial={false}>
-      <Frame key={file} file={file} />
+      <Frame key={file} file={file} slide={slide} />
     </AnimatePresence>
   );
 }
-function Frame({ file }: { file: string }) {
-  const reduced = useReducedMotion();
+function Frame({ file, slide }: { file: string; slide: boolean }) {
+  const low = usePrefs((s) => s.low);
+  const reduced = useReducedMotion() || low;
   return (
     <motion.div
       className="photo"
       key={file}
-      initial={{ opacity: reduced ? 1 : 0 }}
+      initial={{ opacity: reduced ? 1 : 0, x: slide && !reduced ? 8 : 0 }}
       exit={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
+      animate={{ opacity: 1, x: 0 }}
       transition={{ duration: reduced ? 0 : 0.4 }}
     >
       <Image
@@ -192,7 +194,7 @@ export function Studio() {
         </div>
       </div>
       <div className="studioFrame">
-        <Photo file={discovery[Number(bike)]} />
+        <Photo slide file={discovery[Number(bike)]} />
       </div>
     </section>
   );

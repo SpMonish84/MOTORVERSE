@@ -62,3 +62,7 @@ Mailpit confirmed local receipt only. Provider login, sender authorization and e
 ## Workbook and Gmail follow-up
 
 The workbook is now available. A reviewed subset was applied, superseding the earlier missing-workbook note. All 105 records still have research gaps. Differing years or markets such as the 2024 US GT-R NISMO versus the 2017 reference remain separate. Seven manufacturer-directory placeholders and the other context-only records remain unresolved. Gmail delivery was confirmed for all three messages in the sender account inbox. Other domains remain untested.
+
+## Phase 12E | 2026-12-30
+
+Local reference labels preserve uncertainty about exact trim and year. All 105 vehicles have research gaps (92 partial and 13 context-only). Browser checks sampled source links without checking external publisher availability. Physical devices, assistive technology and hosted performance still require release validation. See [deployment readiness](DEPLOYMENT_READINESS.md).

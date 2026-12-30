@@ -351,7 +351,8 @@ h1 {
 }
 .split button:after {
   content: "";
-  background: linear-gradient(transparent 55%, #000d);
+  background: linear-gradient(transparent 48%, #000f);
+  opacity: 0.86;
 }
 .racing:after {
   content: "";
@@ -379,17 +380,57 @@ h1 {
   height: 1em;
   margin-left: 0.2em;
 }
-@media (hover: hover) {
-  .split:hover button:not(:hover) {
-    filter: brightness(0.94);
-  }
+.studio .tabs button {
+  position: relative;
+  border-color: #8888;
+  font-weight: 600;
+  padding-block: 10px;
+}
+.studio .tabs button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: #db2525;
+  transform: scaleX(0);
+}
+.studio .tabs button[aria-pressed="true"]::after {
+  transform: scaleX(1);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .split button:is(:hover, :focus-visible) span {
-    transform: translateY(-5px);
+  main[data-low="false"] :is(.split img, .split span, .split svg, .studio img),
+  main[data-low="false"] .studio .tabs button::after {
+    transition: transform 550ms var(--ease);
   }
-  .split button:is(:hover, :focus-visible) svg {
-    transform: translate(4px, -4px);
+  main[data-low="false"] .split button::after {
+    transition: opacity 550ms var(--ease);
+  }
+  main[data-low="false"] .split button:is(:focus-visible, :active),
+  main[data-low="false"] .studio:is(:has(:focus-visible), :active) {
+    --zoom: 1.035;
+    --lift: -5px;
+    --arrow: 4px;
+    --shade: 1;
+  }
+  @media (hover: hover) {
+    main[data-low="false"] :is(.split button, .studioFrame):hover {
+      --zoom: 1.035;
+      --lift: -5px;
+      --arrow: 4px;
+      --shade: 1;
+    }
+  }
+  .split img, .studio img {
+    transform: scale(var(--zoom, 1));
+  }
+  .split span {
+    transform: translateY(var(--lift, 0px));
+  }
+  .split svg {
+    transform: translate(var(--arrow, 0px), var(--lift, 0px));
+  }
+  .split button::after {
+    opacity: var(--shade, 0.86);
   }
 }
 main:has(> .hero) > .blockSpace,

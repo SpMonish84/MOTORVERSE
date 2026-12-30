@@ -66,7 +66,7 @@ function Home() {
   const [panel, setPanel] = useState(""),
     [text, setText] = useState(""),
     [current, setCurrent] = useState<Machine>();
-  const { saved, temporary, selected, update, account, issue } = usePrefs();
+  const { saved, temporary, selected, update, account, issue, low } = usePrefs();
   const { data, isError, refetch } = useQuery({
     queryKey: ["catalogue"],
     queryFn: catalogue,
@@ -249,7 +249,7 @@ function Home() {
           </button>
         </div>
       </header>
-      <main>
+      <main data-low={low}>
         <Hero browse={open} />
         <Split
           browse={(k) => router.push(k === "car" ? "/cars" : "/motorcycles")}
