@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { Maximize2, Minimize2, Plus, Minus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { usePrefs } from "@/stores/preferences";
-import type { Asset, Config } from "./buildConfig";
+import { factory, type Asset, type Config } from "./buildConfig";
 import type { Photo } from "../showroom/media";
 
 const Model = dynamic(() => import("./StudioModel"), {
@@ -37,6 +37,17 @@ export default function Viewer({
   const low = usePrefs((s) => s.low);
   const [allow, load] = useState(false);
   const [expanded, expand] = useState(false);
+  const [baseline, compare] = useState<Config>();
+  const before =
+    !!model &&
+    baseline?.components === config.components &&
+    baseline.materials === config.materials &&
+    baseline.decals === config.decals;
+  const modified =
+    model &&
+    (Object.keys(config.components).length > 0 ||
+      Object.keys(config.materials).length > 0 ||
+      (model.artwork && config.decals.length > 0));
   const scroll = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -55,7 +66,11 @@ export default function Viewer({
       {model ? (
         <Model
           asset={model}
-          config={config}
+          config={
+            before
+              ? { ...factory(model), environment: config.environment }
+              : config
+          }
           reset={reset}
           camera={camera}
           fail={onModelFail}
@@ -99,6 +114,15 @@ export default function Viewer({
       )}
       {(model || visible) && (
         <div className="roomTools">
+          {modified && (
+            <button
+              className="factoryCompare"
+              aria-pressed={before}
+              onClick={() => compare(before ? undefined : config)}
+            >
+              {before ? "After / Custom" : "Before / Factory"}
+            </button>
+          )}
           {!model && (
             <>
               <button

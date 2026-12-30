@@ -261,3 +261,8 @@
     right: 0;
   }
 }
+
+.roomTools .factoryCompare {
+  width: auto;
+  padding-inline: 16px;
+}

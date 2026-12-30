@@ -157,6 +157,7 @@ export function Workshop({
           )}
         <Livery
           layers={config.decals}
+          previous={past.at(-1)?.decals}
           change={(decals) => edit({ ...config, decals })}
         />
         <div className="workActions">

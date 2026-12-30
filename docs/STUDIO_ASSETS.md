@@ -1,6 +1,20 @@
-# Studio 2.0 asset requirements
+# Studio asset requirements
 
 The old GT and R-Sport designs use procedural body sections, shared materials, simplified parts and an SVG fallback. Neither has manufacturer geometry. They remain separate original concepts for saved builds. No approved model files were found in the local media or public model directories.
+
+## Phase 12I pilot and exact files
+
+All six files below are missing. Paths are relative to frontend/public and assume the first reviewed export is version v1. Use the 2025 Japan R1M as the single Yamaha entry. The 2015 Europe and 2020 Japan R1Ms stay in photography mode alongside the other 97 entries outside the rollout.
+
+1. Validate the car and motorcycle first. Required files are `models/porsche-911-gt3-rs/v1/base.glb` and `models/yamaha-r1m-2025/v1/base.glb`.
+2. After both pilots pass, prepare `models/ferrari-296-gtb/v1/base.glb`, `models/lamborghini-revuelto/v1/base.glb`, `models/kawasaki-ninja-h2r/v1/base.glb` and `models/bmw-s-1000-rr/v1/base.glb`.
+3. Keep editable Blender source, licence evidence and review records private. For each approved swap export `parts/<slot>/<choice>.glb` beside the base file. Supply an authorized carbon weave map as `textures/carbon.webp` where supported. Use self-contained optimized GLBs with Meshopt compression, embedded compressed textures and no external decoder requests. The renderer supports local Meshopt decoding. No exports or GPU performance tests have been completed.
+4. In Blender check unit scale, variant dimensions and reference silhouettes, normals, separated meshes, material assignments, named empty transforms and a non-overlapping decal UV channel. Align each replacement to the mount, inspect clearance and kit conflicts and test a UV checker across seams. Reimport the optimized export and compare it against the source before reviewing it on devices.
+5. Use the exact catalogue slug and register `variant`, `version`, `src`, `source`, `credit`, `licence`, `components` and `materials`. Set `approved` and `validated` true only after rights and technical review in an isolated test environment. The API checks these declarations and the path. It cannot establish provenance or geometric accuracy. The other four entries stay hidden until both pilots pass.
+
+### Acquisition review
+
+[GT3 RS by musiss](https://sketchfab.com/3d-models/porsche-911-gt3-rs-73a595bff7d5498fa1891c4a78787d26) and [R1M by shindedhirendra780](https://sketchfab.com/3d-models/yamaha-r1m-cc5e33e96a6241afa88ec00cd6867b80) are leads only. Anonymous download requests returned 401. No original files, generation match, underlying rights or modular geometry were verified. No game extracts or paid assets are permitted.
 
 ## Required model registry
 
@@ -11,8 +25,6 @@ Every entry below is missing. Supply one validated GLB per slug. Match the catal
 | porsche-911-gt3-rs | Porsche 911 GT3 RS, confirm generation and aero package |
 | ferrari-296-gtb | Ferrari 296 GTB coupe |
 | lamborghini-revuelto | Lamborghini Revuelto |
-| yamaha-r1m-2015 | Yamaha YZF-R1M 2015 Europe |
-| yamaha-r1m-2020 | Yamaha YZF-R1M 2020 Japan |
 | yamaha-r1m-2025 | Yamaha YZF-R1M 2025 Japan |
 | kawasaki-ninja-h2r | Kawasaki Ninja H2R closed-course version |
 | bmw-s-1000-rr | BMW S 1000 RR 2025 |
@@ -20,9 +32,9 @@ Every entry below is missing. Supply one validated GLB per slug. Match the catal
 ## Acceptance before enabling 3D
 
 - Prefer glTF 2.0 packaged as a self-contained GLB. Use metres, Y up, nose along positive X, wheels at ground level. Preserve audited dimensions, mirrors, fairings, badges and interiors. Use metallic-roughness PBR, UVs and normals. Separate paint and trim. Require documented factory paint references before enabling material changes.
-- Target at most 8 MiB per initial model, 150k visible triangles, 80 draw calls and 2048 px textures (1024 px for minor parts). Use embedded optimized maps. No external buffers, decoder downloads or remote texture dependencies. Profile the actual file on mobile before release.
+- Target 5 to 15 MB per optimized base GLB where practical, 150k visible triangles, 80 draw calls and 2048 px textures (1024 px for minor parts). Use embedded optimized maps. No external buffers, decoder downloads or remote texture dependencies. Profile the actual file on mobile before release.
 - Record the creator, source, dated licence, permission evidence, attribution, trademark and livery rights, allowed edits, commercial web use, downloadable redistribution rights, SHA-256 and reviewer in the asset ledger. Reject unclear rights. Obtain separate clearance for every photo and derivative.
-- Only after review, register a local /models/<slug>.glb, credit and licence in backend/app/workshop.json. Test geometry, orbit, zoom, camera presets, contact shadows, environment reflections, mobile frame times, context loss and return to photography. Update registry tests to reflect approved assets. No model has passed this gate yet.
+- Only after review, register a local /models/<slug>/<version>/base.glb, credit and licence in backend/app/workshop.json. Test geometry, orbit, zoom, camera presets, contact shadows, environment reflections, mobile frame times, context loss and return to photography. Update registry tests to reflect approved assets. No model has passed this gate yet.
 
 ## Photography
 

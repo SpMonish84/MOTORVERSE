@@ -148,3 +148,9 @@ In one local production Chrome sample with reduced motion and WebGL disabled, th
 Verified 105 Studio selections using private local references. Six focused browser scenarios passed, including deep links, legacy fallback, graphics failure, booking and a disposable garage account reopened in another browser context. Checked mobile and desktop layouts, invalid PNG rejection, permission gating, undo/redo, reset, duplicate, update and deletion. The backend suite passed 105 tests at 93.45% coverage. Migration mv0006, Alembic drift check, Ruff, Pyright, ESLint, TypeScript and production build passed.
 
 One local Chrome production sample measured 609 ms to decode the default photo at 1440 px and 685 ms at 390 px. Image transfer was 17,910 and 10,296 bytes respectively. No model requests were issued. These are browser measurements on loopback with reduced motion and WebGL disabled. No licensed hardware rendering benchmark is available. Next step is asset review per STUDIO_ASSETS.md.
+
+## Phase 12I | 2026-12-31
+
+Restricted the model registry to six exact slugs with a Porsche GT3 RS and 2025 Japan R1M pilot. All 105 local photo mappings loaded. Artwork comparison, undo, redo, reset, garage reopening in two browser contexts, legacy fallback and bookings passed. Seven focused browser scenarios and 106 backend tests passed (93.48% coverage). Ruff, Pyright, Alembic drift, ESLint, TypeScript and production build passed.
+
+Local Chrome photo decode from navigation at 1440 and 390 px took 3691 and 560 ms during startup and concurrent tests, then 634 and 479 ms on a warm server. The image transfers were 17910 and 10296 bytes with zero model requests. Reduced motion was enabled and WebGL disabled. No real 3D GPU or load benchmark is available. Next step is the licensed pilot pair described in STUDIO_ASSETS.md.

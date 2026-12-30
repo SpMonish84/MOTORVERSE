@@ -69,7 +69,9 @@ test("Studio selects the full catalogue with matching media and no generic model
   }
   console.log("Loaded Studio images", count);
   await expect(page.locator(".roomStage canvas")).toHaveCount(0);
-  expect(await (await request.get("/api/v1/workshop/assets")).json()).toEqual({});
+  expect(await (await request.get("/api/v1/workshop/assets")).json()).toEqual(
+    {},
+  );
 });
 
 test("Studio deep links, photographed colours, zoom, garage and responsive layout", async ({
@@ -111,4 +113,33 @@ test("Studio deep links, photographed colours, zoom, garage and responsive layou
   await expect(p.getByLabel("Photographed views")).toHaveCount(0);
   await p.locator(".roomLinks a").last().click();
   await expect(p).toHaveURL(/compare\?ids=/);
+});
+
+test("photo previews keep vehicle modifications disabled and compare artwork independently", async ({
+  page: p,
+}) => {
+  await p.goto("/configurator/yamaha-r1m-2025");
+  await expect(p.locator(".roomKicker small")).toContainText(
+    Object.keys(preview).length ? "Photo preview" : "Studio",
+  );
+  await expect(p.getByText("View in 3D", { exact: true })).toHaveCount(0);
+  await expect(p.locator(".roomStage canvas")).toHaveCount(0);
+  const art = () =>
+    p
+      .locator(".artPanel canvas")
+      .evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
+  const clean = await art();
+  await p.getByText("Add stripe", { exact: true }).click();
+  await expect.poll(art).not.toBe(clean);
+  const stripe = await art();
+  await p.getByText("Show previous artwork").click();
+  await expect.poll(art).toBe(clean);
+  await p.getByText("Show current artwork").click();
+  await expect.poll(art).toBe(stripe);
+  await p.getByText("Undo", { exact: true }).click();
+  await expect.poll(art).toBe(clean);
+  await p.getByText("Redo", { exact: true }).click();
+  await expect.poll(art).toBe(stripe);
+  await p.getByText("Reset to factory").click();
+  await expect.poll(art).toBe(clean);
 });

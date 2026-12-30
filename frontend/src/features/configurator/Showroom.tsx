@@ -207,7 +207,10 @@ function Room({
       <div className="roomMain">
         <section>
           <div className="roomKicker">
-            <small>MOTORVERSE / STUDIO</small>
+            <small>
+              MOTORVERSE /{" "}
+              {active ? "3D workshop" : photo ? "Photo preview" : "Studio"}
+            </small>
             <span>
               {v.competition_only ? "Competition" : label(v.category)}
             </span>

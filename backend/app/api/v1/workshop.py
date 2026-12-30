@@ -2,6 +2,7 @@
 
 import base64
 import json
+import re
 from pathlib import Path
 from typing import Literal
 from uuid import UUID
@@ -76,9 +77,40 @@ class Draft(Strict):
     revision: int = Field(default=0, ge=0)
 
 
+# Exact catalogue variants, never name prefixes or manufacturer-wide grants.
+PILOTS = {"porsche-911-gt3-rs", "yamaha-r1m-2025"}
+ROLLOUT = PILOTS | {
+    "ferrari-296-gtb",
+    "lamborghini-revuelto",
+    "kawasaki-ninja-h2r",
+    "bmw-s-1000-rr",
+}
+
+
+def cleared(slug: str, entry: dict) -> bool:
+    version = entry.get("version", "")
+    return bool(
+        slug in ROLLOUT
+        and entry.get("approved") is True
+        and entry.get("validated") is True
+        and isinstance(version, str)
+        and re.fullmatch(r"[a-zA-Z0-9_-]{1,64}", version)
+        and version != "photo-v1"
+        and entry.get("src") == f"/models/{slug}/{version}/base.glb"
+        and all(
+            isinstance(entry.get(k), str) and entry[k].strip()
+            for k in ("credit", "licence", "source", "variant")
+        )
+        and all(isinstance(entry.get(k), dict) for k in ("components", "materials"))
+    )
+
+
 @router.get("/assets")
 def registry() -> dict:
-    return {key: v for key, v in assets.items() if v.get("approved") is True}
+    ready = {key: v for key, v in assets.items() if cleared(key, v)}
+    if not PILOTS.issubset(ready):
+        return {key: v for key, v in ready.items() if key in PILOTS}
+    return ready
 
 
 @router.get("")

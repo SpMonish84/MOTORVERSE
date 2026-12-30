@@ -33,9 +33,11 @@ async function tile(file: File) {
 }
 export default function Livery({
   layers,
+  previous,
   change,
 }: {
   layers: Layer[];
+  previous?: Layer[];
   change: (next: Layer[]) => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -43,11 +45,13 @@ export default function Livery({
     [allowed, permit] = useState(false),
     [error, warn] = useState(""),
     [busy, wait] = useState(false);
+  const [comparison, compare] = useState<Layer[]>();
+  const comparing = previous && comparison === layers;
   const current = Math.min(index, layers.length - 1),
     layer = layers[current];
   useEffect(() => {
-    if (canvas.current) draw(canvas.current, layers);
-  }, [layers]);
+    if (canvas.current) draw(canvas.current, comparing ? previous : layers);
+  }, [layers, previous, comparing]);
   function add(kind: Layer["kind"], pixels?: string) {
     if (layers.length >= 12) return;
     pick(layers.length);
@@ -83,6 +87,14 @@ export default function Livery({
             height={384}
             aria-label="Flat livery design"
           />
+          {previous && previous !== layers && (
+            <button
+              aria-pressed={!!comparing}
+              onClick={() => compare(comparing ? undefined : layers)}
+            >
+              {comparing ? "Show current artwork" : "Show previous artwork"}
+            </button>
+          )}
           <div className="workActions">
             {(["number", "text", "stripe", "diamond"] as const).map((k) => (
               <button

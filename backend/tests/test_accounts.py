@@ -445,6 +445,13 @@ def test_workshop_builds(deletion_client, database, monkeypatch):
             "porsche-911-gt3-rs": {
                 "approved": True,
                 "version": "sample",
+                "validated": True,
+                "src": "/models/porsche-911-gt3-rs/sample/base.glb",
+                "variant": "test",
+                "source": "test",
+                "credit": "test",
+                "licence": "test",
+                "materials": {},
                 "components": {"wheel": {"choices": {"a": {}}}},
             }
         },
@@ -453,3 +460,27 @@ def test_workshop_builds(deletion_client, database, monkeypatch):
     assert c.post(path, json=draft).is_success
     cfg.update(components={"wheel": "b"})
     assert c.post(path, json=draft).status_code == 422
+
+
+def test_studio_rollout(monkeypatch):
+    from app.api.v1 import workshop
+
+    assert len(workshop.ROLLOUT) == 6
+    entries = {
+        slug: dict.fromkeys(("credit", "licence", "source", "variant"), "test")
+        | {
+            "approved": True,
+            "validated": True,
+            "version": "v1",
+            "materials": {},
+            "components": {},
+            "src": f"/models/{slug}/v1/base.glb",
+        }
+        for slug in workshop.ROLLOUT | {"yamaha-r1m-2020"}
+    }
+    monkeypatch.setattr(workshop, "assets", entries)
+    assert set(workshop.registry()) == workshop.ROLLOUT
+    entries["yamaha-r1m-2025"]["validated"] = False
+    assert set(workshop.registry()) == {"porsche-911-gt3-rs"}
+    entries["porsche-911-gt3-rs"]["licence"] = ""
+    assert not workshop.registry()

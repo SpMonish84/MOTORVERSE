@@ -78,3 +78,7 @@ No manufacturer-specific 3D files are approved. The lazy model viewer remains un
 ## Phase 12H | 2026-12-31
 
 No approved modular GLBs or replacement parts are available. Livery editing works on a separate flat sheet. Vehicle UV projection, orbit presets, materials, component swaps and lighting require real car and motorcycle assets for validation. Model and texture compression is an offline acceptance requirement. Photo references still require rights review. Named builds now sync through PostgreSQL. Quick photo preferences remain device-local.
+
+## Phase 12I | 2026-12-31
+
+All six base GLBs and compatible components remain unavailable. Blender and its Python module were unavailable locally. Renderer changes are compiled but unverified on real geometry. Flat artwork comparison works independently. Only the 2025 Japan R1M is eligible in this phase. Registry approval is a reviewer declaration and requires external evidence.

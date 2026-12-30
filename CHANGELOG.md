@@ -124,3 +124,7 @@ Replaced the default concept landing page with a catalogue showroom. Added vehic
 ## Phase 12H | 2026-12-31
 
 Added named custom garage builds, versioned persistence with owner checks, a layered artwork editor, validated pixel uploads and a gated modular rendering path. Existing photography remains the default for all vehicles.
+
+## Phase 12I | 2026-12-31
+
+Added an exact six-vehicle rollout gate, explicit photo preview labels and previous/current artwork comparison. Prepared gated factory comparison, Meshopt decoding, adaptive pixel density, lit decals and shadow updates. No manufacturer models were activated.

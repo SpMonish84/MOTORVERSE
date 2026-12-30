@@ -6,14 +6,13 @@ import {
   CanvasTexture,
   Mesh,
   MeshStandardMaterial,
-  MeshBasicMaterial,
   SRGBColorSpace,
   Vector3,
   TextureLoader,
 } from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { Canvas, useThree, useFrame, useLoader } from "@react-three/fiber";
 import {
+  AdaptiveDpr,
   Bounds,
   Center,
   ContactShadows,
@@ -106,6 +105,7 @@ function CameraRig({ camera, reset }: { camera: string; reset: number }) {
   });
   return (
     <OrbitControls
+      regress
       makeDefault
       enableDamping
       dampingFactor={0.12}
@@ -122,14 +122,15 @@ function CameraRig({ camera, reset }: { camera: string; reset: number }) {
 }
 
 function Modular({ asset, config }: Props) {
-  const base = useGLTF(asset.src, false, false);
+  const base = useGLTF(asset.src, false, true);
   const parts = Object.entries(config.components).map(([slot, id]) => ({
     slot: asset.components[slot],
     choice: asset.components[slot].choices[id],
   }));
-  const loaded = useLoader(
-    GLTFLoader,
+  const loaded = useGLTF(
     parts.map((p) => p.choice.src),
+    false,
+    true,
   );
   const maps = Object.entries(config.materials).flatMap(([key, id]) => {
     const file = asset.materials[key].choices[id].map;
@@ -195,7 +196,9 @@ function Modular({ asset, config }: Props) {
       map.flipY = false;
       map.colorSpace = SRGBColorSpace;
       map.channel = channel;
-      const mat = new MeshBasicMaterial({
+      const mat = new MeshStandardMaterial({
+        roughness: 0.42,
+        metalness: 0,
         map,
         transparent: true,
         depthWrite: false,
@@ -242,7 +245,14 @@ function Vehicle(props: Props) {
           <Modular {...props} />
         </Center>
       </Bounds>
-      <ContactShadows frames={1} scale={10} opacity={0.55} blur={2} far={3} />
+      <ContactShadows
+        key={JSON.stringify(config.components)}
+        frames={1}
+        scale={10}
+        opacity={0.55}
+        blur={2}
+        far={3}
+      />
       <CameraRig camera={props.camera} reset={props.reset} />
     </>
   );
@@ -261,8 +271,10 @@ export default function StudioModel(props: Props) {
         fallback={<Unsupported fail={fail} />}
         frameloop="demand"
         dpr={[1, 1.5]}
+        performance={{ min: 0.75, debounce: 250 }}
         camera={{ position: [4, 2, 6], fov: 38 }}
       >
+        <AdaptiveDpr />
         <Suspense fallback={null}>
           <Vehicle {...props} />
         </Suspense>
