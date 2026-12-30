@@ -67,7 +67,12 @@ def issue(req: Request, db: DB, data: Address, tasks: BackgroundTasks):
             )
         )
         tasks.add_task(
-            mail.deliver, req.app.state.settings, data.email, user.display_name, "otp", code
+            mail.deliver,
+            req.app.state.settings,
+            user.email_normalized,
+            user.display_name,
+            "otp",
+            code,
         )
     return generic
 
@@ -136,5 +141,7 @@ def reset(req: Request, res: Response, db: DB, data: Reset, tasks: BackgroundTas
         s.update().where(s.c.user_id == user.id, s.c.revoked_at.is_(None)).values(revoked_at=now)
     )
     a.cookie(req, res, "_reset", "", 0)
-    tasks.add_task(mail.deliver, req.app.state.settings, data.email, user.display_name, "changed")
+    tasks.add_task(
+        mail.deliver, req.app.state.settings, user.email_normalized, user.display_name, "changed"
+    )
     return generic

@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.models import catalog as m
 from app.repositories import catalog as repo
-from app.schemas.catalog import Compare, Preview, Row, Specs
+from app.schemas.catalog import Compare, Preview, Row
 from app.services import concepts, showroom
 
 
@@ -55,13 +55,13 @@ def compare(db: Session, p: Compare) -> dict[str, Any]:
     found = {row.id: row for row in db.execute(repo.public.where(repo.v.id.in_(p.ids))).mappings()}
     if len(found) != len(p.ids):
         raise HTTPException(404, "Record not found")
-    specs = {
-        row.id: showroom.compact(dict(row))
+    entries = {
+        row.id: showroom.pack(dict(row))
         for row in db.execute(showroom.query().where(repo.v.id.in_(p.ids))).mappings()
     }
     records = []
     for vid in p.ids:
-        spec = specs.get(vid, Specs())
+        spec = showroom.primary_specs(entries[vid])
         record = spec.model_dump()
         record["transmission"] = found[vid].transmission
         for basis, mass in [("kerb", spec.kerb_kg), ("dry", spec.dry_kg)]:
@@ -86,10 +86,20 @@ def compare(db: Session, p: Compare) -> dict[str, Any]:
         "min": "min",
         "m": "m",
     }
+    power_bases = {
+        (sheet.fields.get("power_standard"), sheet.fields.get("output_basis"))
+        for entry in entries.values()
+        for sheet in entry.sheets[:1]
+    }
+    same_class = len({v.competition_only for v in found.values()}) == 1 and not any(
+        v.slug.startswith("demo-") for v in found.values()
+    )
     for key in m.NUMERIC + m.TEXT + ["transmission", "kerb_kw_per_t", "dry_kw_per_t"]:
         values = [r[key] for r in records]
         valid = [x for x in values if x is not None]
-        comparable = len(valid) > 1
+        comparable = same_class and len(valid) == len(records)
+        if key == "power_kw" or key.endswith("_kw_per_t"):
+            comparable = comparable and len(power_bases) == 1 and all(next(iter(power_bases)))
         if key == "range_km":
             standards = {r["range_standard"] for r in records if r[key] is not None}
             comparable = comparable and len(standards) == 1 and None not in standards

@@ -96,3 +96,11 @@ An unspecified base name can have a named comparison reference. This does not es
 Next work is primary archive recovery and exact-market price verification. See KNOWN_ISSUES.md. No data writes, migration, media changes or deployment.
 
 Validation on the seeded catalogue passed Alembic upgrade/check with no schema drift, Ruff, Pyright, 76 pytest cases (95.09% coverage), ESLint, TypeScript and the production build. Chromium rendered 105 sheets across sampled mobile and desktop widths with matching first source hrefs and no horizontal overflow. All 13 focused Playwright cases passed across runs. The archive landing check required a rebuild with the API available after a transient unavailable response was prerendered. External link uptime was not tested exhaustively.
+
+## 2026-12-30 - Phase 12C
+
+Local delivery used Docker Mailpit on loopback port 1025 with a test sender and empty credentials. Added authenticated STARTTLS and implicit TLS validation, redacted errors, bounded transport retry and registered-address recovery. External delivery remains blocked on private provider configuration and a controlled mailbox. Verify welcome and reset separately using the README steps.
+
+The read-only workbook export validator listed 108 evidence references across 105 IDs. A dry run using an existing Utopia field succeeded. No workbook content published. See SPEC_IMPORT.md. Comparison guards suppress unsupported rankings.
+
+Ruff, Pyright, ESLint, TypeScript, production build, Alembic checks and 100 backend tests passed with 93.66% coverage. Four Chromium scenarios passed for Mailpit recovery, booking, search-to-detail and comparison persistence. All 105 vehicle routes rendered with specification headings, expected first source links and no horizontal overflow at sampled widths. No media edits, migration or deployment.

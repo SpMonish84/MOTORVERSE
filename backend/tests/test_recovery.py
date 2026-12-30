@@ -10,9 +10,13 @@ from app.services import mail
 
 def test_recovery(client, database, monkeypatch):
     events = []
-    monkeypatch.setattr(
-        mail, "deliver", lambda config, email, name, kind, code="": events.append((kind, code))
-    )
+
+    def capture(config, recipient, name, kind, code=""):
+        assert recipient == email
+        assert name == "Rae Jones"
+        events.append((kind, code))
+
+    monkeypatch.setattr(mail, "deliver", capture)
 
     def boot():
         data = client.get("auth/csrf").json()

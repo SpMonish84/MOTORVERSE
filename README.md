@@ -137,3 +137,28 @@ Browse [cars](http://localhost:3000/cars), [motorcycles](http://localhost:3000/m
 ## Vehicle showrooms · 2026-12-23
 
 Open the [911 GT3 RS](http://localhost:3000/cars/porsche-911-gt3-rs) or [S 1000 RR](http://localhost:3000/motorcycles/bmw-s-1000-rr) from a catalogue. Inspect manufacturer references, switch units, estimate ownership expenses or print specifications. Vehicle pages require a live FastAPI service. The shared showroom supports incomplete records. [Calculation methods](docs/OWNERSHIP.md) and [review limitations](docs/KNOWN_ISSUES.md) describe the evidence boundaries.
+
+## Transactional email
+
+The checked-in example targets the private Mailpit inbox. Local capture never forwards to an internet mailbox. Empty SMTP_HOST disables delivery in development. For real delivery use a verified provider sender and authenticated SMTP submission. Set the following only in the backend process environment or the ignored project-root .env. Replace all placeholders locally. Do not expose SMTP settings to Next.js.
+
+```dotenv
+SMTP_HOST=<provider submission hostname>
+SMTP_PORT=587
+SMTP_STARTTLS=true
+SMTP_SSL=false
+SMTP_USER=<provider SMTP login>
+SMTP_PASSWORD=<provider SMTP credential>
+SMTP_FROM="MOTORVERSE <verified-address@your-domain>"
+FRONTEND_ORIGIN=<actual frontend origin>
+```
+
+For implicit TLS use port 465, SMTP_SSL=true and SMTP_STARTTLS=false. Configure sender authentication and any sandbox recipient approvals in the provider console. In production also set ENVIRONMENT=production, HTTPS FRONTEND_ORIGIN and a persistent private OTP_KEY of at least 32 random characters shared by all workers. Preserve existing keys and database credentials. Restart the API after a change. Leave the development environment in place for loopback HTTP testing.
+
+Delivery runs after a successful transaction. One retry covers transient connection failures and explicit temporary DATA rejection. Lost acknowledgements are never retried automatically. There is no durable mail queue. A mail failure does not undo registration. For a failed OTP request, wait at least 60 seconds before requesting another. Use the newest code within five minutes.
+
+Transport logs identify capture, external or disabled mode without addresses or codes. Acceptance means the SMTP server took responsibility for the message. Verify independently using a controlled fresh registration and recovery request, provider events, inbox and spam folder. Confirm one personalized welcome and one OTP, then complete reset privately. Never post login details, OTPs or raw mail logs.
+
+## Catalogue staging
+
+See [workbook export and dry-run validation](docs/SPEC_IMPORT.md). No import is published by this command.

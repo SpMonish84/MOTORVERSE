@@ -332,6 +332,32 @@ const priorities: Record<string, string[]> = {
   Luxury: ["luxury", "highest"],
   Practicality: ["boot_l", "highest"],
 };
+function compatible(data: Entry[], metric: string) {
+  const first = data[0];
+  if (
+    data.some(
+      ({ vehicle: v }) =>
+        v.competition_only !== first.vehicle.competition_only ||
+        v.slug.startsWith("demo-"),
+    )
+  )
+    return false;
+  if (/^(power_|specific_kw|.*_kw_per_t)/.test(metric)) {
+    const fields = first.sheets[0]?.fields;
+    return Boolean(
+      fields?.power_standard &&
+      fields?.output_basis &&
+      data.every(
+        ({ sheets: [s] }) =>
+          s?.fields.power_standard === fields.power_standard &&
+          s?.fields.output_basis === fields.output_basis,
+      ),
+    );
+  }
+  return !["purchase_price", "launch_price", "ex_showroom", "msrp"].includes(
+    metric,
+  );
+}
 function insight(data: Entry[], cols: Row[], goal: string) {
   const [metric, mode] = priorities[goal],
     values = cols.map((r) => r[metric]),
@@ -341,6 +367,7 @@ function insight(data: Entry[], cols: Row[], goal: string) {
     label +
     ". Check market, price and road eligibility.";
   if (
+    !compatible(data, metric) ||
     data.some(
       ({ vehicle: v, sheets: [s] }) =>
         v.kind !== data[0].vehicle.kind ||
@@ -460,6 +487,7 @@ function Matrix({ data }: { data: Entry[] }) {
                 max = Math.max(...numbers),
                 start = values[ref],
                 chart =
+                  compatible(data, k) &&
                   max > 0 &&
                   numbers.length === values.length &&
                   numbers.length >= 2 &&
@@ -473,7 +501,14 @@ function Matrix({ data }: { data: Entry[] }) {
                   {values.map((n, i) => (
                     <div
                       key={i}
-                      className={n != null && n !== start ? "mvDelta" : ""}
+                      className={
+                        start != null &&
+                        compatible(data, k) &&
+                        n != null &&
+                        n !== start
+                          ? "mvDelta"
+                          : ""
+                      }
                     >
                       {n == null ? (
                         "Not verified"

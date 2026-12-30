@@ -76,6 +76,7 @@ test("filter, refresh, history, list, sorting, pagination, search", async ({
   await search.press("ArrowDown");
   await search.press("Enter");
   await expect(page).toHaveURL(/cars\/porsche-911-gt3-rs$/);
+  await expect(page.locator("#specifications h2")).toBeVisible();
   await page.goto("/cars?q=911%20gt3");
   await expect(page.locator(".machine")).toHaveCount(1);
   await shot(page, "search");

@@ -92,3 +92,7 @@ Upgraded the two vehicle routes to server-validated showrooms. Added the sitemap
 ## 2026-12-29 - Catalogue reference sheets
 
 Added 54 local evidence groups and a 105-row catalogue audit. Detail and comparison views identify reference variants, separate qualified claims from numeric values and restore selections in the current tab. No database or media migration.
+
+## 2026-12-30 - SMTP transport and catalogue staging
+
+Separated development capture and authenticated SMTP configuration. Added a safe retry boundary for transactional messages, validated workbook JSON staging and stricter comparison guards. Existing accounts, live sheets and media are unchanged.

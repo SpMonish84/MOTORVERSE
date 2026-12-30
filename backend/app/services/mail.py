@@ -3,7 +3,9 @@
 import logging
 import smtplib
 import ssl
+import time
 from email.message import EmailMessage
+from email.utils import make_msgid, parseaddr
 from html import escape
 
 from app.core.config import Settings
@@ -56,18 +58,53 @@ def message(config: Settings, email: str, name: str, kind: str, code: str = "") 
     return msg
 
 
-def deliver(config: Settings, email: str, name: str, kind: str, code: str = "") -> None:
-    if not config.smtp_host:
-        return
+def deliver(config: Settings, email: str, name: str, kind: str, code: str = "") -> bool:
+    log = logging.getLogger(__name__)
+    mode = config.mail_mode
+    if mode == "disabled":
+        log.warning("Transactional mail disabled")
+        return False
     try:
         msg = message(config, email, name, kind, code)
-        with smtplib.SMTP(config.smtp_host, config.smtp_port, timeout=8) as smtp:
-            if config.smtp_starttls:
-                smtp.starttls(context=ssl.create_default_context())
-            elif config.environment != "development" or config.smtp_user:
-                raise ValueError("TLS required")
-            if config.smtp_user:
-                smtp.login(config.smtp_user, config.smtp_password.get_secret_value())
-            smtp.send_message(msg)
-    except OSError, ValueError, smtplib.SMTPException:
-        logging.getLogger(__name__).error("Transactional email delivery failed")
+        msg["Message-ID"] = make_msgid(domain=parseaddr(config.smtp_from)[1].split("@")[-1])
+    except ValueError, IndexError, AttributeError:
+        log.error("Mail composition failed")
+        return False
+    for attempt in range(2):
+        submitting = False
+        accepted = False
+        try:
+            host, port = config.smtp_host, config.smtp_port
+            client = (
+                smtplib.SMTP_SSL(host, port, timeout=8, context=ssl.create_default_context())
+                if config.smtp_ssl
+                else smtplib.SMTP(host, port, timeout=8)
+            )
+            with client as smtp:
+                if config.smtp_starttls:
+                    smtp.starttls(context=ssl.create_default_context())
+                if config.smtp_user:
+                    smtp.login(config.smtp_user, config.smtp_password.get_secret_value())
+                submitting = True
+                accepted = not smtp.send_message(msg)
+        except (OSError, ValueError, smtplib.SMTPException) as exc:
+            # A disconnect during DATA can mean successful acceptance. Never replay it.
+            transient = isinstance(
+                exc, (ConnectionError, TimeoutError, smtplib.SMTPServerDisconnected)
+            ) or (isinstance(exc, smtplib.SMTPResponseException) and 400 <= exc.smtp_code < 500)
+            if (
+                not attempt
+                and transient
+                and (not submitting or isinstance(exc, smtplib.SMTPDataError))
+            ):
+                time.sleep(0.5)
+                continue
+            if not accepted:
+                log.error("Mail transport=%s failure=%s", mode, type(exc).__name__)
+                return False
+        if accepted:
+            log.info("Mail transport=%s accepted", mode)
+        else:
+            log.error("Mail transport=%s recipient refused", mode)
+        return accepted
+    return False

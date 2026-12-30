@@ -91,7 +91,8 @@ def test_compare(client: TestClient):
     assert [v["id"] for v in result["vehicles"]] == ids
     rows = {r["key"]: r for r in result["rows"]}
     assert rows["power_kw"]["values"] == [158.9, 386, None]
-    assert rows["power_kw"]["different"] and not rows["dry_kw_per_t"]["comparable"]
+    assert not rows["power_kw"]["comparable"] and rows["power_kw"]["different"] is None
+    assert not rows["dry_kw_per_t"]["comparable"]
     for bad in [ids[:1], ids[:1] * 2, ids * 2]:
         assert client.post("compare", json={"ids": bad}).status_code == 422
     assert client.post("compare", json={"ids": [ids[0], str(uuid4())]}).status_code == 404

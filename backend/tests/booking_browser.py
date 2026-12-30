@@ -39,6 +39,8 @@ def run():
                 SMTP_HOST="127.0.0.1",
                 SMTP_PORT="1025",
                 SMTP_STARTTLS="false",
+                SMTP_SSL="false",
+                SMTP_FROM="MOTORVERSE <no-reply@motorverse.test>",
                 SMTP_USER="",
                 SMTP_PASSWORD="",
             )

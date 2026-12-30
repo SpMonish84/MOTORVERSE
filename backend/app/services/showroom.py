@@ -194,7 +194,11 @@ def pack(row: dict[str, Any]) -> Showroom:
 
 
 def compact(row: dict[str, Any]) -> Specs:
-    sheets = pack(row).sheets
+    return primary_specs(pack(row))
+
+
+def primary_specs(data: Showroom) -> Specs:
+    sheets = data.sheets
     if not sheets:
         return Specs()
     sheet = sheets[0]
