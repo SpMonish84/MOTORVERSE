@@ -120,3 +120,7 @@ Aligned circular paint swatches and wrapped whole options. Added dependent type 
 ## Phase 12G | 2026-12-31
 
 Replaced the default concept landing page with a catalogue showroom. Added vehicle deep links, supported photo views, zoom, fullscreen and device-local garage preferences. Existing original concept builds remain accessible separately.
+
+## Phase 12H | 2026-12-31
+
+Added named custom garage builds, versioned persistence with owner checks, a layered artwork editor, validated pixel uploads and a gated modular rendering path. Existing photography remains the default for all vehicles.

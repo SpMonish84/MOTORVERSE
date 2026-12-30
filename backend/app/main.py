@@ -17,6 +17,7 @@ from app.api.v1.catalog import router as catalog
 from app.api.v1.health import router
 from app.api.v1.recovery import router as recovery
 from app.api.v1.reservations import router as reservations
+from app.api.v1.workshop import router as workshop
 from app.core.config import Settings
 from app.core.database import open_engine
 from app.services.accounts import POLICY
@@ -48,6 +49,7 @@ if not app.state.secure:
         {"http://127.0.0.1:3000", "http://127.0.0.1:3105", "http://localhost:3000"}
     )
 app.include_router(accounts)
+app.include_router(workshop)
 app.include_router(recovery)
 app.include_router(admin)
 app.include_router(reservations)

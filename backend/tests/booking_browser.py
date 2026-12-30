@@ -13,6 +13,7 @@ from alembic import command
 from alembic.config import Config
 
 from app.appointments import calendar
+from app.heritage import import_heritage
 from app.main import settings
 from app.seed import seed
 
@@ -30,10 +31,11 @@ def run():
         db = sa.create_engine(url)
         with db.begin() as conn:
             seed(conn)
+            import_heritage(conn)
             calendar(conn)
         db.dispose()
         env = dict(os.environ, POSTGRES_DB=name, MV_ISOLATED="1", MV_PYTHON=sys.executable)
-        tests = ["booking.spec.ts"]
+        tests = ["booking.spec.ts", "workshop.spec.ts"]
         if env.get("MV_MAILPIT") == "1":
             env.update(
                 SMTP_HOST="127.0.0.1",

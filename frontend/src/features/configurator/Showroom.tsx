@@ -10,7 +10,9 @@ import { usePrefs, toggleId } from "@/stores/preferences";
 import { Loading, Failure } from "../discovery/Shared";
 import Garage from "./Garage";
 import Viewer from "./Viewer";
-import { gallery, models } from "./registry";
+import { Workshop, BuildList } from "./Workshop";
+import { factory, type Asset, type Config, type Draft } from "./buildConfig";
+import { gallery } from "./registry";
 import "./showroom.css";
 
 const brand = (id: string) =>
@@ -50,19 +52,86 @@ export default function Showroom() {
         Vehicle unavailable. <Link href="/configurator">Return to Studio</Link>
       </div>
     );
-  return <Room key={v.id + (account?.id ?? "guest")} v={v} list={list} />;
+  return <OpenRoom key={v.id + (account?.id ?? "guest")} v={v} list={list} />;
 }
 
-function Room({ v, list }: { v: Machine; list: Machine[] }) {
+async function read<T>(path: string): Promise<T> {
+  const r = await fetch("/api/v1/workshop/" + path, {
+    cache: "no-store",
+    signal: AbortSignal.timeout(9000),
+  });
+  if (!r.ok) throw Error("Unavailable");
+  return r.json();
+}
+function OpenRoom({ v, list }: { v: Machine; list: Machine[] }) {
+  const [bid] = useState(() =>
+    new URLSearchParams(location.search).get("build"),
+  );
+  const assets = useQuery({
+    queryKey: ["workshop-assets"],
+    queryFn: () => read<Record<string, Asset>>("assets"),
+  });
+  const build = useQuery({
+    queryKey: ["workshop-build", bid],
+    enabled: !!bid && /^[a-f0-9-]{36}$/.test(bid),
+    gcTime: 0,
+    queryFn: () => read<Draft>(bid!),
+  });
+  if (
+    bid &&
+    (build.isError ||
+      !/^[a-f0-9-]{36}$/.test(bid) ||
+      (build.data && build.data.vehicle_id !== v.id))
+  )
+    return (
+      <section className="notice">
+        Build unavailable.{" "}
+        <a href={"/configurator/" + v.slug}>Start new build</a>
+      </section>
+    );
+  if (assets.isPending || (bid && !build.data)) return <Loading />;
+  const asset = assets.data?.[v.slug];
+  if (
+    build.data &&
+    build.data.config.asset_version !== (asset?.version ?? "photo-v1")
+  )
+    return (
+      <section className="notice">
+        This asset version is unavailable.{" "}
+        <a href={"/configurator/" + v.slug}>Start new build</a>
+      </section>
+    );
+  return <Room v={v} list={list} initial={build.data} asset={asset} />;
+}
+function Room({
+  v,
+  list,
+  initial,
+  asset,
+}: {
+  v: Machine;
+  list: Machine[];
+  initial?: Draft;
+  asset?: Asset;
+}) {
   const { account, saved, selected, update, low, issue } = usePrefs();
   const inGarage = saved.includes(v.id);
   const key = "mv-studio-view:" + (account?.id ?? "guest") + ":" + v.id;
   const frames = gallery(v.slug);
-  const asset = models[v.slug];
+  const [state, setState] = useState(initial?.config ?? factory(asset));
+  const [refresh, refreshList] = useState(0);
+  const [resetCamera, bump] = useState(0);
   const [failed, fail] = useState<string[]>([]);
   const available = frames.filter((p) => !failed.includes(p.src));
   const [view, setView] = useState(() => {
     const defaults = { src: "", zoom: 1 };
+    if (initial)
+      return {
+        src:
+          frames.find((p) => p.src.endsWith("/" + initial.config.photo))?.src ??
+          "",
+        zoom: initial.config.zoom,
+      };
     if (inGarage)
       try {
         const value = JSON.parse(localStorage.getItem(key) ?? "null");
@@ -84,7 +153,19 @@ function Room({ v, list }: { v: Machine; list: Machine[] }) {
   const [show3d, enable] = useState(false);
   const [broken, disable] = useState(false);
   const [camera, preset] = useState("Front quarter");
-  const interactive = !low && !broken && asset?.status === "approved";
+  const config = {
+    ...state,
+    zoom: view.zoom,
+    photo: photo?.src.split("/").pop() ?? "",
+  };
+  function apply(next: Config) {
+    setState(next);
+    setView({
+      src: frames.find((p) => p.src.endsWith("/" + next.photo))?.src ?? "",
+      zoom: next.zoom,
+    });
+  }
+  const interactive = !low && !broken && !!asset;
   const active = interactive && show3d;
   function save() {
     if (!inGarage) update({ saved: toggleId(saved, v.id) });
@@ -139,7 +220,9 @@ function Room({ v, list }: { v: Machine; list: Machine[] }) {
             zoom={view.zoom}
             onZoom={(zoom) => setView({ ...view, zoom })}
             onFail={(src) => fail((old) => [...old, src])}
-            model={active ? asset.src : undefined}
+            model={active ? asset : undefined}
+            config={config}
+            reset={resetCamera}
             camera={camera}
             onModelFail={() => {
               disable(true);
@@ -225,11 +308,45 @@ function Room({ v, list }: { v: Machine; list: Machine[] }) {
               {active ? "Photography" : "View in 3D"}
             </button>
           )}
+          {active && (
+            <>
+              <label>
+                Lighting
+                <select
+                  value={config.environment}
+                  onChange={(e) =>
+                    setState({
+                      ...config,
+                      environment:
+                        e.target.value === "studio" ? "studio" : "garage",
+                    })
+                  }
+                >
+                  <option value="garage">Dark garage</option>
+                  <option value="studio">Neutral studio</option>
+                </select>
+              </label>
+              <button
+                onClick={() => {
+                  preset("Front quarter");
+                  bump((n) => n + 1);
+                }}
+              >
+                Reset camera
+              </button>
+            </>
+          )}
           {active ? (
             <label>
               Camera
               <select value={camera} onChange={(e) => preset(e.target.value)}>
-                {["Front quarter", "Profile", "Rear quarter"].map((x) => (
+                {[
+                  "Front quarter",
+                  "Front",
+                  "Profile",
+                  "Rear",
+                  "Rear quarter",
+                ].map((x) => (
                   <option key={x}>{x}</option>
                 ))}
               </select>
@@ -283,6 +400,20 @@ function Room({ v, list }: { v: Machine; list: Machine[] }) {
           </div>
         </aside>
       </div>
+      <Workshop
+        slug={v.slug}
+        vehicle={v.id}
+        initial={initial}
+        config={config}
+        change={apply}
+        asset={active ? asset : undefined}
+        reset={() => {
+          apply(factory(asset));
+          preset("Front quarter");
+          bump((n) => n + 1);
+        }}
+        onSaved={() => refreshList((n) => n + 1)}
+      />
       <section className="roomSpecs">
         <h2>Specifications</h2>
         {stats.length ? (
@@ -310,6 +441,7 @@ function Room({ v, list }: { v: Machine; list: Machine[] }) {
               {brand(m.brand)} {m.name}
             </button>
           ))}
+        <BuildList refresh={refresh} />
         <Garage />
         <Link prefetch={false} href="/configurator/gt">
           Original GT concept

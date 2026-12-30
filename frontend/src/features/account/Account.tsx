@@ -1,4 +1,5 @@
 "use client";
+import { BuildList } from "../configurator/Workshop";
 import { VehiclePhoto } from "../showroom/VehiclePhoto";
 import { ModelName } from "@/components/ModelName";
 import { Upcoming } from "@/features/appointments/Booking";
@@ -321,10 +322,13 @@ export default function Account({ view }: { view: string }) {
         <div className="row9">
           <Link href="/cars">Explore cars ↗</Link>
           <Link href="/motorcycles">Motorcycles ↗</Link>
-          <Link href="/configurator">Open Studio ↗</Link>
+          <Link className="startWorkshop" href="/configurator#workshop">
+            Build Custom Vehicle ↗
+          </Link>
         </div>
       </div>
       {result}
+      {(view === "garage" || view === "builds") && <BuildList />}
       {home && (
         <>
           <div className="stats9">
@@ -404,6 +408,7 @@ export default function Account({ view }: { view: string }) {
                 </h3>
                 {!home && (
                   <div className="row9">
+                    <Link href={"/configurator/" + v.slug}>Edit in Studio</Link>
                     <button
                       disabled={
                         !selected.includes(v.id) && selected.length >= 4

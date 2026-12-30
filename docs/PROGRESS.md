@@ -142,3 +142,9 @@ Verified circular colour controls and intact words on representative car and bik
 Studio now opens the selected catalogue slug. All 105 local model selections loaded their mapped source images. Four Studio and legacy concept tests plus two homepage regression cases passed, including garage recovery, colour views, low data, fallback and responsive checks at 320, 390, 768 and 1440 px. ESLint, TypeScript and the production build passed.
 
 In one local production Chrome sample with reduced motion and WebGL disabled, the first image decoded at 560 ms (1440 px) and 476 ms (390 px) from navigation start. Image transfers were 17,910 and 10,296 bytes, script transfers 282,882 and 280,531 bytes and model requests zero. These measurements include local server caching. Hosted performance and model rendering require separate validation.
+
+## Phase 12H | 2026-12-31
+
+Verified 105 Studio selections using private local references. Six focused browser scenarios passed, including deep links, legacy fallback, graphics failure, booking and a disposable garage account reopened in another browser context. Checked mobile and desktop layouts, invalid PNG rejection, permission gating, undo/redo, reset, duplicate, update and deletion. The backend suite passed 105 tests at 93.45% coverage. Migration mv0006, Alembic drift check, Ruff, Pyright, ESLint, TypeScript and production build passed.
+
+One local Chrome production sample measured 609 ms to decode the default photo at 1440 px and 685 ms at 390 px. Image transfer was 17,910 and 10,296 bytes respectively. No model requests were issued. These are browser measurements on loopback with reduced motion and WebGL disabled. No licensed hardware rendering benchmark is available. Next step is asset review per STUDIO_ASSETS.md.

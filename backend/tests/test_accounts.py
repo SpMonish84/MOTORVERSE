@@ -369,3 +369,87 @@ def test_last_admin(deletion_client, database):
         db.execute(
             users.update().where(users.c.email_normalized == info["email"]).values(role="member")
         )
+
+
+def test_workshop_builds(deletion_client, database, monkeypatch):
+    import base64
+    from contextlib import closing
+
+    from app.api.v1 import workshop
+
+    c = deletion_client
+    info = register(c)
+    with database.connect() as db:
+        vid = str(
+            db.scalar(sa.select(vehicles.c.id).where(vehicles.c.slug == "porsche-911-gt3-rs"))
+        )
+    cfg = {
+        "version": 1,
+        "asset_version": "photo-v1",
+        "components": {},
+        "materials": {},
+        "decals": [],
+        "zoom": 1.25,
+    }
+    draft = {"name": "Road", "vehicle_id": vid, "config": cfg}
+    path = "workshop"
+    for patch in (
+        {"components": {"wheel": "wrong"}},
+        {"materials": {"paint": "red"}},
+        {"zoom": 9},
+        {"version": 2},
+    ):
+        assert c.post(path, json=dict(draft, config={**cfg, **patch})).status_code == 422
+    layer = {
+        "kind": "upload",
+        "x": 50,
+        "y": 50,
+        "scale": 100,
+        "rotation": 0,
+        "colour": "#ffffff",
+        "pixels": base64.b64encode(bytes(96 * 96 * 4)).decode(),
+    }
+    cfg["decals"] = [layer]
+    assert c.post(path, json=draft).status_code == 422
+    layer["permission"] = True
+    first = c.post(path, json=draft).json()
+    url = path + "/" + first["id"]
+    layer["pixels"] = "bad"
+    assert c.post(path, json=draft).status_code == 422
+    cfg["decals"] = []
+    second = c.post(path, json=dict(draft, name="Copy")).json()
+    assert second["id"] != first["id"]
+    assert c.post(url, json=dict(draft, revision=1, name="Updated")).is_success
+    assert c.post(url, json=dict(draft, revision=1)).status_code == 409
+    with closing(
+        TestClient(app, base_url="http://testserver/api/v1/", client=("workshop-device", 6000))
+    ) as other:
+        assert other.get(path).status_code == 401
+        bootstrap(other)
+        assert other.post("auth/login", json=info).is_success
+        bootstrap(other)
+        assert other.get(url).json()["name"] == "Updated"
+        assert len(other.get(path).json()) == 2
+        assert other.post("auth/logout", json={}).is_success
+        register(other)
+        assert other.get(path).json() == []
+        assert other.get(url).status_code == 404
+        assert other.post(url, json=dict(draft, revision=2)).status_code == 404
+        assert other.post(url + "/delete", json={}).status_code == 404
+    assert c.post(url + "/delete", json={}).is_success
+    assert c.get(url).status_code == 404
+    monkeypatch.setattr(
+        workshop,
+        "assets",
+        {
+            "porsche-911-gt3-rs": {
+                "approved": True,
+                "version": "sample",
+                "components": {"wheel": {"choices": {"a": {}}}},
+            }
+        },
+    )
+    cfg.update(asset_version="sample", components={"wheel": "a"})
+    assert c.post(path, json=draft).is_success
+    cfg.update(components={"wheel": "b"})
+    assert c.post(path, json=draft).status_code == 422

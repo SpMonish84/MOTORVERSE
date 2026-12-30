@@ -74,3 +74,7 @@ The two homepage comparison slots use existing same-tab storage scoped to the cu
 ## Phase 12G | 2026-12-31
 
 No manufacturer-specific 3D files are approved. The lazy model viewer remains untested with actual assets. Camera and colour choices are limited to existing views. Garage vehicle IDs use the existing store. Photo and zoom preferences are device-local. All 105 private references loaded by slug, which does not prove exact visual identity or public rights. Public-only gallery inspection found 18 files covering 17 entries. The other 88 need approved photography.
+
+## Phase 12H | 2026-12-31
+
+No approved modular GLBs or replacement parts are available. Livery editing works on a separate flat sheet. Vehicle UV projection, orbit presets, materials, component swaps and lighting require real car and motorcycle assets for validation. Model and texture compression is an offline acceptance requirement. Photo references still require rights review. Named builds now sync through PostgreSQL. Quick photo preferences remain device-local.

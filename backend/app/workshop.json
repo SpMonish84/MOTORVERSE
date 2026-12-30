@@ -1,0 +1,34 @@
+{
+  "porsche-911-gt3-rs": {
+    "approved": false,
+    "status": "missing"
+  },
+  "ferrari-296-gtb": {
+    "approved": false,
+    "status": "missing"
+  },
+  "lamborghini-revuelto": {
+    "approved": false,
+    "status": "missing"
+  },
+  "yamaha-r1m-2015": {
+    "approved": false,
+    "status": "missing"
+  },
+  "yamaha-r1m-2020": {
+    "approved": false,
+    "status": "missing"
+  },
+  "yamaha-r1m-2025": {
+    "approved": false,
+    "status": "missing"
+  },
+  "kawasaki-ninja-h2r": {
+    "approved": false,
+    "status": "missing"
+  },
+  "bmw-s-1000-rr": {
+    "approved": false,
+    "status": "missing"
+  }
+}

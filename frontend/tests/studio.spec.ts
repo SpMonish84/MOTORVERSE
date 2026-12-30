@@ -1,7 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { preview } from "./preview";
 import { publicPhotos } from "../src/features/showroom/media";
-import { models } from "../src/features/configurator/registry";
 
 test("Studio selects the full catalogue with matching media and no generic models", async ({
   page,
@@ -69,10 +68,8 @@ test("Studio selects the full catalogue with matching media and no generic model
     }
   }
   console.log("Loaded Studio images", count);
-  await expect(page.locator("canvas")).toHaveCount(0);
-  expect(
-    Object.values(models).every((m) => m.status === "missing"),
-  ).toBeTruthy();
+  await expect(page.locator(".roomStage canvas")).toHaveCount(0);
+  expect(await (await request.get("/api/v1/workshop/assets")).json()).toEqual({});
 });
 
 test("Studio deep links, photographed colours, zoom, garage and responsive layout", async ({

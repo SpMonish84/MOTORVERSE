@@ -115,3 +115,9 @@ POST /api/v1/compare/studio accepts the existing comparison request body with tw
 ## MOTORVERSE Studio · 2026-12-24
 
 GET /api/v1/configurations/concepts/{slug} accepts r-sport or gt and returns a stable UUID, revision, option catalog, conflicts, package guidance and a simulated USD base. Pass that UUID and up to 32 distinct option_ids to POST /api/v1/configurations/preview with revision 1. The existing preview response adds a rules array. See [examples](CONFIGURATION_RULES.md).
+
+## Studio custom builds | Phase 12H
+
+GET /api/v1/workshop/assets lists approved model capabilities. All other workshop calls require a member session. Writes use the existing Origin and CSRF checks. GET /api/v1/workshop lists only the caller's summaries. GET /api/v1/workshop/{id} reads one owned build. POST to the collection creates an independent build, including a duplicate. POST to its ID updates the same vehicle with the current revision, returning 409 on stale edits. POST to /api/v1/workshop/{id}/delete deletes the owned row. Missing or foreign IDs return 404 for authenticated callers.
+
+Migration mv0006 adds workshop_builds with a user cascade, vehicle reference, timestamps, revision, name and JSONB config. Back up before downgrading because downgrade drops this table. Version 1 stores asset_version, component and material IDs, a photo basename, zoom, environment and ordered decals. Artwork supports 12 layers and one permission-confirmed PNG up to 1 MiB and 2048 pixels per side. The browser decodes to one 96 by 96 RGBA tile. The API accepts only its bounded base64 pixel data, never the original file. The existing 64 KiB JSON request limit remains. Up to 50 named builds per account are supported. Guest artwork is temporary until saved while signed in.

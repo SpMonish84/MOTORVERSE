@@ -376,3 +376,14 @@ builds = table(
     C("slug in ('gt','r-sport')"),
     U("user_id", "import_key"),
 )
+
+workshop = table(
+    "workshop_builds",
+    ref("user_id", "users", False, "CASCADE"),
+    ref("vehicle_id", "vehicles"),
+    field("name"),
+    field("revision", sa.Integer),
+    field("config", JSONB),
+    C("char_length(name) BETWEEN 1 AND 60"),
+    C("revision > 0"),
+)

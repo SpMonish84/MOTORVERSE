@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { Maximize2, Minimize2, Plus, Minus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { usePrefs } from "@/stores/preferences";
+import type { Asset, Config } from "./buildConfig";
 import type { Photo } from "../showroom/media";
 
 const Model = dynamic(() => import("./StudioModel"), {
@@ -15,7 +16,9 @@ type Props = {
   zoom: number;
   onZoom: (z: number) => void;
   onFail: (src: string) => void;
-  model?: string;
+  model?: Asset;
+  config: Config;
+  reset: number;
   camera: string;
   onModelFail: () => void;
 };
@@ -26,6 +29,8 @@ export default function Viewer({
   onZoom,
   onFail,
   model,
+  config,
+  reset,
   camera,
   onModelFail,
 }: Props) {
@@ -48,7 +53,13 @@ export default function Viewer({
   const stage = (
     <div className="roomStage">
       {model ? (
-        <Model src={model} camera={camera} fail={onModelFail} />
+        <Model
+          asset={model}
+          config={config}
+          reset={reset}
+          camera={camera}
+          fail={onModelFail}
+        />
       ) : !photo ? (
         <p>Photography unavailable</p>
       ) : !visible ? (
