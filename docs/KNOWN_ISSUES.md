@@ -60,3 +60,7 @@ Mailpit confirmed local receipt only. Provider login, sender authorization and e
 ## 2026-12-30 - Phase 12D dependencies
 
 The environment still uses Mailpit. Real welcome, OTP and password-change receipt require an owner-selected provider, verified sender, private SMTP configuration and a controlled recipient. Follow README. No owner workbook or matching structured export was found. The old one-field test fixture is ineligible. All 105 audit rows have outstanding fields. See CATALOGUE_AUDIT.csv and SPEC_IMPORT.md.
+
+## Workbook and Gmail follow-up
+
+The workbook is now available. A reviewed subset was applied, superseding the earlier missing-workbook note. All 105 records still have research gaps. Differing years or markets such as the 2024 US GT-R NISMO versus the 2017 reference remain separate. Seven manufacturer-directory placeholders and the other context-only records remain unresolved. External SMTP submission and the three inbox receipts remain unverified.

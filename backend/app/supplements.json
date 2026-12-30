@@ -1,0 +1,1323 @@
+{
+  "koenigsegg-jesko": {
+    "vehicle_id": "07da1fb4-80eb-4fcd-a633-16c81bc0fbde",
+    "catalogue_variant": null,
+    "variant": "Jesko Attack",
+    "year": null,
+    "market": "Global",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://www.koenigsegg.com/technical-specifications-jesko-attack",
+        "title": "Koenigsegg Jesko Attack · Undated · Global",
+        "fields": {
+          "displacement_cc": 5000,
+          "output_basis": "Fuel-dependent",
+          "transmission": "9-speed LST",
+          "bore_mm": 92,
+          "stroke_mm": 95.25,
+          "compression_ratio": 9,
+          "fuel_type": "Petrol or E85",
+          "fuel_delivery": "Sequential multipoint injection",
+          "front_brakes": "410 × 38 mm ventilated ceramic, six-piston",
+          "rear_brakes": "395 × 32 mm ventilated ceramic, four-piston",
+          "clutch": "Multiple wet multi-disc clutches",
+          "front_suspension": "Double wishbone, pushrod-actuated adjustable suspension",
+          "rear_suspension": "Double wishbone, pushrod-actuated adjustable suspension"
+        }
+      },
+      {
+        "source": "https://www.koenigsegg.com/index.php/technical-specifications-jesko-attack",
+        "title": "Koenigsegg Jesko Attack · Undated · Global",
+        "fields": {
+          "width_mm": 2030,
+          "height_mm": 1210,
+          "wheelbase_mm": 2700,
+          "tank_l": 72,
+          "tyres": "265/35 R20 / 325/30 R21"
+        }
+      },
+      {
+        "source": "https://www.koenigsegg.com/history",
+        "title": "Koenigsegg Jesko Attack · Undated · Global",
+        "fields": {
+          "release_date": "2019 Geneva Motor Show debut"
+        }
+      }
+    ],
+    "catalogue_year": null
+  },
+  "rimac-nevera": {
+    "vehicle_id": "f9203213-62bb-40b6-8c64-d84d0f57c8ff",
+    "catalogue_variant": null,
+    "variant": "Nevera",
+    "year": null,
+    "market": "Global",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://www.rimac-automobili.com/nevera/",
+        "title": "Rimac Nevera · Undated · Global",
+        "fields": {
+          "output_basis": "Combined electric",
+          "drivetrain": "AWD",
+          "transmission": "Single-speed",
+          "gears": 1,
+          "range_km": 489,
+          "range_standard": "WLTP",
+          "equipment": "150 units; carbon monocoque",
+          "length_mm": 4745,
+          "width_mm": 2052,
+          "height_mm": 1240,
+          "wheelbase_mm": 2745,
+          "front_brakes": "390 mm CCMR, six-piston",
+          "rear_brakes": "390 mm CCMR, six-piston",
+          "tyres": "275/35 R20 / 315/35 R20 Michelin Pilot Sport 4S",
+          "front_suspension": "Double wishbone, electronically adjustable dampers, hydraulic lift",
+          "rear_suspension": "Double wishbone, electronically adjustable dampers"
+        }
+      },
+      {
+        "source": "https://www.rimac-automobili.com/nevera/design/",
+        "title": "Rimac Nevera · Undated · Global",
+        "fields": {
+          "colour": "Gunpowder Grey; P5 Silver; e-racing blue; Polar White; Riviera Blue; bespoke",
+          "consumption": "30.0 kWh/100 km WLTP combined"
+        }
+      }
+    ],
+    "catalogue_year": null
+  },
+  "lotus-evija": {
+    "vehicle_id": "b2eca649-2010-43fd-8f69-38d6056ed3a4",
+    "catalogue_variant": null,
+    "variant": "Evija",
+    "year": null,
+    "market": "Global",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://www.lotuscars.com/en/press/models/evija?channel=app",
+        "title": "Lotus Evija · Undated · Global",
+        "fields": {
+          "motor_configuration": "Four electric motors",
+          "drivetrain": "AWD"
+        }
+      }
+    ],
+    "catalogue_year": null
+  },
+  "yamaha-r15-v1": {
+    "vehicle_id": "3383a3de-80dc-5786-9839-cadc1b062c6e",
+    "catalogue_variant": "V1",
+    "variant": "V1",
+    "year": null,
+    "market": "India",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/news/2011/0907/yzf-r15.html",
+        "title": "Yamaha V1 · 2008 · India",
+        "fields": {
+          "engine_configuration": "150 cc class liquid-cooled",
+          "tyres": "80/90-17 front; 100/80-17 rear"
+        }
+      }
+    ],
+    "catalogue_year": 2008
+  },
+  "yamaha-r15-v2": {
+    "vehicle_id": "caeba905-4e7e-5670-a80d-c96ab727dc3e",
+    "catalogue_variant": "V2",
+    "variant": "V2",
+    "year": null,
+    "market": "India",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/news/2011/0907/yzf-r15.html",
+        "title": "Yamaha V2 · 2011 · India",
+        "fields": {
+          "engine_configuration": "150 cc class liquid-cooled",
+          "colour": "Deep Purplish Blue Metallic Y; Black Metallic X; Vivid Red Cocktail 1",
+          "equipment": "Long aluminium swingarm; updated ECU; split seat"
+        }
+      }
+    ],
+    "catalogue_year": 2011
+  },
+  "yamaha-r15-id-2017": {
+    "vehicle_id": "523c6143-7448-5962-9341-062cb5c7c42e",
+    "catalogue_variant": "VVA Indonesia",
+    "variant": "VVA Indonesia",
+    "year": null,
+    "market": "Indonesia",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/jp/news/2017/0331/yzf-r15.html",
+        "title": "Yamaha VVA Indonesia · 2017 · Indonesia",
+        "fields": {
+          "release_date": "April 2017 Indonesia",
+          "equipment": "VVA; twin LED headlights"
+        }
+      },
+      {
+        "source": "https://www.yamaha-motor.co.id/archives/news/corporate/2017/04/jadilah-pemilik-pertama-yamaha-all-new-r15-vva155-di-indonesia-dan-dapatkan-t-shirt-46-asia/",
+        "title": "Yamaha VVA Indonesia · 2017 · Indonesia",
+        "fields": {
+          "engine_configuration": "SOHC four-valve VVA single",
+          "cylinders": 1,
+          "fuel_type": "Petrol",
+          "power_kw": 14.2,
+          "power_rpm": 10000,
+          "torque_nm": 14.7,
+          "torque_rpm": 8500,
+          "bore_mm": 58,
+          "stroke_mm": 58.7,
+          "compression_ratio": 11.6,
+          "fuel_delivery": "EFI",
+          "transmission": "Manual constant mesh",
+          "clutch": "Wet multiplate assist/slipper",
+          "wet_kg": 137,
+          "length_mm": 1990,
+          "width_mm": 725,
+          "height_mm": 1135,
+          "wheelbase_mm": 1325,
+          "clearance_mm": 155,
+          "seat_height_mm": 815,
+          "tank_l": 11,
+          "rear_suspension": "Link-type monoshock",
+          "front_brakes": "Disc",
+          "rear_brakes": "Disc",
+          "tyres": "100/80-17 52P / 140/70-17 66S"
+        }
+      },
+      {
+        "source": "https://www.yamaha-motor.co.id/archives/news/corporate/2017/03/yamaha-umumkan-harga-all-new-r15-di-indonesia-jangan-lewatkan-booking-online/",
+        "title": "Yamaha VVA Indonesia · 2017 · Indonesia",
+        "fields": {
+          "colour": "Racing Blue; Matte Black; Red"
+        }
+      }
+    ],
+    "catalogue_year": 2017
+  },
+  "yamaha-r15-jp-2023": {
+    "vehicle_id": "ac56d9b2-3113-5326-ae67-bbcbfdcc7d02",
+    "catalogue_variant": "ABS Japan",
+    "variant": "ABS Japan",
+    "year": null,
+    "market": "Japan",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/jp/news/2023/0921/yzf-r15.html",
+        "title": "Yamaha ABS Japan · 2023 · Japan",
+        "fields": {
+          "fuel_delivery": "Injection",
+          "release_date": "2023-10-16 Japan",
+          "equipment": "ABS; VVA"
+        }
+      },
+      {
+        "source": "https://www.yamaha-motor.co.jp/mc/spec-data/secret/yzf-r15-2023.html",
+        "title": "Yamaha ABS Japan · 2023 · Japan",
+        "fields": {
+          "cylinders": 1,
+          "fuel_type": "Regular unleaded petrol",
+          "power_rpm": 10000,
+          "torque_nm": 14,
+          "torque_rpm": 7500,
+          "bore_mm": 58,
+          "stroke_mm": 58.7,
+          "compression_ratio": 11.6,
+          "transmission": "Constant mesh 6-speed",
+          "gears": 6,
+          "clutch": "Wet multiplate",
+          "length_mm": 1990,
+          "width_mm": 725,
+          "height_mm": 1135,
+          "wheelbase_mm": 1325,
+          "clearance_mm": 170,
+          "seat_height_mm": 815,
+          "tank_l": 11,
+          "front_suspension": "Telescopic",
+          "rear_suspension": "Swingarm",
+          "front_brakes": "Hydraulic single disc",
+          "rear_brakes": "Hydraulic single disc",
+          "tyres": "100/80-17 52P / 140/70-17 66S",
+          "consumption": "50.2 km/L WMTC class 2-2 (1 rider)",
+          "launch_price": "JPY 550,000 (Japan launch MSRP including tax)"
+        }
+      }
+    ],
+    "catalogue_year": 2023
+  },
+  "yamaha-r125-jp-2023": {
+    "vehicle_id": "51a900bf-329b-5a84-a0fd-d0d3bc1d68d6",
+    "catalogue_variant": "ABS Japan",
+    "variant": "ABS Japan",
+    "year": null,
+    "market": "Japan",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/jp/news/2023/0921/yzf-r15.html",
+        "title": "Yamaha ABS Japan · 2023 · Japan",
+        "fields": {
+          "fuel_delivery": "Injection",
+          "release_date": "2023-10-16 Japan",
+          "equipment": "ABS; VVA"
+        }
+      },
+      {
+        "source": "https://www.yamaha-motor.co.jp/mc/spec-data/secret/yzf-r125-2023.html",
+        "title": "Yamaha ABS Japan · 2023 · Japan",
+        "fields": {
+          "cylinders": 1,
+          "fuel_type": "Regular unleaded petrol",
+          "power_rpm": 10000,
+          "torque_nm": 12,
+          "torque_rpm": 8000,
+          "bore_mm": 52,
+          "stroke_mm": 58.7,
+          "compression_ratio": 11.2,
+          "transmission": "Constant mesh 6-speed",
+          "gears": 6,
+          "clutch": "Wet multiplate",
+          "length_mm": 2030,
+          "width_mm": 725,
+          "height_mm": 1135,
+          "wheelbase_mm": 1325,
+          "clearance_mm": 170,
+          "seat_height_mm": 815,
+          "tank_l": 11,
+          "front_suspension": "Telescopic",
+          "rear_suspension": "Swingarm",
+          "front_brakes": "Hydraulic single disc",
+          "rear_brakes": "Hydraulic single disc",
+          "tyres": "100/80-17 52P / 140/70-17 66S",
+          "consumption": "49.4 km/L WMTC class 2-2 (1 rider)",
+          "launch_price": "JPY 517,000 (Japan launch MSRP including tax)"
+        }
+      }
+    ],
+    "catalogue_year": 2023
+  },
+  "yamaha-r25-2014": {
+    "vehicle_id": "ead5bad7-6c17-5c5e-9428-a50cde2382db",
+    "catalogue_variant": "First release",
+    "variant": "First release",
+    "year": null,
+    "market": "Indonesia",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/jp/news/2014/0520/yzf-r25.html",
+        "title": "Yamaha First release · 2014 · Indonesia",
+        "fields": {
+          "displacement_cc": 249,
+          "cooling": "Liquid",
+          "power_kw": 26.5,
+          "power_rpm": 12000,
+          "torque_nm": 22.6,
+          "torque_rpm": 10000,
+          "bore_mm": 60,
+          "stroke_mm": 44.1,
+          "length_mm": 2090,
+          "width_mm": 720,
+          "height_mm": 1135,
+          "seat_height_mm": 780,
+          "tank_l": 14,
+          "release_date": "July 2014 Indonesia",
+          "launch_price": "IDR 53,000,000 (Launch Jakarta)"
+        }
+      },
+      {
+        "source": "https://global.yamaha-motor.com/news/2014/0520/yzf-r25.html",
+        "title": "Yamaha First release · 2014 · Indonesia",
+        "fields": {
+          "engine_configuration": "Liquid-cooled DOHC parallel twin",
+          "fuel_type": "Petrol",
+          "fuel_delivery": "Fuel injection",
+          "transmission": "6-speed constant mesh",
+          "gears": 6,
+          "front_suspension": "Telescopic fork",
+          "rear_suspension": "Swingarm, linked monoshock",
+          "front_brakes": "Hydraulic single disc",
+          "rear_brakes": "Hydraulic single disc",
+          "tyres": "110/70-17; 140/70-17"
+        }
+      }
+    ],
+    "catalogue_year": 2014
+  },
+  "yamaha-r3-2015": {
+    "vehicle_id": "b0e188d1-47b8-5f3c-b064-698e9fc0db6d",
+    "catalogue_variant": "First release",
+    "variant": "First release",
+    "year": null,
+    "market": "Global",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/news/2014/1017/yzf-r3.html",
+        "title": "Yamaha First release · 2015 · Global",
+        "fields": {
+          "release_date": "Late January 2015 North America"
+        }
+      }
+    ],
+    "catalogue_year": 2015
+  },
+  "yamaha-r3-jp-2025": {
+    "vehicle_id": "4d52bbf5-335a-5e07-858d-15e9905e3f6b",
+    "catalogue_variant": "ABS Japan 2025",
+    "variant": "ABS Japan 2025",
+    "year": null,
+    "market": "Japan",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/jp/news/2025/0318/yzf-r3.html",
+        "title": "Yamaha ABS Japan 2025 · 2025 · Japan",
+        "fields": {
+          "cylinders": 2,
+          "release_date": "2025-04-24 Japan",
+          "equipment": "ABS; assist/slipper clutch; Y-Connect; USB",
+          "colour": "Blue; Matte Dark Grey; Matte Pearl White"
+        }
+      }
+    ],
+    "catalogue_year": 2025
+  },
+  "yamaha-r25-jp-2025": {
+    "vehicle_id": "dc0185f1-df8c-54d8-83f5-71fadfa9fb99",
+    "catalogue_variant": "ABS Japan 2025",
+    "variant": "ABS Japan 2025",
+    "year": null,
+    "market": "Japan",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/jp/news/2025/0318/yzf-r3.html",
+        "title": "Yamaha ABS Japan 2025 · 2025 · Japan",
+        "fields": {
+          "cylinders": 2,
+          "release_date": "2025-04-24 Japan",
+          "equipment": "ABS; assist/slipper clutch; Y-Connect; USB",
+          "colour": "Blue; Matte Dark Grey; Matte Pearl White"
+        }
+      }
+    ],
+    "catalogue_year": 2025
+  },
+  "yamaha-r25-jp-2022": {
+    "vehicle_id": "315b8b7f-388d-5f3a-a5cc-f81efd17acfd",
+    "catalogue_variant": "ABS Japan 2022",
+    "variant": "ABS Japan 2022",
+    "year": null,
+    "market": "Japan",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/jp/news/2022/0422/yzf-r25.html",
+        "title": "Yamaha ABS Japan 2022 · 2022 · Japan",
+        "fields": {
+          "displacement_cc": 249,
+          "cylinders": 2,
+          "power_kw": 26,
+          "power_rpm": 12000,
+          "torque_nm": 23,
+          "torque_rpm": 10000,
+          "length_mm": 2090,
+          "width_mm": 730,
+          "height_mm": 1140,
+          "seat_height_mm": 780,
+          "wheelbase_mm": 1380,
+          "clearance_mm": 160,
+          "tank_l": 14,
+          "bore_mm": 60,
+          "stroke_mm": 44.1,
+          "release_date": "2022-05-25 Japan",
+          "launch_price": "JPY 668,800 (Base launch Japan)",
+          "equipment": "ABS",
+          "engine_configuration": "Liquid-cooled DOHC parallel twin",
+          "fuel_type": "Regular unleaded petrol",
+          "cooling": "Liquid",
+          "compression_ratio": 11.6,
+          "fuel_delivery": "Fuel injection",
+          "transmission": "Constant mesh 6-speed",
+          "gears": 6,
+          "clutch": "Wet multiplate",
+          "front_brakes": "Hydraulic single disc",
+          "rear_brakes": "Hydraulic single disc",
+          "front_suspension": "Telescopic fork",
+          "rear_suspension": "Swingarm",
+          "tyres": "110/70-17 54S / 140/70-17 66S",
+          "colour": "Blue; black; orange"
+        }
+      }
+    ],
+    "catalogue_year": 2022
+  },
+  "yamaha-r6-1999": {
+    "vehicle_id": "25824bd8-1208-554d-b80d-ce280700cfba",
+    "catalogue_variant": "R6 1999",
+    "variant": "R6 1999",
+    "year": null,
+    "market": "Global",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/news/1998/0826/yzf-r6.html",
+        "title": "Yamaha R6 1999 · 1999 · Global",
+        "fields": {
+          "engine_configuration": "Liquid DOHC inline-four",
+          "cylinders": 4,
+          "bore_mm": 65.5,
+          "stroke_mm": 44.5,
+          "compression_ratio": 12.4,
+          "power_rpm": 13000,
+          "torque_rpm": 11500,
+          "dry_kg": 169,
+          "length_mm": 2025,
+          "width_mm": 690,
+          "height_mm": 1105,
+          "seat_height_mm": 820,
+          "wheelbase_mm": 1380,
+          "clearance_mm": 135,
+          "tank_l": 17,
+          "front_brakes": "298 mm discs",
+          "rear_brakes": "220 mm disc"
+        }
+      }
+    ],
+    "catalogue_year": 1999
+  },
+  "yamaha-r6-2006": {
+    "vehicle_id": "78488e9d-df0b-5bd2-8519-0d151a54b3ac",
+    "catalogue_variant": "R6 2006",
+    "variant": "R6 2006",
+    "year": null,
+    "market": "Global",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/news/2005/0929/yzf-r6.html",
+        "title": "Yamaha R6 2006 · 2006 · Global",
+        "fields": {
+          "engine_configuration": "Liquid DOHC inline-four",
+          "cylinders": 4,
+          "power_rpm": 14500,
+          "torque_rpm": 12000,
+          "length_mm": 2040,
+          "width_mm": 700,
+          "height_mm": 1100,
+          "seat_height_mm": 850,
+          "wheelbase_mm": 1380,
+          "bore_mm": 67,
+          "stroke_mm": 42.5,
+          "tank_l": 17.5
+        }
+      }
+    ],
+    "catalogue_year": 2006
+  },
+  "yamaha-r6-2008": {
+    "vehicle_id": "af7d3a0c-7c27-58ee-96cb-2f5f0289dffb",
+    "catalogue_variant": "R6 2008",
+    "variant": "R6 2008",
+    "year": null,
+    "market": "Global",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/news/2007/1024/tms-08.html",
+        "title": "Yamaha R6 2008 · 2008 · Global",
+        "fields": {
+          "engine_configuration": "Liquid DOHC inline-four",
+          "cylinders": 4,
+          "power_rpm": 14500,
+          "torque_nm": 65.8,
+          "torque_rpm": 11000,
+          "dry_kg": 166,
+          "length_mm": 2040,
+          "width_mm": 705,
+          "height_mm": 1100,
+          "tank_l": 17.3
+        }
+      }
+    ],
+    "catalogue_year": 2008
+  },
+  "yamaha-r6-2017": {
+    "vehicle_id": "6b81d373-f8fb-5565-97ad-0cb6bf5396e8",
+    "catalogue_variant": "R6 2017",
+    "variant": "R6 2017",
+    "year": null,
+    "market": "USA",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/news/2016/1014/yzf-r6.html",
+        "title": "Yamaha R6 2017 · 2017 · USA",
+        "fields": {
+          "engine_configuration": "Liquid DOHC inline-four",
+          "cylinders": 4,
+          "length_mm": 2040,
+          "width_mm": 695,
+          "height_mm": 1150,
+          "seat_height_mm": 850,
+          "wheelbase_mm": 1375,
+          "bore_mm": 67,
+          "stroke_mm": 42.5,
+          "tank_l": 17,
+          "front_brakes": "320 mm front discs",
+          "equipment": "ABS; traction control"
+        }
+      }
+    ],
+    "catalogue_year": 2017
+  },
+  "yamaha-r7-1999": {
+    "vehicle_id": "63522151-1884-5c0a-9005-52d024e75109",
+    "catalogue_variant": "R7 1999",
+    "variant": "R7 1999",
+    "year": null,
+    "market": "Global",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/showroom/cp/collection/yzf-r7_ow02/",
+        "title": "Yamaha R7 1999 · 1999 · Global",
+        "fields": {
+          "engine_configuration": "Liquid DOHC 5-valve inline-four",
+          "cylinders": 4,
+          "power_rpm": 11000,
+          "torque_rpm": 9000,
+          "length_mm": 2060,
+          "width_mm": 720,
+          "height_mm": 1125,
+          "equipment": "OW02 limited 500",
+          "fuel_type": "Petrol",
+          "cooling": "Liquid",
+          "fuel_delivery": "Twin injector system",
+          "front_suspension": "Öhlins inverted fork",
+          "rear_suspension": "Öhlins rear unit"
+        }
+      }
+    ],
+    "catalogue_year": 1999
+  },
+  "yamaha-r7-2022": {
+    "vehicle_id": "6e44a02f-9de9-5c83-a167-4096d21fb4a1",
+    "catalogue_variant": "R7 2022",
+    "variant": "R7 2022",
+    "year": null,
+    "market": "Japan",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/jp/news/2021/1216/yzf-r7.html",
+        "title": "Yamaha R7 2022 · 2022 · Japan",
+        "fields": {
+          "engine_configuration": "Liquid-cooled DOHC parallel twin",
+          "cylinders": 2,
+          "power_rpm": 8750,
+          "torque_nm": 67,
+          "torque_rpm": 6500,
+          "length_mm": 2070,
+          "width_mm": 705,
+          "height_mm": 1160,
+          "seat_height_mm": 835,
+          "wheelbase_mm": 1395,
+          "clearance_mm": 135,
+          "tank_l": 13,
+          "bore_mm": 80,
+          "stroke_mm": 68.5,
+          "cooling": "Liquid",
+          "compression_ratio": 11.5,
+          "gears": 6,
+          "transmission": "6-speed",
+          "clutch": "Wet multi-plate assist/slipper",
+          "fuel_delivery": "EFI",
+          "tyres": "120/70 ZR17; 180/55 ZR17",
+          "front_brakes": "298 mm dual hydraulic discs",
+          "rear_brakes": "Single hydraulic disc",
+          "front_suspension": "41 mm inverted",
+          "rear_suspension": "Linkage Monocross",
+          "consumption": "24.6 km/L WMTC",
+          "release_date": "2022-02-14 Japan",
+          "launch_price": "JPY 999,900 (Japan launch MSRP including consumption tax)",
+          "colour": "Deep Purplish Blue Metallic C; Yamaha Black",
+          "equipment": "Optional quickshifter; separate 400-unit WGP 60th Anniversary",
+          "fuel_type": "Regular unleaded petrol"
+        }
+      }
+    ],
+    "catalogue_year": 2022
+  },
+  "yamaha-r7-2026": {
+    "vehicle_id": "9a96f206-a855-59af-ba5b-aeca9ae5abf1",
+    "catalogue_variant": "R7 2026",
+    "variant": "R7 2026",
+    "year": null,
+    "market": "Japan",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/jp/news/2026/0409/yzf.html",
+        "title": "Yamaha R7 2026 · 2026 · Japan",
+        "fields": {
+          "engine_configuration": "Liquid-cooled DOHC parallel twin",
+          "cylinders": 2,
+          "release_date": "2026-05-29 Japan",
+          "equipment": "YCC-T; 6-axis IMU; YRC; quickshifter up/down; cruise; YVSL; Y-TRAC Rev; 200-unit white anniversary edition",
+          "cooling": "Liquid",
+          "colour": "Blue; Black"
+        }
+      },
+      {
+        "source": "https://www.yamaha-motor.co.jp/mc/lineup/yzf-r7/spec.html",
+        "title": "Yamaha R7 2026 · 2026 · Japan",
+        "fields": {
+          "tyres": "120/70 ZR17 58W; 180/55 ZR17 73W"
+        }
+      }
+    ],
+    "catalogue_year": 2026
+  },
+  "yamaha-r9-2025": {
+    "vehicle_id": "d685e195-b8f4-51cd-a385-2349e3420907",
+    "catalogue_variant": "R9 2025",
+    "variant": "R9 2025",
+    "year": null,
+    "market": "Japan",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/jp/news/2025/1009/yzf-r9.html",
+        "title": "Yamaha R9 2025 · 2025 · Japan",
+        "fields": {
+          "engine_configuration": "Liquid DOHC inline-three",
+          "cylinders": 3,
+          "release_date": "2025-10-30 Japan",
+          "front_suspension": "43 mm fork, 120 mm travel",
+          "cooling": "Liquid",
+          "colour": "Blue; Matte Dark Grey; White",
+          "fuel_delivery": "YCC-T ride-by-wire",
+          "equipment": "YRC; cruise control; YVSL; TCS; quickshifter; 5-inch TFT; Y-TRAC Rev; KYB suspension"
+        }
+      },
+      {
+        "source": "https://www.yamaha-motor.co.jp/mc/lineup/yzf-r9/spec.html",
+        "title": "Yamaha R9 2025 · 2025 · Japan",
+        "fields": {
+          "fuel_type": "Petrol",
+          "length_mm": 2070,
+          "width_mm": 705,
+          "height_mm": 1180,
+          "wheelbase_mm": 1420,
+          "clearance_mm": 140,
+          "seat_height_mm": 830,
+          "consumption": "20.9 km/L WMTC"
+        }
+      }
+    ],
+    "catalogue_year": 2025
+  },
+  "yamaha-r1-1998": {
+    "vehicle_id": "4b3bfaca-eefc-5994-8aad-3f1e42b68b6d",
+    "catalogue_variant": "R1 1998",
+    "variant": "R1 1998",
+    "year": null,
+    "market": "Global",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/showroom/cp/collection/yzf-r1/",
+        "title": "Yamaha R1 1998 · 1998 · Global",
+        "fields": {
+          "engine_configuration": "Liquid DOHC 5-valve inline-four",
+          "cylinders": 4,
+          "power_rpm": 10000,
+          "torque_rpm": 8500,
+          "length_mm": 2035,
+          "width_mm": 695,
+          "height_mm": 1095
+        }
+      }
+    ],
+    "catalogue_year": 1998
+  },
+  "yamaha-r1-2004": {
+    "vehicle_id": "3e45843c-59fe-553b-9e72-b6d504ad7abf",
+    "catalogue_variant": "R1 2004",
+    "variant": "R1 2004",
+    "year": null,
+    "market": "Europe",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/news/2003/1022/tms-03.html",
+        "title": "Yamaha R1 2004 · 2004 · Europe",
+        "fields": {
+          "engine_configuration": "Liquid-cooled DOHC 5-valve inline-four",
+          "cylinders": 4,
+          "output_basis": "Without ram air",
+          "fuel_delivery": "Injection",
+          "displacement_cc": 998,
+          "cooling": "Liquid",
+          "dry_kg": 172,
+          "length_mm": 2065,
+          "width_mm": 720,
+          "height_mm": 1105,
+          "equipment": "Deltabox V frame"
+        }
+      }
+    ],
+    "catalogue_year": 2004
+  },
+  "yamaha-r1-2009": {
+    "vehicle_id": "4561e927-3503-5778-bef6-912706eb5074",
+    "catalogue_variant": "R1 2009",
+    "variant": "R1 2009",
+    "year": null,
+    "market": "Europe",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/news/2008/0909/yzf-r1.html",
+        "title": "Yamaha R1 2009 · 2009 · Europe",
+        "fields": {
+          "power_rpm": 12500,
+          "torque_rpm": 10000,
+          "length_mm": 2070,
+          "width_mm": 715,
+          "height_mm": 1130,
+          "seat_height_mm": 835,
+          "wheelbase_mm": 1415,
+          "bore_mm": 78,
+          "stroke_mm": 52.2,
+          "tank_l": 18,
+          "equipment": "Crossplane crankshaft"
+        }
+      }
+    ],
+    "catalogue_year": 2009
+  },
+  "yamaha-r1-2012": {
+    "vehicle_id": "a094ce38-1a86-5295-a4b1-b24757a36662",
+    "catalogue_variant": "R1 2012",
+    "variant": "R1 2012",
+    "year": null,
+    "market": "Japan",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/jp/news/2011/1207/yzf-r1.html",
+        "title": "Yamaha R1 2012 · 2012 · Japan",
+        "fields": {
+          "displacement_cc": 997,
+          "power_kw": 107,
+          "power_rpm": 11000,
+          "torque_nm": 99,
+          "torque_rpm": 10000,
+          "length_mm": 2070,
+          "width_mm": 715,
+          "height_mm": 1130,
+          "seat_height_mm": 835,
+          "wheelbase_mm": 1415,
+          "clearance_mm": 135,
+          "bore_mm": 78,
+          "stroke_mm": 52.2,
+          "tank_l": 18,
+          "release_date": "2012-03-15 Japan",
+          "engine_configuration": "Liquid-cooled crossplane DOHC inline-four",
+          "cylinders": 4,
+          "fuel_type": "Premium unleaded petrol",
+          "cooling": "Liquid",
+          "fuel_delivery": "Fuel injection",
+          "transmission": "Constant mesh 6-speed",
+          "gears": 6,
+          "clutch": "Wet multiplate",
+          "front_suspension": "Telescopic fork",
+          "rear_suspension": "Link-type swingarm",
+          "front_brakes": "Hydraulic double disc",
+          "rear_brakes": "Hydraulic single disc",
+          "tyres": "120/70 ZR17; 190/55 ZR17",
+          "colour": "Deep Purplish Blue Metallic C; Bluish White Cocktail 1"
+        }
+      }
+    ],
+    "catalogue_year": 2012
+  },
+  "yamaha-r1-2015": {
+    "vehicle_id": "7f49c606-210f-5fd7-8038-a1e3d1633045",
+    "catalogue_variant": "R1 2015",
+    "variant": "R1 2015",
+    "year": null,
+    "market": "Europe",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/jp/news/2014/1104/yzf-r1.html",
+        "title": "Yamaha R1 2015 · 2015 · Europe",
+        "fields": {
+          "power_rpm": 13500,
+          "torque_rpm": 11500,
+          "length_mm": 2055,
+          "width_mm": 690,
+          "height_mm": 1150,
+          "seat_height_mm": 855,
+          "wheelbase_mm": 1405,
+          "bore_mm": 79,
+          "stroke_mm": 50.9,
+          "tank_l": 17,
+          "release_date": "Early March 2015 Europe",
+          "equipment": "Crossplane"
+        }
+      },
+      {
+        "source": "https://global.yamaha-motor.com/news/2014/1104/yzf-r1.html",
+        "title": "Yamaha R1 2015 · 2015 · Europe",
+        "fields": {
+          "front_suspension": "43 mm USD fork",
+          "rear_suspension": "Link-type swingarm",
+          "front_brakes": "Twin 320 mm discs",
+          "rear_brakes": "220 mm disc",
+          "tyres": "120/70 ZR17; 190/55 ZR17"
+        }
+      }
+    ],
+    "catalogue_year": 2015
+  },
+  "yamaha-r1m-2015": {
+    "vehicle_id": "598e2417-36c8-582f-8fa3-9b6bbc5ef7cd",
+    "catalogue_variant": "R1M 2015",
+    "variant": "R1M 2015",
+    "year": null,
+    "market": "Europe",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/jp/news/2014/1104/yzf-r1.html",
+        "title": "Yamaha R1M 2015 · 2015 · Europe",
+        "fields": {
+          "power_rpm": 13500,
+          "torque_rpm": 11500,
+          "length_mm": 2055,
+          "width_mm": 690,
+          "height_mm": 1150,
+          "seat_height_mm": 860,
+          "wheelbase_mm": 1405,
+          "bore_mm": 79,
+          "stroke_mm": 50.9,
+          "tank_l": 17,
+          "release_date": "Early March 2015 Europe",
+          "equipment": "Öhlins electronic suspension; carbon bodywork"
+        }
+      }
+    ],
+    "catalogue_year": 2015
+  },
+  "yamaha-r1-2020": {
+    "vehicle_id": "0d7040b7-65f7-5663-b431-aa1d5fac890c",
+    "catalogue_variant": "R1 2020",
+    "variant": "R1 2020",
+    "year": null,
+    "market": "Japan",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/jp/news/2020/0528/yzf-r1.html",
+        "title": "Yamaha R1 2020 · 2020 · Japan",
+        "fields": {
+          "power_rpm": 13500,
+          "torque_rpm": 11500,
+          "length_mm": 2055,
+          "width_mm": 690,
+          "height_mm": 1165,
+          "seat_height_mm": 855,
+          "wheelbase_mm": 1405,
+          "clearance_mm": 130,
+          "tank_l": 17,
+          "bore_mm": 79,
+          "stroke_mm": 50.9,
+          "engine_configuration": "Liquid-cooled crossplane DOHC inline-four",
+          "cylinders": 4,
+          "fuel_type": "Premium unleaded petrol",
+          "cooling": "Liquid",
+          "fuel_delivery": "Fuel injection",
+          "transmission": "Constant mesh 6-speed",
+          "gears": 6,
+          "clutch": "Wet multiplate",
+          "front_suspension": "Telescopic fork",
+          "rear_suspension": "Link-type swingarm",
+          "front_brakes": "Hydraulic double disc",
+          "rear_brakes": "Hydraulic single disc",
+          "consumption": "15.2 km/L WMTC class 3-2 (1 rider)",
+          "tyres": "120/70 ZR17 58W / 190/55 ZR17 75W",
+          "launch_price": "JPY 2,365,000 (Japan 2020 launch tax-inclusive MSRP)",
+          "colour": "Blue; black",
+          "release_date": "2020-08-20 Japan sale start"
+        }
+      }
+    ],
+    "catalogue_year": 2020
+  },
+  "yamaha-r1m-2020": {
+    "vehicle_id": "fd6c0bd3-418d-50e5-b802-3d110365392c",
+    "catalogue_variant": "R1M 2020",
+    "variant": "R1M 2020",
+    "year": null,
+    "market": "Japan",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/jp/news/2020/0528/yzf-r1.html",
+        "title": "Yamaha R1M 2020 · 2020 · Japan",
+        "fields": {
+          "power_rpm": 13500,
+          "torque_rpm": 11500,
+          "length_mm": 2055,
+          "width_mm": 690,
+          "height_mm": 1165,
+          "seat_height_mm": 860,
+          "wheelbase_mm": 1405,
+          "clearance_mm": 130,
+          "tank_l": 17,
+          "bore_mm": 79,
+          "stroke_mm": 50.9,
+          "engine_configuration": "Liquid-cooled crossplane DOHC inline-four",
+          "cylinders": 4,
+          "fuel_type": "Premium unleaded petrol",
+          "cooling": "Liquid",
+          "fuel_delivery": "Fuel injection",
+          "transmission": "Constant mesh 6-speed",
+          "gears": 6,
+          "clutch": "Wet multiplate",
+          "front_suspension": "Telescopic fork",
+          "rear_suspension": "Link-type swingarm",
+          "front_brakes": "Hydraulic double disc",
+          "rear_brakes": "Hydraulic single disc",
+          "consumption": "15.2 km/L WMTC class 3-2 (1 rider)",
+          "tyres": "120/70 ZR17 58W / 200/55 ZR17 78W",
+          "launch_price": "JPY 3,190,000 (Japan 2020 launch tax-inclusive MSRP)",
+          "colour": "Carbon finish",
+          "release_date": "2020-08-20 Japan sale start"
+        }
+      }
+    ],
+    "catalogue_year": 2020
+  },
+  "yamaha-r1-2025": {
+    "vehicle_id": "ad2143cc-429a-5f96-ab1d-e908c8f6fa7e",
+    "catalogue_variant": "R1 2025",
+    "variant": "R1 2025",
+    "year": null,
+    "market": "Japan",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/jp/news/2025/0314/r1.html",
+        "title": "Yamaha R1 2025 · 2025 · Japan",
+        "fields": {
+          "release_date": "2025-05-30 Japan",
+          "colour": "Blue; dark grey",
+          "engine_configuration": "Liquid-cooled crossplane DOHC inline-four, 4-valve",
+          "cylinders": 4,
+          "cooling": "Liquid",
+          "equipment": "Winglets; KYB SDF fork; Brembo Stylema brakes",
+          "front_suspension": "KYB SDF fork",
+          "front_brakes": "Brembo Stylema calipers"
+        }
+      }
+    ],
+    "catalogue_year": 2025
+  },
+  "yamaha-r1m-2025": {
+    "vehicle_id": "11fe911e-1d90-55ef-a6ad-6022dbe0eb84",
+    "catalogue_variant": "R1M 2025",
+    "variant": "R1M 2025",
+    "year": null,
+    "market": "Japan",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/jp/news/2025/0314/r1.html",
+        "title": "Yamaha R1M 2025 · 2025 · Japan",
+        "fields": {
+          "release_date": "2025-03-31 Japan",
+          "colour": "Carbon",
+          "engine_configuration": "Liquid-cooled crossplane DOHC inline-four, 4-valve",
+          "cylinders": 4,
+          "cooling": "Liquid",
+          "equipment": "Winglets; lightweight carbon bodywork"
+        }
+      }
+    ],
+    "catalogue_year": 2025
+  },
+  "yamaha-r25-2019": {
+    "vehicle_id": "52ebc960-ebbc-549e-ac76-c50460b46aea",
+    "catalogue_variant": "R25 2019",
+    "variant": "R25 2019",
+    "year": null,
+    "market": "Indonesia",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/news/2018/1015/yzf-r3-r25.html",
+        "title": "Yamaha R25 2019 · 2019 · Indonesia",
+        "fields": {
+          "launch_price": "IDR 58,600,000 (Indonesia launch price)"
+        }
+      }
+    ],
+    "catalogue_year": 2019
+  },
+  "yamaha-r25-abs-2019": {
+    "vehicle_id": "a45d314a-5879-5f0d-852c-3c4c3977d482",
+    "catalogue_variant": "R25 ABS 2019",
+    "variant": "R25 ABS 2019",
+    "year": null,
+    "market": "Indonesia",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/news/2018/1015/yzf-r3-r25.html",
+        "title": "Yamaha R25 ABS 2019 · 2019 · Indonesia",
+        "fields": {
+          "launch_price": "IDR 64,600,000 (Indonesia launch price)"
+        }
+      }
+    ],
+    "catalogue_year": 2019
+  },
+  "yamaha-m1-2015": {
+    "vehicle_id": "298d3b2f-5213-58d4-bbf5-cb0ddfbed9e1",
+    "catalogue_variant": "M1 2015",
+    "variant": "M1 2015",
+    "year": null,
+    "market": "MotoGP",
+    "category": "competition",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0wv0/",
+        "title": "Yamaha M1 2015 · 2015 · MotoGP",
+        "fields": {
+          "fuel_type": "Petrol",
+          "transmission": "6-speed"
+        }
+      }
+    ],
+    "catalogue_year": 2015
+  },
+  "yamaha-r15-v4": {
+    "vehicle_id": "0ba57722-8ff7-5be2-a941-e323cc255de3",
+    "catalogue_variant": "V4",
+    "variant": "V4",
+    "year": 2025,
+    "market": "India",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://www.yamaha-motor-india.com/theme/v4/pdfs/brochure/r15.pdf?v=60#page=1",
+        "title": "Yamaha V4 · 2025 · India",
+        "fields": {
+          "fuel_type": "Petrol",
+          "transmission": "6-speed constant mesh",
+          "drivetrain": "Chain"
+        }
+      }
+    ],
+    "catalogue_year": 2025
+  },
+  "yamaha-r15m": {
+    "vehicle_id": "48a63da9-7169-5ee4-8f3d-d088b6b7daaf",
+    "catalogue_variant": "R15M",
+    "variant": "R15M",
+    "year": 2025,
+    "market": "India",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://www.yamaha-motor-india.com/theme/v4/pdfs/brochure/r15.pdf?v=60#page=1",
+        "title": "Yamaha R15M · 2025 · India",
+        "fields": {
+          "fuel_type": "Petrol",
+          "transmission": "6-speed constant mesh",
+          "drivetrain": "Chain"
+        }
+      }
+    ],
+    "catalogue_year": 2025
+  },
+  "yamaha-m1-2004": {
+    "vehicle_id": "7f23ad5a-c662-54d7-b2cf-a29396b82ae0",
+    "catalogue_variant": "M1 2004",
+    "variant": "M1 2004",
+    "year": null,
+    "market": "MotoGP",
+    "category": "competition",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0wp3/",
+        "title": "Yamaha M1 2004 · 2004 · MotoGP",
+        "fields": {
+          "fuel_type": "Petrol",
+          "transmission": "6-speed"
+        }
+      }
+    ],
+    "catalogue_year": 2004
+  },
+  "yamaha-m1-2008": {
+    "vehicle_id": "ca45b806-6fcd-50d9-9ea3-a4015b9d109f",
+    "catalogue_variant": "M1 2008",
+    "variant": "M1 2008",
+    "year": null,
+    "market": "MotoGP",
+    "category": "competition",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0ws5/",
+        "title": "Yamaha M1 2008 · 2008 · MotoGP",
+        "fields": {
+          "fuel_type": "Petrol",
+          "transmission": "6-speed"
+        }
+      },
+      {
+        "source": "https://global.yamaha-motor.com/race/release/2008/002/",
+        "title": "Yamaha M1 2008 · 2008 · MotoGP",
+        "fields": {
+          "colour": "Fiat Yamaha white / blue"
+        }
+      }
+    ],
+    "catalogue_year": 2008
+  },
+  "yamaha-m1-2009": {
+    "vehicle_id": "4e52d415-e9bd-5e32-9eb5-e5b857969a56",
+    "catalogue_variant": "M1 2009",
+    "variant": "M1 2009",
+    "year": null,
+    "market": "MotoGP",
+    "category": "competition",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0ws8/",
+        "title": "Yamaha M1 2009 · 2009 · MotoGP",
+        "fields": {
+          "fuel_type": "Petrol",
+          "transmission": "6-speed"
+        }
+      }
+    ],
+    "catalogue_year": 2009
+  },
+  "yamaha-m1-2013": {
+    "vehicle_id": "35eaed63-8b0b-5ac3-968d-f07747ce9a61",
+    "catalogue_variant": "M1 2013",
+    "variant": "M1 2013",
+    "year": null,
+    "market": "MotoGP",
+    "category": "competition",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0wt5/",
+        "title": "Yamaha M1 2013 · 2013 · MotoGP",
+        "fields": {
+          "fuel_type": "Petrol",
+          "transmission": "6-speed"
+        }
+      },
+      {
+        "source": "https://global.yamaha-motor.com/news/2013/1120/tms-03.html",
+        "title": "Yamaha M1 2013 · 2013 · MotoGP",
+        "fields": {
+          "tank_l": 21
+        }
+      }
+    ],
+    "catalogue_year": 2013
+  },
+  "yamaha-m1-2021": {
+    "vehicle_id": "919dd130-3967-5d31-a762-d4565d03ce90",
+    "catalogue_variant": "M1 2021",
+    "variant": "M1 2021",
+    "year": null,
+    "market": "MotoGP",
+    "category": "competition",
+    "references": [
+      {
+        "source": "https://global.yamaha-motor.com/showroom/cp/collection/racing_yzr-m1_0wx1/",
+        "title": "Yamaha M1 2021 · 2021 · MotoGP",
+        "fields": {
+          "fuel_type": "Petrol",
+          "transmission": "6-speed"
+        }
+      },
+      {
+        "source": "https://global.yamaha-motor.com/race/release/2021/003/",
+        "title": "Yamaha M1 2021 · 2021 · MotoGP",
+        "fields": {
+          "colour": "Petronas black / teal (Rossi)"
+        }
+      }
+    ],
+    "catalogue_year": 2021
+  },
+  "yamaha-m1-2026": {
+    "vehicle_id": "b97f5c00-dd59-5a12-b250-9a585fac0279",
+    "catalogue_variant": "M1 2026",
+    "variant": "M1 2026",
+    "year": null,
+    "market": "MotoGP",
+    "category": "competition",
+    "references": [
+      {
+        "source": "https://www.yamaha-racing.com/series/grand-prix/motogp/bike/",
+        "title": "Yamaha M1 2026 · 2026 · MotoGP",
+        "fields": {
+          "displacement_cc": 1000,
+          "fuel_type": "Petrol",
+          "cooling": "Liquid",
+          "front_suspension": "Öhlins",
+          "rear_suspension": "Öhlins",
+          "front_brakes": "Brembo carbon discs"
+        }
+      },
+      {
+        "source": "https://global.yamaha-motor.com/race/release/2026/003/",
+        "title": "Yamaha M1 2026 · 2026 · MotoGP",
+        "fields": {
+          "colour": "Monster Yamaha blue / white camouflage"
+        }
+      }
+    ],
+    "catalogue_year": 2026
+  },
+  "bmw-r-1300-gs": {
+    "vehicle_id": "d7ebdc54-a93d-4c4d-b76b-b8a3a7f7b577",
+    "catalogue_variant": "R 1300 GS",
+    "variant": "R 1300 GS",
+    "year": 2025,
+    "market": "Italy",
+    "category": "production",
+    "references": [
+      {
+        "source": "https://www.press.bmwgroup.com/italy/article/attachment/T0448265IT/630648#page=16",
+        "title": "BMW R 1300 GS · 2025 · Italy",
+        "fields": {
+          "colour": "Light White; Aurelius Green metallic (option); Racing Blue GS Trophy"
+        }
+      }
+    ],
+    "catalogue_year": 2025
+  }
+}

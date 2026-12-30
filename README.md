@@ -153,6 +153,20 @@ SMTP_FROM="MOTORVERSE <verified-address@your-domain>"
 FRONTEND_ORIGIN=<actual frontend origin>
 ```
 
+For Gmail, use the following values instead of the placeholders above. Keep the existing database, frontend origin and OTP settings. Enter the full address and a 16-character Google App Password from the same account with grouping spaces removed. Keep the sender line after the login so the local dotenv loader can expand it. For a process environment, supply the fully expanded sender instead.
+
+```dotenv
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_STARTTLS=true
+SMTP_SSL=false
+SMTP_USER=your-address@gmail.com
+SMTP_FROM="MOTORVERSE <${SMTP_USER}>"
+SMTP_PASSWORD=<private app password>
+```
+
+Use [Google App Passwords](https://myaccount.google.com/apppasswords) with two-step verification enabled. Do not use the normal account password. Restart the backend after editing. A TLS handshake alone does not verify credentials or inbox receipt. Mailbox access is not required by the running app.
+
 For implicit TLS use port 465, SMTP_SSL=true and SMTP_STARTTLS=false. Configure sender authentication and any sandbox recipient approvals in the provider console. In production also set ENVIRONMENT=production, HTTPS FRONTEND_ORIGIN and a persistent private OTP_KEY of at least 32 random characters shared by all workers. Preserve existing keys and database credentials. Restart the API after a change. Leave the development environment in place for loopback HTTP testing.
 
 Delivery runs after a successful transaction. One retry covers transient connection failures and explicit temporary DATA rejection. Lost acknowledgements are never retried automatically. There is no durable mail queue. A mail failure does not undo registration. For a failed OTP request, wait at least 60 seconds before requesting another. Use the newest code within five minutes.

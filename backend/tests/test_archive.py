@@ -1,3 +1,5 @@
+from uuid import uuid4
+
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine
 from sqlalchemy.orm import Session
@@ -5,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.api.v1.catalog import heritage, studio
 from app.heritage import import_heritage
 from app.schemas.catalog import Compare
+from app.services.showroom import read, supplement
 
 
 def test_archive(database: Engine, client: TestClient) -> None:
@@ -22,6 +25,18 @@ def test_archive(database: Engine, client: TestClient) -> None:
             ids = [r.vehicle.id for r in records[-4:]][::-1]
             for n in range(2, 5):
                 assert [r.vehicle.id for r in studio(session, Compare(ids=ids[:n]))] == ids[:n]
+            entry = read(session, "bike", "yamaha-r1-2020")
+            sheet = entry.sheets[0]
+            assert str(sheet.fields["launch_price"]).startswith("JPY 2,365,000")
+            assert sheet.references["launch_price"].source.startswith("https://")
+            assert "power_kw" not in read(session, "bike", "yamaha-m1-2004").sheets[0].fields
+            check = sheet.model_copy(update={"fields": {}, "references": {}})
+            supplement(entry.vehicle.model_copy(update={"id": uuid4()}), check)
+            supplement(entry.vehicle.model_copy(update={"model_year": 1999}), check)
+            assert not check.fields
+            check.fields["launch_price"] = "Existing"
+            supplement(entry.vehicle, check)
+            assert check.fields["launch_price"] == "Existing" and check.references
             editions = [e["id"] for r in records if r.archive for e in r.archive["editions"]]
             assert len(set(editions)) == len(editions) == 14
         db.rollback()

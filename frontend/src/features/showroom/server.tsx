@@ -16,6 +16,16 @@ const schema = z.object({
   sheets: z.array(
     z.object({
       market: z.string(),
+      references: z
+        .record(
+          z.string(),
+          z.object({
+            source: z.url({ protocol: /^https$/ }),
+            title: z.string(),
+            checked: z.iso.date(),
+          }),
+        )
+        .default({}),
       variant: z.string().nullable(),
       published: z.string().nullable(),
       conflict: z.string().nullable(),

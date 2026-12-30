@@ -522,6 +522,17 @@ function Matrix({ data }: { data: Entry[] }) {
                       ) : (
                         display(k, n, imperial)
                       )}
+                      {data[i].sheets[0]?.references[k] && (
+                        <small>
+                          <a
+                            href={data[i].sheets[0].references[k].source}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            Source
+                          </a>
+                        </small>
+                      )}
                       {chart && typeof n === "number" && (
                         <>
                           <meter aria-label={field(k)} max={max} value={n} />

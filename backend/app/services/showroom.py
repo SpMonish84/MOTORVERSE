@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 import sqlalchemy as sa
-from pydantic import BaseModel, ConfigDict, PositiveFloat
+from pydantic import BaseModel, ConfigDict, Field, PositiveFloat
 from sqlalchemy.orm import Session
 
 from app.models import catalog as m
@@ -56,7 +56,14 @@ class ResearchFields(Specs):
     modes: str | None = None
 
 
+class Reference(BaseModel):
+    title: str
+    source: str = Field(pattern=r"^https://")
+    checked: date = date(2026, 12, 30)
+
+
 class Sheet(BaseModel):
+    references: dict[str, Reference] = Field(default_factory=dict)
     variant: str | None = None
     published: date | None = None
     conflict: str | None = None
@@ -84,6 +91,38 @@ def research() -> dict[str, Sheet]:
 
 
 RESEARCH = research()
+SUPPLEMENTS = json.loads((Path(__file__).parents[1] / "supplements.json").read_text("utf8"))
+
+
+def supplement(v: Detail, sheet: Sheet) -> None:
+    item = SUPPLEMENTS.get(v.slug)
+    if not item or (
+        str(v.id),
+        v.model_year,
+        v.variant,
+        sheet.variant,
+        sheet.year,
+        sheet.market,
+        "competition" if v.competition_only else "production",
+    ) != tuple(
+        item[k]
+        for k in (
+            "vehicle_id",
+            "catalogue_year",
+            "catalogue_variant",
+            "variant",
+            "year",
+            "market",
+            "category",
+        )
+    ):
+        return
+    for group in item["references"]:
+        reference = Reference(title=group["title"], source=group["source"])
+        for key, value in group["fields"].items():
+            if key not in sheet.fields:
+                sheet.fields[key] = value
+                sheet.references[key] = reference
 
 
 class ArchiveCard(BaseModel):
@@ -190,6 +229,8 @@ def pack(row: dict[str, Any]) -> Showroom:
         sheets[0].year = archive.get("sheetYear")
         sheets[0].market = archive["market"]
         sheets[0].fields.update(archive["metrics"])
+    if sheets:
+        supplement(v, sheets[0])
     return Showroom(vehicle=v, sheets=sheets, archive=archive)
 
 

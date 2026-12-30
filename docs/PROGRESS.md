@@ -112,3 +112,11 @@ Reproduced rejection of Indian national input while the equivalent +91 form pass
 Ruff, Pyright, ESLint, TypeScript, Alembic checks and production build passed. Backend passed 102 tests with 93.60% coverage, including rollback injection against the request engine, legacy login, OTP limits, unit and identity validation. Four browser scenarios passed covering booking, Mailpit welcome/OTP/change, international login, failed loading state, deletion, search and comparison persistence. All 105 routes rendered in Chromium. No migration or deployment.
 
 Regenerated only the private identity template (108 references for 105 IDs). All catalogue slugs match the gap audit, with 92 partial and 13 context-only records. Origin and production years remain missing in all 105 checklist rows. No workbook dry run or import was possible. External mailbox receipt also remains open. See KNOWN_ISSUES.md for required inputs.
+
+## 2026-12-30 - Workbook and Gmail follow-up
+
+Matched 105 unique workbook slugs to the database and screened 3,523 evidence records. The structured dry run passed 58 groups across 43 vehicles. Applied 500 previously missing facts with manufacturer references. The audit now counts 989 distinct fields across the same 92 partial and 13 context-only records. No pre-existing field, vehicle ID, model year or variant changed. No external research repeated. See SPEC_IMPORT.md for scope and portability.
+
+Private SMTP configuration points to Gmail on 587 with STARTTLS. Transport encryption succeeded but authentication did not. No registration, OTP or password-change delivery was confirmed externally. Recheck the full sender address and App Password privately before retesting.
+
+Ruff, Pyright, frontend lint and types, production build and 102 backend tests passed with 93.67% coverage. Chromium rendered all 105 routes and verified price evidence on detail and comparison pages. A visibility test exposed HTTP 200 on invalid routes during streaming. Moving loading feedback to client navigation restored 404 responses. All seven showroom and archive cases passed across runs.

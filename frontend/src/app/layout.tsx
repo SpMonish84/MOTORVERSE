@@ -1,7 +1,8 @@
-﻿import "@fontsource-variable/inter";
+import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/jetbrains-mono";
 import "@/styles/globals.css";
+import RoutePending from "@/components/RoutePending";
 import type { Metadata } from "next";
 export const metadata: Metadata = {
   ...(process.env.MOTORVERSE_SITE_ORIGIN
@@ -17,7 +18,10 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <RoutePending />
+        {children}
+      </body>
     </html>
   );
 }

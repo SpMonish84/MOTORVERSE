@@ -100,3 +100,7 @@ Separated development capture and authenticated SMTP configuration. Added a safe
 ## 2026-12-30 - Account controls and loading feedback
 
 Added password-confirmed permanent self-deletion with last-admin protection. Registration and login accept Indian national numbers after selecting India. Added delayed motion-aware route and operation feedback and bounded pending requests. Catalogue and media unchanged.
+
+## 2026-12-30 - Reviewed catalogue supplements
+
+Added 500 workbook-backed fields on 43 matched vehicles, with source links in technical sheets and comparison. Added Gmail submission setup instructions. No credentials, workbook files, changes to existing vehicle identities or media.

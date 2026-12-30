@@ -38,6 +38,7 @@ export const groups: Record<string, string[]> = {
     "seat_height_mm",
     "clearance_mm",
     "kerb_kg",
+    "wet_kg",
     "dry_kg",
     "wet_no_fuel_kg",
     "din_kg",
@@ -46,8 +47,10 @@ export const groups: Record<string, string[]> = {
     "seats",
   ],
   "Fuel and energy": [
+    "fuel_type",
     "consumption",
     "charging",
+    "charge_kw",
     "emissions",
     "battery_kwh",
     "charge_min",
@@ -67,7 +70,9 @@ export const groups: Record<string, string[]> = {
   "Technology and electronics": ["electronics"],
   "Safety and assistance": ["assistance"],
   Interior: ["interior"],
+  "Colours and editions": ["colour"],
   "Additional equipment": [
+    "equipment",
     "bore_mm",
     "stroke_mm",
     "fuel_delivery",
@@ -132,6 +137,7 @@ const conversions: Record<string, [string, number, string]> = {
 };
 export function display(key: string, value: string | number, imperial = false) {
   if (typeof value === "string") return value;
+  if (key === "charge_kw") return value + " kW";
   const tag = key.split("_").pop()!,
     c = conversions[tag];
   const unit = c
@@ -168,6 +174,15 @@ export function Source({ s }: { s: Sheet }) {
         {s.status === "context" ? "Reference only" : "Partial evidence"}{" "}
         {s.published && " / Published " + s.published} · Checked {s.checked}
       </span>
+      {Array.from(
+        new Map(Object.values(s.references).map((r) => [r.source, r])).values(),
+      ).map((r) => (
+        <p key={r.source}>
+          <a href={r.source} target="_blank" rel="noreferrer">
+            {r.title} / Workbook reviewed {r.checked}
+          </a>
+        </p>
+      ))}
       {s.conflict && <p>{s.conflict}</p>}
     </div>
   );
@@ -206,6 +221,16 @@ export function Specs({ sheets, bike, competition, ...units }: Props) {
       const items = keys
         .filter((k) => {
           if (sheets.some((s) => s.fields[k] != null)) return true;
+          if (
+            [
+              "colour",
+              "wet_kg",
+              "fuel_type",
+              "equipment",
+              "charge_kw",
+            ].includes(k)
+          )
+            return false;
           if (name === "Motorsport") return race;
           if (race && name === "Pricing and availability") return false;
           if (
@@ -350,8 +375,12 @@ export function Specs({ sheets, bike, competition, ...units }: Props) {
                   <dd>
                     {value}
                     {s && (
-                      <a href={s.source} target="_blank" rel="noreferrer">
-                        Source · {citation(s)} ↗
+                      <a
+                        href={s.references[k]?.source ?? s.source}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Source · {s.references[k]?.title ?? citation(s)} ↗
                       </a>
                     )}
                   </dd>

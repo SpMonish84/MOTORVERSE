@@ -49,6 +49,7 @@ ALLOWED = (
     | NUMERIC
     | PRICES
     | {
+        "equipment",
         "power_standard",
         "colour",
         "edition",
