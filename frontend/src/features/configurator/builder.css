@@ -229,11 +229,23 @@
   font: 12px monospace;
   color: #d3d6de;
 }
+.builder .picks.paint {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 138px), 1fr));
+}
+.builder .picks.paint button {
+  grid-template-rows: 26px 1fr auto;
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+  overflow-wrap: normal;
+  word-break: normal;
+}
 .builder .picks i {
-  width: 100%;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   display: block;
-  border-radius: 5px;
+  border: 1px solid #aaa;
+  border-radius: 50%;
   background-image: linear-gradient(
     156deg,
     #fff6,

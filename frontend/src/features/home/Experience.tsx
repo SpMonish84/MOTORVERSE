@@ -66,7 +66,8 @@ function Home() {
   const [panel, setPanel] = useState(""),
     [text, setText] = useState(""),
     [current, setCurrent] = useState<Machine>();
-  const { saved, temporary, selected, update, account, issue, low } = usePrefs();
+  const { saved, temporary, selected, update, account, issue, low } =
+    usePrefs();
   const { data, isError, refetch } = useQuery({
     queryKey: ["catalogue"],
     queryFn: catalogue,
@@ -275,7 +276,12 @@ function Home() {
           </h2>
           <Link href="/compare">Four-vehicle studio →</Link>{" "}
           <Link href="/brands/yamaha">Yamaha heritage →</Link>
-          {status(<Comparison key={comparisonVersion} list={list} />)}
+          {status(
+            <Comparison
+              key={String(account?.id) + ":" + comparisonVersion}
+              list={list}
+            />,
+          )}
         </section>
         <section className="garage blockSpace">
           {issue && <p role="alert">{issue}</p>}

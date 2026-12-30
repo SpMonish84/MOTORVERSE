@@ -112,3 +112,7 @@ Preserved Gmail authentication rejection codes without logging credentials or tr
 ## Phase 12E | 2026-12-30
 
 Reframed Yamaha collection banners and retained credited fallbacks. Added reversible Discovery and Studio zoom, tab indicators and image transitions with motion and data-saving preferences. Updated comparison reload coverage and documented public hosting prerequisites.
+
+## Phase 12F | 2026-12-30
+
+Aligned circular paint swatches and wrapped whole options. Added dependent type and model controls to both homepage comparison slots with category and selection recovery on refresh.

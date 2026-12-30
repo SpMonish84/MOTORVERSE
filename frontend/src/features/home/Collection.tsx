@@ -1,6 +1,6 @@
 import { VehiclePhoto } from "../showroom/VehiclePhoto";
 import { ModelName } from "@/components/ModelName";
-import { usePrefs } from "@/stores/preferences";
+import { comparisonSlots, usePrefs } from "@/stores/preferences";
 import { useState, useRef } from "react";
 import {
   ArrowLeft,
@@ -240,6 +240,16 @@ const labels: Record<string, string> = {
   zero_100_s: "0–100 km/h",
   top_kmh: "Top speed",
 };
+const comparisonBrands: Record<string, string> = {
+  mclaren: "McLaren",
+  "royal-enfield": "Royal Enfield",
+  "harley-davidson": "Harley-Davidson",
+};
+function comparisonTitle(v: Machine) {
+  const brand = comparisonBrands[v.brand];
+  return brand ? brand + " " + v.name : title(v);
+}
+
 export function Comparison({
   list,
   initial,
@@ -249,19 +259,39 @@ export function Comparison({
   initial?: Machine;
   second?: Machine;
 }) {
-  const { selected, update } = usePrefs();
-  const [extras] = useState(() => selected.slice(2));
+  const { selected, update, account } = usePrefs();
   const fixed = !!initial && !!second;
-  const [pair, setPair] = useState(() => [
-    initial?.id ?? selected[0] ?? "",
-    second?.id ?? selected[1] ?? "",
-  ]);
-  const [a, b] = fixed ? [initial.id, second.id] : pair;
-  function choose(next: string[]) {
-    setPair(next);
-    update({
-      selected: [...new Set([...next.filter(Boolean), ...extras])],
+  type Slot = { id: string; kind: Machine["kind"] | "" };
+  const empty: Slot = { id: "", kind: "" };
+  const [slots, setSlots] = useState<Slot[]>(() => {
+    const saved = fixed ? undefined : comparisonSlots(account?.id ?? null);
+    const seen = new Set<string>();
+    return [initial, second].map((preset, i) => {
+      const id = preset?.id ?? saved?.[i].id ?? selected[i];
+      const vehicle = list.find((v) => v.id === id);
+      if (!vehicle || seen.has(vehicle.id))
+        return { id: "", kind: saved?.[i].kind ?? "" };
+      seen.add(vehicle.id);
+      return { id: vehicle.id, kind: vehicle.kind };
     });
+  });
+  const [extras] = useState(() =>
+    selected.filter((id) => !slots.some((slot) => slot.id === id)),
+  );
+  const [a, b] = fixed ? [initial.id, second.id] : slots.map((slot) => slot.id);
+  function choose(next: Slot[]) {
+    setSlots(next);
+    const ids = next.map((slot) => slot.id).filter(Boolean);
+    update({ selected: [...new Set([...ids, ...extras])].slice(0, 4) }, next);
+  }
+  function change(i: number, slot: Slot) {
+    if (
+      slot.id &&
+      (slot.id === slots[1 - i].id ||
+        !list.some((v) => v.id === slot.id && v.kind === slot.kind))
+    )
+      return;
+    choose(slots.map((current, j) => (i === j ? slot : current)));
   }
   const { data, isError, refetch } = useQuery({
     queryKey: ["compare", a, b],
@@ -274,50 +304,74 @@ export function Comparison({
       {!fixed && (
         <>
           <div className="selects">
-            {pair.map((id, i) => (
+            {slots.map(({ id, kind }, i) => (
               <div key={i}>
                 <label>
-                  {id ? "Replace Vehicle " : "Select Vehicle "}
-                  {i + 1}
+                  Vehicle {i + 1} type
                   <select
-                    value={id}
+                    value={kind}
                     autoComplete="off"
-                    onChange={(e) =>
-                      choose(pair.map((x, j) => (i === j ? e.target.value : x)))
-                    }
+                    onChange={(e) => {
+                      const type = e.target.value;
+                      if (type === "" || type === "car" || type === "bike")
+                        change(i, { id: "", kind: type });
+                    }}
                   >
-                    <option value="">Select Vehicle {i + 1}</option>
-                    {list.map((v) => (
-                      <option
-                        key={v.id}
-                        disabled={v.id === pair[1 - i]}
-                        value={v.id}
-                      >
-                        {title(v)}
-                      </option>
-                    ))}
+                    <option value="">Choose vehicle type</option>
+                    <option value="car">Car</option>
+                    <option value="bike">Motorcycle</option>
                   </select>
                 </label>
+                <label>
+                  Vehicle {i + 1} model
+                  <select
+                    value={id}
+                    disabled={!kind}
+                    autoComplete="off"
+                    onChange={(e) => change(i, { kind, id: e.target.value })}
+                  >
+                    <option value="">Select Vehicle {i + 1}</option>
+                    {list
+                      .filter((v) => v.kind === kind)
+                      .sort((x, y) =>
+                        comparisonTitle(x).localeCompare(
+                          comparisonTitle(y),
+                          "en",
+                          {
+                            numeric: true,
+                            sensitivity: "base",
+                          },
+                        ),
+                      )
+                      .map((v) => (
+                        <option
+                          key={v.id}
+                          disabled={v.id === slots[1 - i].id}
+                          value={v.id}
+                        >
+                          {comparisonTitle(v)}
+                        </option>
+                      ))}
+                  </select>
+                </label>
+                {kind && (
+                  <button onClick={() => change(i, empty)}>
+                    <span aria-hidden>&times;</span> Clear Vehicle {i + 1}
+                  </button>
+                )}
                 {id && (
-                  <>
-                    <button
-                      onClick={() =>
-                        choose(pair.map((x, j) => (i === j ? "" : x)))
-                      }
-                    >
-                      {" "}
-                      <span aria-hidden>&times;</span> Clear Vehicle {i + 1}
-                    </button>
-                    <VehiclePhoto
-                      view="comparison"
-                      slug={list.find((v) => v.id === id)?.slug}
-                    />
-                  </>
+                  <VehiclePhoto
+                    view="comparison"
+                    slug={list.find((v) => v.id === id)?.slug}
+                  />
                 )}
               </div>
             ))}
           </div>
-          <button disabled={!a && !b} onClick={() => choose(["", ""])}>
+          <button
+            disabled={!slots.some((slot) => slot.kind)}
+            onClick={() => choose([empty, empty])}
+          >
             Clear All
           </button>
         </>
@@ -338,7 +392,7 @@ export function Comparison({
               <th>Measure</th>
               {data.vehicles.map((v) => (
                 <th key={v.id}>
-                  <ModelName text={title(v)} />
+                  <ModelName text={comparisonTitle(v)} />
                 </th>
               ))}
             </tr>

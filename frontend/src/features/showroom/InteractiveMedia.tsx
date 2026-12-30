@@ -157,18 +157,20 @@ export function Finishes({ options = [] }: { options?: Finish[] }) {
           ? "Manufacturer finishes"
           : "Illustrative palette · no factory availability or price implied"}
       </legend>
-      {choices.map((c, j) => (
-        <label key={c.name}>
-          <input
-            type="radio"
-            name="finish"
-            checked={i === j}
-            onChange={() => pick(j)}
-          />
-          <span style={{ backgroundColor: c.hex }} />
-          {c.name}
-        </label>
-      ))}
+      <div className="finishChoices">
+        {choices.map((c, j) => (
+          <label key={c.name}>
+            <input
+              type="radio"
+              name="finish"
+              checked={i === j}
+              onChange={() => pick(j)}
+            />
+            <span style={{ backgroundColor: c.hex }} />
+            {c.name}
+          </label>
+        ))}
+      </div>
       <p aria-live="polite">Selected · {selected.name}</p>
       {selected.preview && (
         <Image

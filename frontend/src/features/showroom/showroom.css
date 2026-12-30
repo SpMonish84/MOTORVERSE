@@ -324,15 +324,30 @@
   padding: 26px 0;
   margin-top: 42px;
 }
-.finish label {
-  display: inline-flex;
+.finishChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.vehicle .finish label {
+  display: flex;
+  max-width: 100%;
+  overflow-wrap: normal;
+  word-break: normal;
   align-items: center;
   flex-direction: row;
   min-height: 46px;
-  margin-right: 20px;
   cursor: pointer;
 }
-.finish span {
+.finishChoices input[type="radio"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+}
+.finishChoices span {
+  flex: none;
   width: 26px;
   height: 26px;
   border-radius: 50%;

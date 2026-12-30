@@ -32,13 +32,14 @@ type Account = {
   vehicles: { id: string; slug: string; kind: string; name: string }[];
   builds: BuildItem[];
 };
+type ComparisonSlot = { id: string; kind: "car" | "bike" | "" };
 type State = Values & {
   account: Account | null;
   checked: boolean;
   issue: string;
   ready: boolean;
   temporary: boolean;
-  update: (patch: Partial<Values>) => void;
+  update: (patch: Partial<Values>, slots?: ComparisonSlot[]) => void;
 };
 const keys = {
   saved: "mv-saved",
@@ -48,6 +49,23 @@ const keys = {
   low: "mv-low",
   list: "mv-list",
 };
+export function comparisonSlots(owner: string | null) {
+  try {
+    const item = JSON.parse(sessionStorage.getItem(keys.selected) || "null");
+    if (item?.owner === owner)
+      return z
+        .array(
+          z.object({
+            id: z.union([z.uuid(), z.literal("")]),
+            kind: z.enum(["car", "bike", ""]),
+          }),
+        )
+        .length(2)
+        .parse(item.slots);
+  } catch {
+    // Older selections and storage-disabled tabs use the shared IDs.
+  }
+}
 function restoreComparison(owner: string | null) {
   try {
     const item = JSON.parse(sessionStorage.getItem(keys.selected) || "null");
@@ -65,7 +83,7 @@ export const usePrefs = create<State>((set) => ({
   issue: "",
   ready: false,
   temporary: false,
-  update(patch) {
+  update(patch, slots) {
     const prev = usePrefs.getState();
     if (!prev.checked && patch.saved && loading) {
       const changed = patch.saved.filter((id) => !prev.saved.includes(id));
@@ -91,6 +109,7 @@ export const usePrefs = create<State>((set) => ({
           JSON.stringify({
             owner: prev.account?.id ?? null,
             ids: patch.selected,
+            slots,
           }),
         );
       } catch {

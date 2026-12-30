@@ -132,3 +132,7 @@ Verified STARTTLS and Gmail authentication on port 587 using private settings. A
 Reviewed 15 Yamaha and motorsport banners. Checked 105 detail routes for rendering, overflow and a matching evidence link per record. Inspected public, unavailable and 404 states plus five account and six admin views. Sampled 320, 390, 768, 1024, 1440 and 1920 CSS pixels in Chrome. Protected flows used a disposable database and Mailpit. Production-mode cookie attributes and CORS passed a local check.
 
 104 backend tests passed with 93.59% coverage. 28 focused browser cases passed including reruns after correcting an obsolete reload expectation. Ruff, Pyright, migration drift, ESLint, TypeScript and production build passed. Next step is the [hosting checklist](DEPLOYMENT_READINESS.md).
+
+## Phase 12F | 2026-12-30
+
+Verified circular colour controls and intact words on representative car and bike detail pages and both Studio models at 320, 390, 768 and 1440 pixels. Six focused browser cases passed, including all category combinations, duplicate prevention, sorting, empty-slot restoration and comparison history. ESLint, TypeScript and production build passed.

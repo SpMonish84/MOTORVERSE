@@ -720,7 +720,20 @@ dialog p:not(.eyebrow) {
   margin: 48px 0 28px;
 }
 .selects label {
+  display: block;
   min-width: 0;
+}
+.selects label + label {
+  margin-top: 16px;
+}
+.selects select {
+  min-width: 0;
+  text-transform: none;
+  letter-spacing: normal;
+  text-overflow: ellipsis;
+}
+.selects select:disabled {
+  opacity: 0.7;
 }
 select,
 input {

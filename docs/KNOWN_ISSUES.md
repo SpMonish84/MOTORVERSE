@@ -66,3 +66,7 @@ The workbook is now available. A reviewed subset was applied, superseding the ea
 ## Phase 12E | 2026-12-30
 
 Local reference labels preserve uncertainty about exact trim and year. All 105 vehicles have research gaps (92 partial and 13 context-only). Browser checks sampled source links without checking external publisher availability. Physical devices, assistive technology and hosted performance still require release validation. See [deployment readiness](DEPLOYMENT_READINESS.md).
+
+## Phase 12F | 2026-12-30
+
+The two homepage comparison slots use existing same-tab storage scoped to the current account or guest. With session storage unavailable, choices can only be retained in memory.

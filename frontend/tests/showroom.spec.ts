@@ -207,3 +207,50 @@ test("review existing routes", async ({ page }) => {
     await shot(page, name);
   }
 });
+
+test("colour swatches and multi-word paint names stay intact", async ({
+  page,
+}) => {
+  for (const path of [car, bike, "/configurator/gt", "/configurator/r-sport"]) {
+    await page.goto(path);
+    const studio = path.startsWith("/configurator");
+    const options = page.locator(
+      studio ? ".picks.paint button" : ".finishChoices label",
+    );
+    await expect(options.first()).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 850 });
+      const issues = await options.evaluateAll((elements) =>
+        elements
+          .filter((el) => {
+            const dot = el.querySelector("i, span")!.getBoundingClientRect();
+            if (
+              dot.width !== 26 ||
+              dot.height !== 26 ||
+              el.scrollWidth > el.clientWidth + 1
+            )
+              return true;
+            const text = Array.from(el.childNodes).find(
+              (node) =>
+                node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
+            )!;
+            return Array.from(text.textContent!.matchAll(/\S+/g)).some(
+              (match) => {
+                const range = document.createRange();
+                range.setStart(text, match.index);
+                range.setEnd(text, match.index + match[0].length);
+                return range.getClientRects().length !== 1;
+              },
+            );
+          })
+          .map((el) => el.textContent),
+      );
+      expect(issues, path + " at " + width).toEqual([]);
+    }
+    await options.nth(1).click();
+    if (studio)
+      await expect(options.nth(1)).toHaveAttribute("aria-pressed", "true");
+    else await expect(options.nth(1).locator("input")).toBeChecked();
+  }
+});

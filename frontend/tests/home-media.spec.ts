@@ -65,22 +65,74 @@ test("independent slots, same-tab persistence and explicit links", async ({
   page: p,
 }) => {
   await p.goto("/");
-  const a = p.locator("#compare select").first(),
-    b = p.locator("#compare select").last();
-  const x = await a.selectOption({ index: 1 }),
-    y = await b.selectOption({ index: 2 });
-  await p.getByRole("button", { name: "Clear Vehicle 1" }).click();
-  await expect(b).toHaveValue(y[0]);
-  await a.selectOption(x);
-  await p.getByRole("button", { name: "Clear Vehicle 2" }).click();
-  await expect(a).toHaveValue(x[0]);
-  await b.selectOption(y);
-  await p.getByRole("button", { name: "Clear All" }).click();
-  await expect(a).toHaveValue("");
+  const a = p.getByLabel("Vehicle 1 model"),
+    b = p.getByLabel("Vehicle 2 model"),
+    first = p.getByLabel("Vehicle 1 type"),
+    second = p.getByLabel("Vehicle 2 type");
+  await expect(a).toBeDisabled();
+  await expect(b).toBeDisabled();
+  await first.selectOption("car");
+  await second.selectOption("car");
+  await expect(a.locator("option")).toHaveCount(21);
+  await expect(a).toContainText("McLaren");
+  await expect(a).not.toContainText("Yamaha");
+  const x = await a.selectOption({ index: 1 });
+  await expect(b.locator(`option[value="${x[0]}"]`)).toBeDisabled();
+  await b.selectOption({ index: 2 });
+  const table = p.locator("#compare table");
+  await expect(table).toBeVisible();
+  await second.selectOption("bike");
   await expect(b).toHaveValue("");
+  await expect(b.locator("option")).toHaveCount(86);
+  await expect(b).toContainText("YZR-M1 2015");
+  await expect(b).toContainText("Harley-Davidson");
+  await expect(b).toContainText("Royal Enfield");
+  for (const model of [a, b]) {
+    const names = (await model.locator("option").allTextContents()).slice(1);
+    expect(names).toEqual(
+      [...names].sort(
+        new Intl.Collator("en", {
+          numeric: true,
+          sensitivity: "base",
+        }).compare,
+      ),
+    );
+  }
+  for (const width of [320, 390, 768, 1440]) {
+    await p.setViewportSize({ width, height: 850 });
+    const boxes = await p
+      .locator("#compare .selects > div")
+      .evaluateAll((els) =>
+        els.map((el) => el.getBoundingClientRect().toJSON()),
+      );
+    expect(boxes[1].right).toBeLessThanOrEqual(width);
+    if (width <= 390)
+      expect(boxes[1].top).toBeGreaterThanOrEqual(boxes[0].bottom);
+    if (width === 1440) expect(boxes[1].top).toEqual(boxes[0].top);
+  }
+  const y = await b.selectOption({ label: "BMW S 1000 RR" });
+  await expect(table).toBeVisible();
+  await p.getByRole("button", { name: "Clear Vehicle 1" }).click();
+  await p.reload();
+  await expect(a).toBeDisabled();
+  await expect(b).toHaveValue(y[0]);
+  await first.selectOption("bike");
+  await a.selectOption({ index: 1 });
+  await expect(table).toBeVisible();
+  await p.getByRole("button", { name: "Clear Vehicle 2" }).click();
+  await expect(b).toBeDisabled();
+  await p.getByRole("button", { name: "Clear All" }).click();
+  await expect(first).toHaveValue("");
+  await expect(second).toHaveValue("");
+  await first.selectOption("car");
+  await p.reload();
+  await expect(first).toHaveValue("car");
   await a.selectOption(x);
+  await second.selectOption("bike");
   await b.selectOption(y);
   await p.reload();
+  await expect(first).toHaveValue("car");
+  await expect(second).toHaveValue("bike");
   await expect(a).toHaveValue(x[0]);
   await expect(b).toHaveValue(y[0]);
   await p.goto("/compare?ids=" + x + "," + y);
@@ -153,7 +205,7 @@ test("featured Yamaha and brand navigation keep deliberate comparisons", async (
   await p.goto("/?source=test");
   await bike.getByText("Compare +").click();
   await expect(p).toHaveURL(/#compare$/);
-  const id = await p.locator("#compare select").first().inputValue();
+  const id = await p.getByLabel("Vehicle 1 model").inputValue();
   expect(id).toBeTruthy();
   async function home() {
     await p.locator("header .brandHome").click();
@@ -172,28 +224,34 @@ test("featured Yamaha and brand navigation keep deliberate comparisons", async (
   await p.goForward();
   await expect(p).toHaveURL("/");
   await expect.poll(() => p.evaluate(() => scrollY)).toBe(0);
-  await expect(p.locator("#compare select").first()).toHaveValue(id);
+  await expect(p.getByLabel("Vehicle 1 model")).toHaveValue(id);
   await p.getByText("Four-vehicle studio", { exact: false }).click();
   await expect(p).toHaveURL(/\/compare/);
   await home();
-  await expect(p.locator("#compare select").first()).toHaveValue(id);
+  await expect(p.getByLabel("Vehicle 1 model")).toHaveValue(id);
   await p.goto("/motorcycles/ducati-panigale-v4");
   await expect(p.locator("h1")).toContainText("Panigale V4");
   await home();
 });
 
-test("discovery and studio zoom reverses without resizing", async ({ page }) => {
+test("discovery and studio zoom reverses without resizing", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await expect(page.locator('main[data-low="false"]')).toBeVisible();
   for (const selector of [".split button", ".studioFrame"]) {
     const frame = page.locator(selector).first();
-    await frame.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
-    const size = () => frame.evaluate((el) => [el.clientWidth, el.clientHeight]);
-    const before = await size();
-    const scale = () => frame.locator("img").evaluate(
-      (el) => new DOMMatrix(getComputedStyle(el).transform).a,
+    await frame.evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" }),
     );
+    const size = () =>
+      frame.evaluate((el) => [el.clientWidth, el.clientHeight]);
+    const before = await size();
+    const scale = () =>
+      frame
+        .locator("img")
+        .evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a);
     await frame.hover();
     await expect.poll(scale).toBeCloseTo(1.035, 3);
     expect(await size()).toEqual(before);

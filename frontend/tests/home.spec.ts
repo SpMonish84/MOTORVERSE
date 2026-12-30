@@ -79,7 +79,11 @@ test("slide controls, dialog, save and real comparison", async ({ page }) => {
   await page.goto("/");
   await page.getByText("Compare +", { exact: true }).first().click();
   await expect(page.locator("#compare select").last()).toHaveValue("");
-  await page.locator("select").last().selectOption({ label: "BMW S 1000 RR" });
+  await page.getByLabel("Vehicle 2 type").selectOption("bike");
+  await page
+    .locator("#compare select")
+    .last()
+    .selectOption({ label: "BMW S 1000 RR" });
   await expect(page.locator("table")).toContainText("154 kW");
   await page.reload();
   await page.getByLabel("Garage", { exact: true }).click();
