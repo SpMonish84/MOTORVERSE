@@ -120,3 +120,9 @@ Matched 105 unique workbook slugs to the database and screened 3,523 evidence re
 Private SMTP configuration points to Gmail on 587 with STARTTLS. Transport encryption succeeded but authentication did not. No registration, OTP or password-change delivery was confirmed externally. Recheck the full sender address and App Password privately before retesting.
 
 Ruff, Pyright, frontend lint and types, production build and 102 backend tests passed with 93.67% coverage. Chromium rendered all 105 routes and verified price evidence on detail and comparison pages. A visibility test exposed HTTP 200 on invalid routes during streaming. Moving loading feedback to client navigation restored 404 responses. All seven showroom and archive cases passed across runs.
+
+## Phase 12D verification
+
+Verified STARTTLS and Gmail authentication on port 587 using private settings. An isolated registration received the personalized MOTORVERSE welcome, six-digit recovery code and password-change notice at its registered address. Read-only inbox checks matched each message ID. The emailed code completed the reset. Removed the temporary database.
+
+104 backend tests and five browser tests passed, including phone login, reset safeguards, account deletion and slow login recovery. Checked 105 detail routes and sample comparison prices. Lint, types, migration check and production build passed.

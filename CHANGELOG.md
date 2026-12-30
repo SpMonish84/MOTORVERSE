@@ -104,3 +104,7 @@ Added password-confirmed permanent self-deletion with last-admin protection. Reg
 ## 2026-12-30 - Reviewed catalogue supplements
 
 Added 500 workbook-backed fields on 43 matched vehicles, with source links in technical sheets and comparison. Added Gmail submission setup instructions. No credentials, workbook files, changes to existing vehicle identities or media.
+
+## Phase 12D verification
+
+Preserved Gmail authentication rejection codes without logging credentials or trying another login mechanism. Clarified specification availability and estimates. Added regression coverage for Gmail and slow sign-in on mobile and desktop.

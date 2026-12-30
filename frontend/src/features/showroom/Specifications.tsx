@@ -321,9 +321,10 @@ export function Specs({ sheets, bike, competition, ...units }: Props) {
       <small>06 / Reference</small>
       <h2>Technical specifications</h2>
       <p>
-        Manufacturer figures apply only to their cited sheet. Separate
-        references may cover different markets or years. Imperial values are
-        converted. Acceleration endpoints stay metric.
+        Check the cited source, market and year for each figure. Estimates and
+        bounds are labelled. Not verified means we lack matching evidence.
+        Unpublished means the source explicitly withholds the figure. Imperial
+        values are converted. Acceleration endpoints stay metric.
       </p>
       <div className="specTools">
         <label>

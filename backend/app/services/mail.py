@@ -84,9 +84,25 @@ def deliver(config: Settings, email: str, name: str, kind: str, code: str = "") 
                 if config.smtp_starttls:
                     smtp.starttls(context=ssl.create_default_context())
                 if config.smtp_user:
-                    smtp.login(config.smtp_user, config.smtp_password.get_secret_value())
+                    if host.lower() == "smtp.gmail.com":
+                        # SMTP.login may try another mechanism after Gmail rejects
+                        # credentials, masking the 535 response as a disconnect.
+                        smtp.ehlo()
+                        if (
+                            not (config.smtp_starttls or config.smtp_ssl)
+                            or "PLAIN" not in smtp.esmtp_features.get("auth", "").split()
+                        ):
+                            raise smtplib.SMTPNotSupportedError("Gmail requires TLS and AUTH PLAIN")
+                        smtp.user = config.smtp_user
+                        smtp.password = config.smtp_password.get_secret_value()
+                        smtp.auth("PLAIN", smtp.auth_plain)
+                    else:
+                        smtp.login(config.smtp_user, config.smtp_password.get_secret_value())
                 submitting = True
                 accepted = not smtp.send_message(msg)
+        except smtplib.SMTPAuthenticationError as exc:
+            log.error("Mail transport=%s authentication rejected SMTP %d", mode, exc.smtp_code)
+            return False
         except (OSError, ValueError, smtplib.SMTPException) as exc:
             # A disconnect during DATA can mean successful acceptance. Never replay it.
             transient = isinstance(

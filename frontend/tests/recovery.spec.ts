@@ -103,3 +103,50 @@ test("local mailbox signup, phone login and email-only recovery", async ({
   await p.goto("/account");
   await expect(p).toHaveURL(/\/login$/);
 });
+
+test("slow sign-in shows accessible feedback and recovers from failure", async ({
+  page,
+}) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.emulateMedia({
+      reducedMotion: width === 390 ? "reduce" : "no-preference",
+    });
+    let submissions = 0;
+    await page.route("**/api/v1/auth/login", async (route) => {
+      submissions++;
+      expect(route.request().postDataJSON().country).toBe("IN");
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+      await route.fulfill({
+        status: 503,
+        json: { error: { message: "Service unavailable. Try again." } },
+      });
+    });
+    await page.goto("/login");
+    await page.getByLabel("Phone country").selectOption("IN");
+    await page.getByLabel("Email or phone").fill("8123456789");
+    await page.locator("#password").fill("Invalid7!");
+    const submit = page.getByRole("button", { name: /Log in/ });
+    await submit.click();
+    await expect(submit).toBeDisabled();
+    const pending = page.getByText("Signing in", { exact: true });
+    await expect(pending).toBeVisible();
+    await expect(pending).toHaveCSS("backdrop-filter", "blur(6px)");
+    await expect(pending.locator("i")).toHaveCSS(
+      "animation-name",
+      width === 390 ? "none" : "mvTurn",
+    );
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBeTruthy();
+    await expect(
+      page.getByText("Service unavailable. Try again."),
+    ).toBeVisible();
+    await expect(pending).toHaveCount(0);
+    await expect(submit).toBeEnabled();
+    expect(submissions).toBe(1);
+    await page.unroute("**/api/v1/auth/login");
+  }
+});

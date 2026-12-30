@@ -266,8 +266,8 @@ export default function Studio({ initial }: { initial?: Entry[] }) {
         </div>
       )}
       <p>
-        First technical sheet per vehicle. Check year and market. Missing
-        figures are unverified. Bars show magnitude.{" "}
+        First technical sheet per vehicle. Check year and market. Personal costs
+        are estimates. Missing figures are unverified. Bars show magnitude.{" "}
         <a href="/images/heritage/CREDITS.md">Archive credits</a>
       </p>
     </div>
