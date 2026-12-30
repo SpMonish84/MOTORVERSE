@@ -175,9 +175,13 @@ export function Studio() {
           silhouette<em>.</em>
         </h2>
         <p>
-          Photography for inspiration. Explore two original MOTORVERSE concepts
-          with custom paint, wheels and 3D controls.{" "}
-          <Link href={"/configurator/" + (bike ? "r-sport" : "gt")}>
+          Explore vehicle photography and specifications in Studio.{" "}
+          <Link
+            prefetch={false}
+            href={
+              "/configurator/" + (bike ? "yamaha-r1m-2015" : "ferrari-296-gtb")
+            }
+          >
             Open MOTORVERSE Studio →
           </Link>
         </p>

@@ -136,3 +136,9 @@ Reviewed 15 Yamaha and motorsport banners. Checked 105 detail routes for renderi
 ## Phase 12F | 2026-12-30
 
 Verified circular colour controls and intact words on representative car and bike detail pages and both Studio models at 320, 390, 768 and 1440 pixels. Six focused browser cases passed, including all category combinations, duplicate prevention, sorting, empty-slot restoration and comparison history. ESLint, TypeScript and production build passed.
+
+## Phase 12G | 2026-12-31
+
+Studio now opens the selected catalogue slug. All 105 local model selections loaded their mapped source images. Four Studio and legacy concept tests plus two homepage regression cases passed, including garage recovery, colour views, low data, fallback and responsive checks at 320, 390, 768 and 1440 px. ESLint, TypeScript and the production build passed.
+
+In one local production Chrome sample with reduced motion and WebGL disabled, the first image decoded at 560 ms (1440 px) and 476 ms (390 px) from navigation start. Image transfers were 17,910 and 10,296 bytes, script transfers 282,882 and 280,531 bytes and model requests zero. These measurements include local server caching. Hosted performance and model rendering require separate validation.

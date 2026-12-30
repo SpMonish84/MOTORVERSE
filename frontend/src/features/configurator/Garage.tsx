@@ -31,7 +31,7 @@ export default function Garage() {
           </Link>
         ))
       ) : (
-        <p>Save a named build in either studio to reopen it here.</p>
+        <p>Saved original concept builds appear here.</p>
       )}
     </section>
   );

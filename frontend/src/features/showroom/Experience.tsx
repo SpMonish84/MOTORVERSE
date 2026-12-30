@@ -163,8 +163,8 @@ export default function Experience({ data }: { data: Data }) {
               Book Test {bike ? "Ride" : "Drive"}
             </Link>
           )}
-          <Link href={"/configurator/" + (bike ? "r-sport" : "gt")}>
-            Build a {bike ? "R-Sport" : "GT"} concept
+          <Link prefetch={false} href={"/configurator/" + v.slug}>
+            Open in Studio
           </Link>
           <button onClick={share}>Share</button>
           <a href="#similar">Similar ↓</a>

@@ -70,3 +70,7 @@ Local reference labels preserve uncertainty about exact trim and year. All 105 v
 ## Phase 12F | 2026-12-30
 
 The two homepage comparison slots use existing same-tab storage scoped to the current account or guest. With session storage unavailable, choices can only be retained in memory.
+
+## Phase 12G | 2026-12-31
+
+No manufacturer-specific 3D files are approved. The lazy model viewer remains untested with actual assets. Camera and colour choices are limited to existing views. Garage vehicle IDs use the existing store. Photo and zoom preferences are device-local. All 105 private references loaded by slug, which does not prove exact visual identity or public rights. Public-only gallery inspection found 18 files covering 17 entries. The other 88 need approved photography.

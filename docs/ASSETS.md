@@ -104,3 +104,7 @@ The six user-supplied Engineering.zip photographs are private overrides. Extract
 ## Phase 12E | 2026-12-30
 
 Yamaha banners reuse 14 slug-based vehicle previews from the private manifest. Each keeps its reference label and falls back to the credited archive photograph on load failure or a clean build. The Rossi banner uses the credited 2009 Sachsenring photograph. The VR46 tribute motorcycle appears after the career history. No new media files were added.
+
+## Phase 12G | 2026-12-31
+
+See the [Studio model and photography manifest](STUDIO_ASSETS.md) for the initial six families, variant slugs, performance targets and rights requirements. No media was added.

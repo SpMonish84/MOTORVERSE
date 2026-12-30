@@ -1,0 +1,263 @@
+.mvRoom {
+  --lineG: 1px solid #ffffff21;
+  background:
+    radial-gradient(ellipse at 27% 28%, #21262d, transparent 55%), #090a0d;
+  padding: clamp(24px, 4vw, 68px) var(--pad);
+  color: #f6f6f7;
+  overflow-wrap: anywhere;
+}
+.roomMain {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(306px, 26vw, 430px);
+  gap: clamp(24px, 3vw, 64px);
+  align-items: start;
+}
+.roomMain section,
+.roomMain aside,
+.roomMain label {
+  min-width: 0;
+}
+.roomKicker,
+.roomLinks,
+.roomTools,
+.roomTypes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.roomKicker {
+  color: #c1c8d3;
+  font-size: 13px;
+}
+.roomKicker small {
+  color: #ff736b;
+  letter-spacing: 0.18em;
+}
+.mvRoom h1 {
+  font-size: clamp(32px, 4.15vw, 86px);
+  text-wrap: balance;
+  margin: 18px 0 28px;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+.mvRoom h1 span {
+  color: #b8bfcb;
+}
+.mvRoom h2 {
+  font: 600 clamp(20px, 1.7vw, 32px)/1.2 var(--font-display);
+  letter-spacing: -0.035em;
+  margin: 0 0 16px;
+}
+.roomMain aside {
+  padding: clamp(18px, 2vw, 36px);
+  background: linear-gradient(135deg, #1b1d23, #101115);
+  border: var(--lineG);
+  border-radius: 20px;
+}
+.roomMain label {
+  display: block;
+  margin: 18px 0;
+  color: #c6cbd4;
+  font-size: 14px;
+}
+.roomMain select {
+  padding: 12px 10px;
+  border: 1px solid #777d89;
+  border-radius: 9px;
+  background: #101115;
+  text-overflow: ellipsis;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+.mvRoom button,
+.roomLinks a,
+.roomDialog button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 550;
+  color: white;
+  line-height: 1.3;
+}
+.mvRoom button svg,
+.roomLinks svg {
+  width: 18px;
+  height: 18px;
+}
+.roomMain aside > button {
+  width: 100%;
+}
+.roomTypes {
+  background: #07080a;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 12px;
+}
+.roomTypes button {
+  flex: 1;
+  padding-inline: 5px;
+}
+.mvRoom .roomTypes button[aria-pressed="true"] {
+  color: white;
+  background: #373b44;
+  box-shadow: 0 2px 6px #0006;
+}
+.mvRoom .roomSave {
+  background: #e22921;
+  font-weight: 650;
+}
+.roomLinks {
+  border-top: var(--lineG);
+  margin-top: 12px;
+  padding-top: 10px;
+}
+.roomLinks a {
+  padding-inline: 0;
+}
+.roomMain aside p,
+.roomCredit,
+.roomGarage p,
+.roomSpecs p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #bec5cf;
+}
+.roomCredit {
+  margin-top: 16px;
+  max-width: 80ch;
+}
+.roomStage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 65%, #303941, #111316 72%);
+  box-shadow: 0 24px 46px -22px #000c;
+  border-radius: 16px;
+  border: 1px solid #ffffff19;
+}
+.roomScroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.roomStage img {
+  object-fit: contain;
+  object-position: center;
+}
+.roomTools {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  gap: 0;
+  border-radius: 12px;
+  background: #07080bef;
+  font: 13px var(--font-mono);
+  color: white;
+}
+.roomTools button {
+  width: 46px;
+}
+.roomTools button:disabled {
+  opacity: 0.45;
+}
+.roomDialog[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: #090a0d;
+}
+.roomDialog .roomStage {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.roomGarage,
+.roomSpecs {
+  border-top: var(--lineG);
+  padding-top: 28px;
+  margin-top: 36px;
+}
+.roomSpecs dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 6vw;
+  padding-block: 10px 20px;
+}
+.roomSpecs dt {
+  color: #bbc1cb;
+  font-size: 14px;
+}
+.roomSpecs dd {
+  font-size: clamp(18px, 2vw, 34px);
+  margin-top: 5px;
+}
+.roomGarage a,
+.roomSpecs a,
+.roomCredit a {
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-right: 16px;
+}
+.roomGarage button {
+  background: #24272c;
+  margin: 0 8px 8px 0;
+}
+.roomGarage .garage8 {
+  margin: 18px 0;
+}
+.mvRoom :is(button, a):hover {
+  filter: brightness(1.18);
+  text-decoration: underline;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .discovery:not(.lite) .roomStage img {
+    animation: roomReveal 0.42s ease-out;
+  }
+  @keyframes roomReveal {
+    from {
+      opacity: 0.25;
+      transform: translateY(5px);
+    }
+  }
+}
+@media (max-width: 900px) {
+  .roomMain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .roomMain aside {
+    width: 100%;
+  }
+  .roomMain h1 {
+    margin: 14px 0 18px;
+  }
+  .roomStage:not(.roomDialog *) {
+    overflow: visible;
+    margin-bottom: 60px;
+  }
+  .roomScroll {
+    border-radius: inherit;
+  }
+  .roomStage:not(.roomDialog *) .roomTools {
+    bottom: -55px;
+    right: 0;
+  }
+}

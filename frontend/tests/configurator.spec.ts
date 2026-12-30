@@ -111,6 +111,8 @@ async function audit(p: Page) {
 test("studio fallback and garage", async ({ page: p }) => {
   await p.addInitScript(() => localStorage.setItem("mv-low", "true"));
   await p.goto(root);
+  await expect(p.locator(".roomTypes")).toBeVisible();
+  await expect(p.locator(".roomStage img")).toHaveCount(0);
   await audit(p);
   await p.locator('a[href="/configurator/r-sport"]').first().click();
   await expect(p.getByText(/2D illustration/)).toBeVisible();

@@ -116,3 +116,7 @@ Reframed Yamaha collection banners and retained credited fallbacks. Added revers
 ## Phase 12F | 2026-12-30
 
 Aligned circular paint swatches and wrapped whole options. Added dependent type and model controls to both homepage comparison slots with category and selection recovery on refresh.
+
+## Phase 12G | 2026-12-31
+
+Replaced the default concept landing page with a catalogue showroom. Added vehicle deep links, supported photo views, zoom, fullscreen and device-local garage preferences. Existing original concept builds remain accessible separately.
