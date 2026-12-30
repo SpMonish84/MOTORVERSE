@@ -56,3 +56,7 @@ Exact Indian prices, production periods, technical equipment and historic measur
 ## 2026-12-30 - External email and workbook review
 
 Mailpit confirmed local receipt only. Provider login, sender authorization and external mailbox placement remain unverified. The transport retries once only for safe transient failures. Background work can be lost if a worker exits. The pending workbook requires the structured export in SPEC_IMPORT.md and manual evidence review before publication.
+
+## 2026-12-30 - Phase 12D dependencies
+
+The environment still uses Mailpit. Real welcome, OTP and password-change receipt require an owner-selected provider, verified sender, private SMTP configuration and a controlled recipient. Follow README. No owner workbook or matching structured export was found. The old one-field test fixture is ineligible. All 105 audit rows have outstanding fields. See CATALOGUE_AUDIT.csv and SPEC_IMPORT.md.

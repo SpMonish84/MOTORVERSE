@@ -257,3 +257,24 @@ form.row9 {
 .visits10 .card9 h1 {
   font-size: min(5.6rem, 6vw + 1rem, 14cqi);
 }
+
+.mv9 select[name="country"] {
+  display: block;
+  width: 100%;
+  background: #14161b;
+  color: white;
+  border: 1px solid #747680;
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 6px;
+  font: inherit;
+}
+.mv9 .danger9 {
+  border: 1px solid #a33136;
+  padding: clamp(16px, 3vw, 32px);
+  border-radius: 12px;
+}
+.mv9 .danger9 h2,
+.mv9 .danger9 > button {
+  color: #ff7676;
+}

@@ -96,3 +96,7 @@ Added 54 local evidence groups and a 105-row catalogue audit. Detail and compari
 ## 2026-12-30 - SMTP transport and catalogue staging
 
 Separated development capture and authenticated SMTP configuration. Added a safe retry boundary for transactional messages, validated workbook JSON staging and stricter comparison guards. Existing accounts, live sheets and media are unchanged.
+
+## 2026-12-30 - Account controls and loading feedback
+
+Added password-confirmed permanent self-deletion with last-admin protection. Registration and login accept Indian national numbers after selecting India. Added delayed motion-aware route and operation feedback and bounded pending requests. Catalogue and media unchanged.

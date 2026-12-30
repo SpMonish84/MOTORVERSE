@@ -104,3 +104,11 @@ Local delivery used Docker Mailpit on loopback port 1025 with a test sender and 
 The read-only workbook export validator listed 108 evidence references across 105 IDs. A dry run using an existing Utopia field succeeded. No workbook content published. See SPEC_IMPORT.md. Comparison guards suppress unsupported rankings.
 
 Ruff, Pyright, ESLint, TypeScript, production build, Alembic checks and 100 backend tests passed with 93.66% coverage. Four Chromium scenarios passed for Mailpit recovery, booking, search-to-detail and comparison persistence. All 105 vehicle routes rendered with specification headings, expected first source links and no horizontal overflow at sampled widths. No media edits, migration or deployment.
+
+## 2026-12-30 - Phase 12D
+
+Reproduced rejection of Indian national input while the equivalent +91 form passed. Added an explicit India selector and E.164 normalization. Account Settings supports transactional deletion, reauthentication, credential reuse after erasure and last-administrator protection. See SECURITY.md for retention. Added delayed route and local pending UI, timeout handling and recovery after failed submission.
+
+Ruff, Pyright, ESLint, TypeScript, Alembic checks and production build passed. Backend passed 102 tests with 93.60% coverage, including rollback injection against the request engine, legacy login, OTP limits, unit and identity validation. Four browser scenarios passed covering booking, Mailpit welcome/OTP/change, international login, failed loading state, deletion, search and comparison persistence. All 105 routes rendered in Chromium. No migration or deployment.
+
+Regenerated only the private identity template (108 references for 105 IDs). All catalogue slugs match the gap audit, with 92 partial and 13 context-only records. Origin and production years remain missing in all 105 checklist rows. No workbook dry run or import was possible. External mailbox receipt also remains open. See KNOWN_ISSUES.md for required inputs.

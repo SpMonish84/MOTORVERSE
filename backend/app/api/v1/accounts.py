@@ -122,6 +122,14 @@ def logout(req: Request, res: Response, db: DB, user: User):
     return {"ok": True}
 
 
+@router.post("/account/delete")
+def delete_account(req: Request, res: Response, db: DB, user: User, data: a.Deletion):
+    a.erase(db, user.id, data)
+    for suffix in ("", "_guest", "_reset"):
+        a.cookie(req, res, suffix, "", 0)
+    return {"ok": True}
+
+
 @router.post("/account/profile")
 def profile(db: DB, user: User, data: a.Profile):
     db.execute(u.update().where(u.c.id == user.id).values(display_name=data.display_name))

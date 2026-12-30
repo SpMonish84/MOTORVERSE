@@ -1,4 +1,5 @@
 "use client";
+import { Pending } from "@/components/Pending";
 import { VehiclePhoto } from "../showroom/VehiclePhoto";
 import { ModelName } from "@/components/ModelName";
 import { useRouter } from "next/navigation";
@@ -54,7 +55,10 @@ export function useApi<T>(path: string, enabled = true) {
     queryKey: [path],
     enabled,
     queryFn: async ({ signal }) => {
-      const res = await fetch("/api/v1/" + path, { signal, cache: "no-store" });
+      const res = await fetch("/api/v1/" + path, {
+        signal: AbortSignal.any([signal, AbortSignal.timeout(10000)]),
+        cache: "no-store",
+      });
       if (!res.ok)
         throw Error((await res.json()).error?.message || "Try again.");
       return res.json();
@@ -135,6 +139,7 @@ function SelectSlot({ slug, initial, move }: Props) {
   const chosen = date || (selected ? day(selected.starts_at) : "");
   const options = slots.filter((x) => x.location_id === city);
   async function confirm(slot: Slot) {
+    if (busy) return;
     wait(true);
     say("");
     try {
@@ -157,6 +162,7 @@ function SelectSlot({ slug, initial, move }: Props) {
   }
   return (
     <>
+      <Pending active={busy} label="Confirming booking" />
       <div className="hero9 bookingPhoto">
         <VehiclePhoto view="booking" slug={slug} />
         <small>
@@ -383,6 +389,7 @@ export function Pager({
 function Details({ id }: { id: string }) {
   const { data: x, error, refetch } = useApi<RecordItem>("bookings/" + id);
   const [message, say] = useState("");
+  const [cancelling, cancelBusy] = useState(false);
   if (!x) return <p role="status">{error?.message || "Loading…"}</p>;
   const active =
     ["pending", "confirmed"].includes(x.status) &&
@@ -414,17 +421,22 @@ function Details({ id }: { id: string }) {
             <>
               <Link href={"/book/" + x.slug + "?move=" + id}>Reschedule</Link>
               <button
+                disabled={cancelling}
                 onClick={async () => {
-                  if (confirm("Cancel this reservation?"))
-                    try {
-                      await post("bookings/" + id + "/cancel");
-                      await refetch();
-                    } catch (e) {
-                      say(String(e));
-                    }
+                  if (cancelling || !confirm("Cancel this reservation?"))
+                    return;
+                  cancelBusy(true);
+                  try {
+                    await post("bookings/" + id + "/cancel");
+                    await refetch();
+                  } catch (e) {
+                    say(String(e));
+                  } finally {
+                    cancelBusy(false);
+                  }
                 }}
               >
-                Cancel booking
+                {cancelling ? "Cancelling booking..." : "Cancel booking"}
               </button>
             </>
           )}

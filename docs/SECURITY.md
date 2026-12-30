@@ -51,3 +51,11 @@ Outside development, configure a private random OTP_KEY of at least 32 character
 ## Reservations and administration · 2026-12-24
 
 Ownership comes from the session. Admin routes check the current database role. Promotion is restricted to an explicitly selected active local member through the CLI documented in README. Promotion and suspension revoke sessions. Suspension only targets members, protecting all administrators. Admin actions write identifiers, timestamps and limited changes in the same transaction. Free text and credentials are excluded from audit changes. Availability edits cannot disable resources with active reservations.
+
+## Account erasure and phone identifiers
+
+POST /api/v1/account/delete takes only current and confirmation (the literal DELETE). It uses the locked authenticated account, Origin and CSRF checks, password verification and a five-attempt throttle. An advisory transaction lock serializes administrator removals and a second active administrator must exist. The account transaction deletes bookings, garage entries, configurations and their items, builds, recovery state, sessions and account-specific authentication buckets. It deletes audit references to the user and owned bookings and removes actor, trace and change details on retained operational events. Vehicle and dealership rows stay intact.
+
+Shared IP throttles remain until expiry. Previously submitted messages, in-flight SMTP, provider records, local Mailpit copies, downloaded exports, backups and independent browser storage on other devices cannot be recalled through this transaction. No persistent outgoing mail queue exists. The initiating browser removes MOTORVERSE preferences and broadcasts deletion to other listening tabs. All server sessions are invalidated.
+
+India must be explicitly selected to submit national numbers. Registration and login normalize them through the same phone library to E.164. Other countries use the international + prefix. Existing accounts without a phone still use email. A phone number is a login identifier, not proof of ownership or a password recovery channel.

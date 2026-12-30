@@ -71,4 +71,35 @@ test("local mailbox signup, phone login and email-only recovery", async ({
   await p.getByRole("button", { name: /Log in/ }).click();
   await expect(p).toHaveURL(/\/account$/);
   expect(await inbox("Welcome to MOTORVERSE, Alex!")).toHaveLength(1);
+  await p.goto("/account/settings");
+  await p.getByRole("button", { name: "Delete account", exact: true }).click();
+  await p.locator("#deletePassword").fill(next);
+  await p.getByLabel("Type DELETE").fill("DELETE");
+  const erase = p.getByRole("button", { name: "Permanently delete account" });
+  await p.route(
+    "**/api/v1/account/delete",
+    async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 900));
+      await route.fulfill({
+        status: 503,
+        json: { error: { message: "Please try again." } },
+      });
+    },
+    { times: 1 },
+  );
+  await erase.click();
+  await expect(erase).toBeDisabled();
+  await expect(p.getByText("Updating account")).toBeVisible();
+  await expect(p.getByText("Please try again.")).toBeVisible();
+  await expect(p.getByText("Updating account")).toHaveCount(0);
+  await p.evaluate(() => sessionStorage.setItem("mv-selected", "[]"));
+  await erase.click();
+  await expect(
+    p.getByText(/Your account has been permanently deleted/),
+  ).toBeVisible();
+  expect(
+    await p.evaluate(() => sessionStorage.getItem("mv-selected")),
+  ).toBeNull();
+  await p.goto("/account");
+  await expect(p).toHaveURL(/\/login$/);
 });

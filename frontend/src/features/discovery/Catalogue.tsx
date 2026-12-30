@@ -26,6 +26,7 @@ import {
   href,
 } from "@/services/discovery";
 import { title } from "@/services/catalog";
+import { Pending } from "@/components/Pending";
 import { Card, Failure, Loading } from "./Shared";
 import { usePrefs } from "@/stores/preferences";
 
@@ -338,15 +339,17 @@ function SearchBox({
             Clear recent searches
           </button>
         )}
-        {clean && !items.length && (
-          <p role="status">
-            {term !== clean || suggestions.isFetching
-              ? "Searching…"
-              : suggestions.error
+        {clean &&
+          !items.length &&
+          (term !== clean || suggestions.isFetching ? (
+            <Pending local label="Searching" />
+          ) : (
+            <p role="status">
+              {suggestions.error
                 ? "Search unavailable"
                 : "No suggestions. Try a shorter name."}
-          </p>
-        )}
+            </p>
+          ))}
       </div>
     </form>
   );

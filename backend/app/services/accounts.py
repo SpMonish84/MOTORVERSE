@@ -12,10 +12,18 @@ import sqlalchemy as sa
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 from fastapi import HTTPException, Request, Response
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    model_validator,
+)
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
+from app.models import catalog as m
 from app.models.catalog import builds as b
 from app.models.catalog import garage as g
 from app.models.catalog import limits as l
@@ -82,7 +90,32 @@ def normalize_phone(value: str) -> str:
 Phone = Annotated[str, AfterValidator(normalize_phone)]
 
 
-class Login(Input):
+class PhoneInput(Input):
+    country: Literal["", "IN"] = ""
+
+    @model_validator(mode="before")
+    @classmethod
+    def national_phone(cls, values: object) -> object:
+        if isinstance(values, dict) and values.get("country") == "IN":
+            key = "phone" if "phone" in values else "email"
+            value = values.get(key)
+            if isinstance(value, str) and "@" not in value and not value.strip().startswith("+"):
+                if not re.fullmatch(r"[0-9() .-]{7,32}", value.strip()):
+                    raise ValueError("Invalid phone")
+                try:
+                    number = phonenumbers.parse(value, "IN")
+                except phonenumbers.NumberParseException:
+                    raise ValueError("Invalid phone") from None
+                if not phonenumbers.is_valid_number_for_region(number, "IN"):
+                    raise ValueError("Invalid phone")
+                return {
+                    **values,
+                    key: phonenumbers.format_number(number, phonenumbers.PhoneNumberFormat.E164),
+                }
+        return values
+
+
+class Login(PhoneInput):
     email: Email | Phone
     password: Password
 
@@ -91,7 +124,7 @@ class Profile(Input):
     display_name: Name
 
 
-class Register(Profile):
+class Register(Profile, PhoneInput):
     phone: Phone
     email: Email
     password: NewPassword
@@ -287,3 +320,52 @@ def save(db: Session, uid: UUID, items: Import, guest: bool):
             )
             .on_conflict_do_nothing()
         )
+
+
+class Deletion(Input):
+    current: Password
+    confirmation: Literal["DELETE"]
+
+
+def erase(db: Session, uid: UUID, data: Deletion) -> None:
+    # member() holds the account and session locks until the request commits.
+    row = db.execute(sa.select(u).where(u.c.id == uid).with_for_update()).one()
+    throttle(db, "delete:" + str(uid), 5)
+    verify(db, row.password_hash, data.current)
+    if row.role == "admin":
+        # Serialize concurrent admin deletions before counting active peers.
+        db.execute(sa.select(sa.func.pg_advisory_xact_lock(12783004)))
+        if not db.scalar(
+            sa.select(u.c.id)
+            .where(u.c.id != uid, u.c.role == "admin", u.c.disabled_at.is_(None))
+            .limit(1)
+        ):
+            raise HTTPException(409, "Another active administrator is required before deletion.")
+    bookings = m.bookings
+    audit = m.audit
+    owned = sa.select(bookings.c.id).where(bookings.c.user_id == uid)
+    db.execute(
+        audit.delete().where(
+            sa.or_(
+                audit.c.resource_id == uid,
+                sa.and_(audit.c.resource_type == "booking", audit.c.resource_id.in_(owned)),
+            )
+        )
+    )
+    # Operational changes to unrelated resources survive without actor or request identifiers.
+    db.execute(
+        audit.update()
+        .where(audit.c.actor_id == uid)
+        .values(actor_id=None, trace_id="removed", redacted_changes={})
+    )
+    for table in (bookings, g, m.metadata.tables["configurations"]):
+        db.execute(table.delete().where(table.c.user_id == uid))
+    keys = ["password:" + str(uid), "delete:" + str(uid), "email:" + row.email_normalized]
+    keys.extend(
+        stage + ":account:" + row.email_normalized for stage in ("issue", "verify", "reset")
+    )
+    if row.phone:
+        keys.append("email:" + row.phone)
+    db.execute(l.delete().where(l.c.bucket.in_([digest(k) for k in keys])))
+    # Session, studio build and configuration item foreign keys cascade.
+    db.execute(u.delete().where(u.c.id == uid))

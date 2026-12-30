@@ -2,9 +2,12 @@ from datetime import timedelta
 from itertools import count
 from uuid import uuid4
 
+import pytest
 import sqlalchemy as sa
+from fastapi.testclient import TestClient
+from sqlalchemy import event
 
-from app.main import settings
+from app.main import app, settings
 from app.models.catalog import sessions, users, vehicles
 
 
@@ -228,3 +231,141 @@ def test_new_password_rules_and_legacy_login(client, database):
         ).status_code
         == 201
     )
+
+
+@pytest.fixture
+def deletion_client(database):
+    with TestClient(
+        app, base_url="http://testserver/api/v1/", client=("deletion-test", 50100)
+    ) as http:
+        assert app.state.engine.url.database == database.url.database
+        yield http
+
+
+def test_indian_login_and_erasure(deletion_client, database):
+    client = deletion_client
+    from datetime import UTC, datetime
+
+    import phonenumbers as pn
+
+    from app.models import catalog as m
+
+    sample = pn.example_number_for_type("IN", pn.PhoneNumberType.MOBILE)
+    assert sample
+    phone = str(sample.national_number)
+    info = credentials()
+    data = dict(**info, phone=phone, country="IN", display_name="Driver", confirm=info["password"])
+    erasure = {"current": info["password"], "confirmation": "DELETE"}
+    bootstrap(client)
+    assert client.post("account/delete", json=erasure).status_code == 401
+    assert client.post("auth/register", json=dict(data, country="")).status_code == 422
+    assert client.post("auth/register", json=data).status_code == 201
+    bootstrap(client)
+    assert client.post("auth/logout", json={}).is_success
+    bootstrap(client)
+    login = dict(info, email=phone, country="IN")
+    bad = client.post("auth/login", json=dict(login, password="Wrong123!"))
+    assert bad.status_code == 401
+    assert client.post("auth/login", json=login).is_success
+    old = client.cookies[client.app.state.cookie]
+    client.cookies.clear()
+    bootstrap(client)
+    assert client.post("auth/login", json=dict(info, email="+91" + phone)).is_success
+    bootstrap(client)
+    assert client.post("account/delete", json=dict(erasure, confirmation="NO")).status_code == 422
+    assert (
+        client.post("account/delete", json=dict(erasure, user_id=str(uuid4()))).status_code == 422
+    )
+    assert (
+        client.post(
+            "account/delete", json=erasure, headers={"Origin": "https://example.invalid"}
+        ).status_code
+        == 403
+    )
+    assert client.post("account/delete", json=dict(erasure, current="Wrong123!")).status_code == 401
+    with database.begin() as db:
+        row = db.execute(sa.select(users).where(users.c.email_normalized == info["email"])).one()
+        uid = row.id
+        assert row.phone == "+91" + phone
+        vid = db.scalar(sa.select(vehicles.c.id).limit(1))
+        config = m.metadata.tables["configurations"]
+        cid = db.scalar(
+            config.insert()
+            .values(user_id=uid, vehicle_id=vid, label="Private", total_cents=1, revision=1)
+            .returning(config.c.id)
+        )
+        db.execute(m.garage.insert().values(user_id=uid, vehicle_id=vid, configuration_id=cid))
+        db.execute(m.builds.insert().values(user_id=uid, name="Private", slug="gt", code="test"))
+        start = datetime.now(UTC).replace(minute=0, second=0, microsecond=0) + timedelta(days=180)
+        slot = db.scalar(
+            m.slots.insert()
+            .values(
+                vehicle_id=vid,
+                dealership_id=db.scalar(sa.select(m.dealers.c.id).limit(1)),
+                starts_at=start,
+                ends_at=start + timedelta(hours=1),
+                enabled=True,
+            )
+            .returning(m.slots.c.id)
+        )
+        bid = db.scalar(
+            m.bookings.insert()
+            .values(
+                user_id=uid,
+                slot_id=slot,
+                starts_at=start,
+                request_key=uuid4(),
+                request_digest="test",
+            )
+            .returning(m.bookings.c.id)
+        )
+        db.execute(
+            m.audit.insert().values(
+                resource_id=bid,
+                resource_type="booking",
+                action="test",
+                trace_id="trace",
+                redacted_changes={},
+            )
+        )
+
+    def fail(conn, cursor, statement, *args):
+        if statement.startswith("DELETE FROM users"):
+            raise RuntimeError("rollback test")
+
+    event.listen(app.state.engine, "before_cursor_execute", fail)
+    try:
+        assert client.post("account/delete", json=erasure).status_code == 500
+    finally:
+        event.remove(app.state.engine, "before_cursor_execute", fail)
+    with database.begin() as db:
+        assert db.scalar(sa.select(m.bookings.c.id).where(m.bookings.c.id == bid))
+    assert client.post("account/delete", json=erasure).is_success
+    assert client.app.state.cookie not in client.cookies
+    with database.begin() as db:
+        for table in [m.bookings, m.garage, config, m.builds, sessions]:
+            assert not db.scalar(sa.select(table.c.id).where(table.c.user_id == uid))
+        assert not db.scalar(sa.select(m.audit.c.id).where(m.audit.c.resource_id == bid))
+        assert not db.scalar(sa.select(users.c.id).where(users.c.id == uid))
+        db.execute(m.slots.delete().where(m.slots.c.id == slot))
+    client.cookies.set(client.app.state.cookie, old)
+    assert client.get("account").status_code == 401
+    client.cookies.clear()
+    bootstrap(client)
+    assert client.post("auth/register", json=data).status_code == 201
+
+
+def test_last_admin(deletion_client, database):
+    client = deletion_client
+    info = register(client)
+    with database.begin() as db:
+        db.execute(
+            users.update().where(users.c.email_normalized == info["email"]).values(role="admin")
+        )
+    payload = {"current": info["password"], "confirmation": "DELETE"}
+    assert client.post("account/delete", json=payload).status_code == 409
+    assert client.get("account").is_success
+    with database.begin() as db:
+        db.execute(
+            users.update().where(users.c.email_normalized == info["email"]).values(role="member")
+        )

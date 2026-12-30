@@ -1110,3 +1110,72 @@ span.vehiclePhoto-thumb {
     margin-bottom: 16px;
   }
 }
+
+.mvPending,
+.mvDeleted {
+  position: fixed;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #fff;
+  background: rgb(6 7 9 / 68%);
+  backdrop-filter: blur(6px);
+  font:
+    600 14px/1.5 Inter,
+    sans-serif;
+}
+.mvDeleted {
+  inset: 12px 5% auto;
+  padding: 16px;
+  background: #111;
+  border-bottom: 2px solid #ff413b;
+}
+.mvDeleted button {
+  text-decoration: underline;
+}
+.mvPending {
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.18s,
+    visibility 0s 0.18s;
+}
+.mvPending[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.mvPending i {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #ffffff45;
+  border-top-color: #ff413b;
+  border-radius: 50%;
+  animation: mvTurn 0.8s linear infinite;
+}
+.mvPending.inlinePending {
+  position: relative;
+  background: none;
+  backdrop-filter: none;
+}
+.inlinePending i {
+  width: 18px;
+  height: 18px;
+}
+@keyframes mvTurn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mvPending i {
+    animation: none;
+  }
+  .mvPending {
+    transition: none;
+  }
+}

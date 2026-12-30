@@ -164,7 +164,8 @@ export function useLoadPrefs() {
         ? new BroadcastChannel("mv-session")
         : null;
     if (bus)
-      bus.onmessage = () => {
+      bus.onmessage = (event) => {
+        if (event.data === "deleted") clearPreferences();
         if (!leaving) location.reload();
       };
     const resume = (e: PageTransitionEvent) => {
@@ -194,7 +195,10 @@ export function refresh() {
   if (loading) return loading;
   loading = (async () => {
     try {
-      const res = await fetch("/api/v1/auth/csrf", { cache: "no-store" });
+      const res = await fetch("/api/v1/auth/csrf", {
+        signal: AbortSignal.timeout(12000),
+        cache: "no-store",
+      });
       if (!res.ok) throw Error();
       const response: { token: string; account: Account | null } =
         await res.json();
@@ -241,7 +245,8 @@ export async function post<T = unknown>(
   if (loading) await loading;
   const res = await fetch("/api/v1/" + path, {
     method: "POST",
-    keepalive: true,
+    keepalive: path !== "account/delete",
+    signal: AbortSignal.timeout(20000),
     headers: { "Content-Type": "application/json", "X-CSRF-Token": token },
     body: JSON.stringify(data),
     cache: "no-store",
@@ -250,7 +255,8 @@ export async function post<T = unknown>(
     if (
       (res.status === 401 || res.status === 403) &&
       usePrefs.getState().account &&
-      path !== "account/password"
+      path !== "account/password" &&
+      path !== "account/delete"
     ) {
       location.reload();
       throw Error("Sign in again.");
@@ -259,13 +265,29 @@ export async function post<T = unknown>(
   }
   return res.json();
 }
+function clearPreferences() {
+  try {
+    sessionStorage.removeItem(keys.selected);
+  } catch {}
+  try {
+    for (const key of [
+      ...Object.values(keys),
+      garageKey,
+      "mv-import-offered",
+      ...Object.keys(localStorage).filter((k) => k.startsWith("mv-session-")),
+    ])
+      localStorage.removeItem(key);
+  } catch {}
+}
 export async function mutate(path: string, data: object = {}, to?: string) {
   await post(path, data);
   if (to) {
     leaving = true;
+    const deleted = path === "account/delete";
+    if (deleted) clearPreferences();
     if (typeof BroadcastChannel !== "undefined") {
       const bus = new BroadcastChannel("mv-session");
-      bus.postMessage("changed");
+      bus.postMessage(deleted ? "deleted" : "changed");
       bus.close();
     }
     location.replace(to);

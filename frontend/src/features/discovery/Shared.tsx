@@ -1,4 +1,5 @@
 "use client";
+import { Pending } from "@/components/Pending";
 import { ModelName } from "@/components/ModelName";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -18,8 +19,8 @@ import { Save, Comparison } from "../home/Collection";
 
 export function Loading() {
   return (
-    <div className="skeleton" role="status">
-      Loading machines…
+    <div className="skeleton">
+      <Pending local label="Loading machines" />
     </div>
   );
 }

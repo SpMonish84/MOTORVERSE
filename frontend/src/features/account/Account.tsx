@@ -13,6 +13,7 @@ import {
   post,
   guestData,
 } from "@/stores/preferences";
+import { Pending } from "@/components/Pending";
 import "./account.css";
 
 function passwordRules(value: string) {
@@ -100,6 +101,7 @@ export default function Account({ view }: { view: string }) {
     [busy, wait] = useState(false),
     [query, search] = useState("");
   const [offer, setOffer] = useState<ReturnType<typeof guestData> | null>(null);
+  const [deleting, confirmDeletion] = useState(false);
   const [version, reset] = useState(0);
   const [back, setBack] = useState("");
   useEffect(() => {
@@ -137,6 +139,7 @@ export default function Account({ view }: { view: string }) {
     try {
       await mutate(path, data, to);
       if (path === "account/import") dismiss();
+      if (to) return;
       say("Changes saved.");
     } catch (e) {
       say(e instanceof Error ? e.message : "Try again.");
@@ -152,6 +155,10 @@ export default function Account({ view }: { view: string }) {
       if (join && values.password !== values.confirm) {
         say("Passwords must match.");
         return;
+      }
+      if (path === "account/delete") {
+        values.current = values.deletePassword;
+        delete values.deletePassword;
       }
       void send(path, values, to);
       if (path === "account/password") reset((x) => x + 1);
@@ -169,7 +176,7 @@ export default function Account({ view }: { view: string }) {
       />
     </label>
   );
-  const result = <p role="status">{issue || message}</p>;
+  const result = <p role="status">{issue || (deleting ? "" : message)}</p>;
   const bar = (
     <div className="bar9">
       <BrandHome>
@@ -189,6 +196,16 @@ export default function Account({ view }: { view: string }) {
   if (auth)
     return (
       <main className="mv9 access9">
+        <Pending
+          active={busy || !checked}
+          label={
+            !checked
+              ? "Checking session"
+              : join
+                ? "Creating account"
+                : "Signing in"
+          }
+        />
         <div className="photo9">
           <p>
             01 / MOTORVERSE
@@ -209,9 +226,7 @@ export default function Account({ view }: { view: string }) {
               </h1>
               {join && name}
               <label>
-                {join
-                  ? "Email address"
-                  : "Email or phone (include country code)"}
+                {join ? "Email address" : "Email or phone"}
                 <input
                   name="email"
                   required
@@ -222,7 +237,7 @@ export default function Account({ view }: { view: string }) {
               </label>
               {join && (
                 <label>
-                  Mobile phone with country code
+                  Mobile phone
                   <input
                     name="phone"
                     required
@@ -230,10 +245,16 @@ export default function Account({ view }: { view: string }) {
                     autoComplete="tel"
                     defaultValue="+91"
                     maxLength={32}
-                    pattern="[+][0-9 .\(\)\-]{7,31}"
                   />
                 </label>
               )}
+              <label>
+                Phone country
+                <select name="country" defaultValue="">
+                  <option value="">International (+country code)</option>
+                  <option value="IN">India (+91 or national number)</option>
+                </select>
+              </label>
               <Secret label="Password" name="password" fresh={join} />
               {join ? (
                 <Secret label="Confirm password" name="confirm" />
@@ -272,6 +293,7 @@ export default function Account({ view }: { view: string }) {
   );
   return (
     <main key={view} className="mv9 profile9">
+      <Pending active={busy} label="Updating account" />
       {bar}
       <nav aria-label="Account">
         {pages.map((x) => (
@@ -515,6 +537,55 @@ export default function Account({ view }: { view: string }) {
                 Log out all devices
               </button>
             </section>
+            <section className="danger9" aria-labelledby="danger9">
+              <h2 id="danger9">Danger Zone</h2>
+              <p>
+                Deleting your account is permanent. Your profile, garage, saved
+                builds and bookings will be erased. All devices will be signed
+                out. This cannot be undone.
+              </p>
+              {deleting ? (
+                <form onSubmit={submit("account/delete", "/#account-deleted")}>
+                  <Secret
+                    name="deletePassword"
+                    label="Current password for deletion"
+                  />
+                  <label>
+                    Type DELETE to confirm
+                    <input
+                      required
+                      name="confirmation"
+                      autoComplete="off"
+                      pattern="DELETE"
+                    />
+                  </label>
+                  <button className="go9" disabled={busy}>
+                    Permanently delete account
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => {
+                      confirmDeletion(false);
+                      say("");
+                    }}
+                  >
+                    Cancel
+                  </button>
+                  <p role="alert">{message}</p>
+                </form>
+              ) : (
+                <button
+                  disabled={busy}
+                  onClick={() => {
+                    say("");
+                    confirmDeletion(true);
+                  }}
+                >
+                  Delete account
+                </button>
+              )}
+            </section>
           </>
         )}
       </div>
@@ -566,6 +637,7 @@ function Recovery({ ready }: { ready: boolean }) {
         void run(stage, Object.fromEntries(new FormData(e.currentTarget)));
       }}
     >
+      <Pending active={busy} label="Processing recovery request" />
       <small>Driver access / Email recovery</small>
       <h1>
         {stage === "request"

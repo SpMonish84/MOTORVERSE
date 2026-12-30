@@ -1,4 +1,5 @@
 "use client";
+import { Pending } from "@/components/Pending";
 import { ModelName } from "@/components/ModelName";
 import { VehiclePhoto } from "./VehiclePhoto";
 import Link from "next/link";
@@ -165,7 +166,11 @@ export default function Studio({ initial }: { initial?: Entry[] }) {
             : "Choose two to four machines to begin."}
         </h3>
       )}
-      {result.isFetching && <p>Matching technical sheets…</p>}
+      <Pending
+        local
+        active={result.isFetching}
+        label="Matching technical sheets"
+      />
       {result.isError && (
         <button onClick={() => result.refetch()}>
           Machine unavailable or connection failed. Retry
