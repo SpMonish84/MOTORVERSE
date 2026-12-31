@@ -172,7 +172,10 @@ function SelectSlot({ slug, initial, move }: Props) {
           <ModelName text={vehicle.name} />
           <span>.</span>
         </h1>
-        <p>Fictional locations · India Standard Time</p>
+        <p>
+          Demo only. No real appointment will be made. Fictional locations ·
+          India Standard Time
+        </p>
       </div>
       {!slots.length ? (
         <p>No appointments available.</p>
@@ -399,7 +402,7 @@ function Details({ id }: { id: string }) {
       <Link href="/account/bookings">← My bookings</Link>
       <article className="card9">
         <VehiclePhoto view="garage" slug={x.slug} />
-        <small>Simulated reservation · {x.status}</small>
+        <small>Simulated reservation (demo only) · {x.status}</small>
         <h1>
           <ModelName text={x.name} />
           <span>.</span>

@@ -94,3 +94,7 @@ Private pilots require local files and matching versions to reopen. BMW generati
 ## Phase 12K
 
 The standalone Carrera 4S has no verified year or dedicated fallback photograph. Headlight changes affect only the lens tint. The GT3 RS remains subject to its separate authorization blocker.
+
+## Phase 13A | 2026-12-31
+
+Release on hold pending hosted environment, stable OTP_KEY, approved production data, provider restore drill, HTTPS and trusted proxy validation, external mailbox confirmation, accessibility and performance sign-off. All 105 vehicles have evidence gaps. Private media remains excluded. See [release checklist](DEPLOYMENT_READINESS.md).

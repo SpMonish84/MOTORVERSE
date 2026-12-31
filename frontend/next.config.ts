@@ -3,6 +3,21 @@ import type { NextConfig } from "next";
 const api =
   process.env.MOTORVERSE_API_ORIGIN ||
   (process.env.NODE_ENV === "development" ? "http://127.0.0.1:8000" : "");
+if (process.env.MOTORVERSE_PUBLIC_BUILD === "1") {
+  if (existsSync("public/vehicle-preview"))
+    throw new Error(
+      "Public releases require a clean checkout without vehicle-preview.",
+    );
+  const site = new URL(process.env.MOTORVERSE_SITE_ORIGIN || "");
+  if (
+    site.protocol !== "https:" ||
+    site.origin !== process.env.MOTORVERSE_SITE_ORIGIN ||
+    !api
+  )
+    throw new Error(
+      "Set an HTTPS site origin and internal API origin for public releases.",
+    );
+}
 const preview = "public/vehicle-preview/manifest.json";
 const config: NextConfig = {
   env: {

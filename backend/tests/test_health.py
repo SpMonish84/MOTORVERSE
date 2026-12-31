@@ -23,6 +23,16 @@ def test_real_database():
         assert response.status_code == 200 and response.json() == {"status": "ok"}
 
 
+def test_release_readiness(monkeypatch):
+    monkeypatch.setitem(app.state._state, "secure", True)
+    with TestClient(app) as client, patch.object(app.state.engine, "connect") as connect:
+        revisions = connect.return_value.__enter__.return_value.scalars.return_value
+        revisions.all.return_value = ["mv0006"]
+        assert client.get("/api/v1/health/ready").status_code == 503
+        revisions.all.return_value = ["mv0007"]
+        assert client.get("/api/v1/health/ready").status_code == 200
+
+
 def test_database_failure():
     with TestClient(app) as client, patch("app.api.v1.health.ping", side_effect=SQLAlchemyError):
         assert client.get("/api/v1/health/ready").status_code == 503

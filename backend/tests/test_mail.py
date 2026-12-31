@@ -13,6 +13,7 @@ def external(**options) -> Settings:
     values = settings.model_dump()
     values.update(
         environment="production",
+        frontend_origin="https://motorverse.example.org",
         smtp_host="smtp.example.org",
         smtp_port=587,
         smtp_user="test-user",
@@ -28,6 +29,9 @@ def external(**options) -> Settings:
 @pytest.mark.parametrize(
     "options",
     [
+        {"frontend_origin": "http://motorverse.example.org"},
+        {"frontend_origin": "https://motorverse.example.org/path"},
+        {"frontend_origin": "https://user@motorverse.example.org"},
         {"smtp_host": "127.0.0.1"},
         {"smtp_starttls": False},
         {"smtp_password": ""},

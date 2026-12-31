@@ -140,3 +140,7 @@ Added private Revuelto, Chiron, older-generation S1000RR and MOTORVERSE Sport Mo
 ## Phase 12K — Porsche 911 Carrera 4S
 
 Added a local-only Carrera 4S with seven editable material groups, projected artwork, creator credit and CC BY-SA 4.0 attribution. Existing Garage storage and the GT3 RS catalogue entry are unchanged.
+
+## Phase 13A | 2026-12-31
+
+Hardened HTTPS origin validation, migration readiness, SQL and API log redaction, and public media isolation. Clarified simulated appointments. Added public inventory, field gap summary and recovery checklist.

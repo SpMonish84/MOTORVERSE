@@ -102,7 +102,7 @@ async def bounded(
 async def trace(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
     start = perf_counter()
     request.state.request_id = trace_id = uuid4().hex
-    event = {"request_id": trace_id, "method": request.method, "path": request.url.path}
+    event = {"request_id": trace_id, "method": request.method}
     try:
         response = await bounded(request, call_next)
     except Exception as exc:  # noqa: BLE001 - redact errors at the HTTP boundary
@@ -119,6 +119,7 @@ async def trace(request: Request, call_next: Callable[[Request], Awaitable[Respo
         )
     response.headers["X-Request-ID"] = trace_id
     response.headers["Cache-Control"] = "no-store"
+    event["path"] = getattr(request.scope.get("route"), "path", "unmatched")
     logger.info(
         json.dumps(
             {

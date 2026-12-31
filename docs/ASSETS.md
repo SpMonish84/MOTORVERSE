@@ -108,3 +108,7 @@ Yamaha banners reuse 14 slug-based vehicle previews from the private manifest. E
 ## Phase 12G | 2026-12-31
 
 See the [Studio model and photography manifest](STUDIO_ASSETS.md) for the initial six families, variant slugs, performance targets and rights requirements. No media was added.
+
+## Phase 13A | 2026-12-31
+
+[Production inventory](PRODUCTION_MEDIA.csv) supersedes preliminary availability counts. Check content hashes before packaging and retain source credits. Private file names identify excluded artifacts only. See [release checklist](DEPLOYMENT_READINESS.md).

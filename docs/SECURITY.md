@@ -59,3 +59,7 @@ POST /api/v1/account/delete takes only current and confirmation (the literal DEL
 Shared IP throttles remain until expiry. Previously submitted messages, in-flight SMTP, provider records, local Mailpit copies, downloaded exports, backups and independent browser storage on other devices cannot be recalled through this transaction. No persistent outgoing mail queue exists. The initiating browser removes MOTORVERSE preferences and broadcasts deletion to other listening tabs. All server sessions are invalidated.
 
 India must be explicitly selected to submit national numbers. Registration and login normalize them through the same phone library to E.164. Other countries use the international + prefix. Existing accounts without a phone still use email. A phone number is a login identifier, not proof of ownership or a password recovery channel.
+
+## Phase 13A | 2026-12-31
+
+Production rejects non-HTTPS frontend origins. The readiness check requires the expected schema revision. Application logs use route templates and hide query parameters and SQL values. Disable raw access logs and configure proxy throttling as described in [the release checklist](DEPLOYMENT_READINESS.md).

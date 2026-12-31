@@ -1,6 +1,7 @@
 import secrets
 from email.utils import parseaddr
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -31,6 +32,17 @@ class Settings(BaseSettings):
     otp_key: SecretStr = SecretStr("")
 
     def model_post_init(self, context: object) -> None:
+        if self.environment != "development":
+            origin = urlsplit(self.frontend_origin)
+            if (
+                origin.scheme != "https"
+                or not origin.hostname
+                or origin.username is not None
+                or origin.port == 0
+                or self.frontend_origin != f"https://{origin.netloc}"
+                or any(c.isspace() or c == chr(92) for c in self.frontend_origin)
+            ):
+                raise ValueError("FRONTEND_ORIGIN must be a bare HTTPS origin")
         if not self.otp_key.get_secret_value() and self.environment == "development":
             self.otp_key = SecretStr(secrets.token_urlsafe(32))
         if len(self.otp_key.get_secret_value()) < 32:
