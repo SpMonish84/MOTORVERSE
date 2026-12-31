@@ -128,3 +128,7 @@ Added named custom garage builds, versioned persistence with owner checks, a lay
 ## Phase 12I | 2026-12-31
 
 Added an exact six-vehicle rollout gate, explicit photo preview labels and previous/current artwork comparison. Prepared gated factory comparison, Meshopt decoding, adaptive pixel density, lit decals and shadow updates. No manufacturer models were activated.
+
+## Phase 12I — Private Yamaha pilot
+
+Added an opt-in local R1M preview with eight editable material groups, fairing decals, orbit controls, WebGL fallback and versioned Garage persistence. No public models activated.

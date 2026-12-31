@@ -27,6 +27,7 @@ export type Draft = {
   config: Config;
 };
 export type Asset = {
+  localPilot?: boolean;
   version: string;
   src: string;
   credit: string;
@@ -44,6 +45,7 @@ export type Asset = {
     string,
     {
       mesh: string;
+      additional?: string[];
       material: string;
       choices: Record<
         string,
@@ -58,7 +60,7 @@ export type Asset = {
       >;
     }
   >;
-  artwork?: { mesh: string; uv: number };
+  artwork?: { mesh: string; uv: number; atlas?: [number, number, number] };
 };
 export function factory(asset?: Asset): Config {
   return {

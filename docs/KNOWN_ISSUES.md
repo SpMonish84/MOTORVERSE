@@ -82,3 +82,7 @@ No approved modular GLBs or replacement parts are available. Livery editing work
 ## Phase 12I | 2026-12-31
 
 All six base GLBs and compatible components remain unavailable. Blender and its Python module were unavailable locally. Renderer changes are compiled but unverified on real geometry. Flat artwork comparison works independently. Only the 2025 Japan R1M is eligible in this phase. Registry approval is a reviewer declaration and requires external evidence.
+
+## Local Yamaha preview
+
+The main fairing UV islands can fragment decals. No replacement parts or verified model year. Keep the GLB and renders private pending rights and variant review.

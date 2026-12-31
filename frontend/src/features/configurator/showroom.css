@@ -266,3 +266,14 @@
   width: auto;
   padding-inline: 16px;
 }
+
+.mvRoom .pilotNote {
+  color: #d5dfed;
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.roomStage:has(canvas) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}

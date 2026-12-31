@@ -8,12 +8,13 @@ from typing import Literal
 from uuid import UUID
 
 import sqlalchemy as sa
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.api.v1.accounts import DB, User
 from app.models.catalog import users, vehicles
 from app.models.catalog import workshop as w
+from app.services import yamaha_pilot as pilot
 
 router = APIRouter(prefix="/api/v1/workshop")
 assets = json.loads((Path(__file__).parents[2] / "workshop.json").read_text(encoding="utf8"))
@@ -105,12 +106,31 @@ def cleared(slug: str, entry: dict) -> bool:
     )
 
 
-@router.get("/assets")
 def registry() -> dict:
     ready = {key: v for key, v in assets.items() if cleared(key, v)}
     if not PILOTS.issubset(ready):
         return {key: v for key, v in ready.items() if key in PILOTS}
     return ready
+
+
+@router.get("/assets")
+def visible_assets(request: Request) -> dict:
+    result = registry()
+    if pilot.SLUG not in result and pilot.local_model(request):
+        result[pilot.SLUG] = pilot.ASSET
+    return result
+
+
+@router.get("/local/yamaha.glb")
+def local_yamaha(request: Request):
+    data = pilot.local_model(request)
+    if not data:
+        raise HTTPException(404, "Asset unavailable")
+    return Response(
+        data,
+        media_type="model/gltf-binary",
+        headers={"Cross-Origin-Resource-Policy": "same-origin"},
+    )
 
 
 @router.get("")
@@ -140,7 +160,7 @@ def read(bid: UUID, db: DB, user: User):
     return dict(row)
 
 
-def validate(db: DB, data: Draft):
+def validate(db: DB, data: Draft, request: Request):
     slug = db.scalar(
         sa.select(vehicles.c.slug).where(
             vehicles.c.id == data.vehicle_id, vehicles.c.published, vehicles.c.archived_at.is_(None)
@@ -149,6 +169,13 @@ def validate(db: DB, data: Draft):
     if not slug:
         raise HTTPException(404, "Vehicle unavailable")
     spec = registry().get(slug, {})
+    if (
+        slug == pilot.SLUG
+        and not spec
+        and data.config.asset_version == pilot.VERSION
+        and pilot.local_model(request)
+    ):
+        spec = pilot.ASSET
     if data.config.asset_version != spec.get("version", "photo-v1"):
         raise HTTPException(409, "Asset version changed")
     for group, choices in (
@@ -161,8 +188,8 @@ def validate(db: DB, data: Draft):
 
 
 @router.post("")
-def create(data: Draft, db: DB, user: User):
-    validate(db, data)
+def create(data: Draft, db: DB, user: User, request: Request):
+    validate(db, data, request)
     db.execute(sa.select(users.c.id).where(users.c.id == user.id).with_for_update())
     if (
         db.scalar(sa.select(sa.func.count()).select_from(w).where(w.c.user_id == user.id)) or 0
@@ -186,11 +213,11 @@ def create(data: Draft, db: DB, user: User):
 
 
 @router.post("/{bid}")
-def update(bid: UUID, data: Draft, db: DB, user: User):
+def update(bid: UUID, data: Draft, db: DB, user: User, request: Request):
     existing = read(bid, db, user)
     if existing["vehicle_id"] != data.vehicle_id:
         raise HTTPException(409, "Vehicle changed")
-    validate(db, data)
+    validate(db, data, request)
     row = (
         db.execute(
             w.update()

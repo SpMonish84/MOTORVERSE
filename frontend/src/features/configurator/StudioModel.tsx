@@ -1,5 +1,12 @@
 "use client";
-import { Component, Suspense, useEffect, useMemo, type ReactNode } from "react";
+import {
+  Component,
+  Suspense,
+  useEffect,
+  useState,
+  useMemo,
+  type ReactNode,
+} from "react";
 import { useRef } from "react";
 import { draw, type Asset, type Config } from "./buildConfig";
 import {
@@ -16,7 +23,6 @@ import {
   Bounds,
   Center,
   ContactShadows,
-  Environment,
   OrbitControls,
   useGLTF,
 } from "@react-three/drei";
@@ -31,7 +37,8 @@ class ModelBoundary extends Component<{
   static getDerivedStateFromError() {
     return { failed: true };
   }
-  componentDidCatch() {
+  componentDidCatch(error: Error) {
+    if (process.env.NODE_ENV === "development") console.warn(error.message);
     this.props.fail();
   }
   render() {
@@ -139,6 +146,7 @@ function Modular({ asset, config }: Props) {
   const textures = useLoader(TextureLoader, maps);
   const result = useMemo(() => {
     const root = base.scene.clone(true);
+    if (asset.localPilot) root.rotation.y = Math.PI / 2;
     const owned: { dispose: () => void }[] = [];
     function node(name: string) {
       const obj = root.getObjectByName(name);
@@ -153,32 +161,34 @@ function Modular({ asset, config }: Props) {
     });
     for (const [key, id] of Object.entries(config.materials)) {
       const slot = asset.materials[key],
-        choice = slot.choices[id],
-        obj = node(slot.mesh);
-      if (
-        !(obj instanceof Mesh) ||
-        !(obj.material instanceof MeshStandardMaterial) ||
-        obj.material.name !== slot.material
-      )
-        throw Error("Material mismatch");
-      const mat = obj.material.clone();
-      owned.push(mat);
-      mat.color.set(choice.colour);
-      mat.roughness = choice.roughness;
-      mat.metalness = choice.metalness;
-      if (choice.opacity !== undefined) {
-        mat.transparent = choice.opacity < 1;
-        mat.opacity = choice.opacity;
+        choice = slot.choices[id];
+      for (const name of [slot.mesh, ...(slot.additional ?? [])]) {
+        const obj = node(name);
+        if (
+          !(obj instanceof Mesh) ||
+          !(obj.material instanceof MeshStandardMaterial) ||
+          obj.material.name !== slot.material
+        )
+          throw Error("Material mismatch");
+        const mat = obj.material.clone();
+        owned.push(mat);
+        mat.color.set(choice.colour);
+        mat.roughness = choice.roughness;
+        mat.metalness = choice.metalness;
+        if (choice.opacity !== undefined) {
+          mat.transparent = choice.opacity < 1;
+          mat.opacity = choice.opacity;
+        }
+        if (choice.map) {
+          const map = textures[maps.indexOf(choice.map)].clone();
+          map.flipY = false;
+          map.colorSpace = SRGBColorSpace;
+          map.needsUpdate = true;
+          owned.push(map);
+          mat.map = map;
+        }
+        obj.material = mat;
       }
-      if (choice.map) {
-        const map = textures[maps.indexOf(choice.map)].clone();
-        map.flipY = false;
-        map.colorSpace = SRGBColorSpace;
-        map.needsUpdate = true;
-        owned.push(map);
-        mat.map = map;
-      }
-      obj.material = mat;
     }
     if (asset.artwork && config.decals.length) {
       const target = node(asset.artwork.mesh),
@@ -196,6 +206,11 @@ function Modular({ asset, config }: Props) {
       map.flipY = false;
       map.colorSpace = SRGBColorSpace;
       map.channel = channel;
+      if (asset.artwork.atlas) {
+        const [column, row, tiles] = asset.artwork.atlas;
+        map.repeat.set(tiles, tiles);
+        map.offset.set(-column, -row);
+      }
       const mat = new MeshStandardMaterial({
         roughness: 0.42,
         metalness: 0,
@@ -217,15 +232,26 @@ function Modular({ asset, config }: Props) {
 function Vehicle(props: Props) {
   const { fail, config } = props;
   const gl = useThree((state) => state.gl);
-  const env = useMemo(() => {
+  const get = useThree((state) => state.get);
+  useEffect(() => {
     const room = new RoomEnvironment(),
       generator = new PMREMGenerator(gl);
     const target = generator.fromScene(room);
     room.dispose();
     generator.dispose();
-    return target;
-  }, [gl]);
-  useEffect(() => () => env.dispose(), [env]);
+    const { scene, invalidate } = get();
+    scene.environment = target.texture;
+    invalidate();
+    return () => {
+      scene.environment = null;
+      target.dispose();
+    };
+  }, [gl, get]);
+  useEffect(() => {
+    const { scene, invalidate } = get();
+    scene.environmentIntensity = config.environment === "studio" ? 1.25 : 0.68;
+    invalidate();
+  }, [config.environment, get]);
   useEffect(() => {
     gl.domElement.addEventListener("webglcontextlost", fail);
     return () => gl.domElement.removeEventListener("webglcontextlost", fail);
@@ -236,11 +262,16 @@ function Vehicle(props: Props) {
         attach="background"
         args={[config.environment === "studio" ? "#c8c8c8" : "#101115"]}
       />
-      <Environment
-        map={env.texture}
-        environmentIntensity={config.environment === "studio" ? 1.25 : 0.68}
-      />
-      <Bounds fit clip observe margin={1.2} maxDuration={0}>
+      <hemisphereLight intensity={1.3} />
+      <directionalLight position={[4, 6, 5]} intensity={2.2} />
+      <directionalLight position={[-3, 3, -4]} intensity={3} />
+      <Bounds
+        fit
+        clip
+        observe
+        margin={props.asset.localPilot ? 0.84 : 1.2}
+        maxDuration={0}
+      >
         <Center top>
           <Modular {...props} />
         </Center>
@@ -257,18 +288,20 @@ function Vehicle(props: Props) {
     </>
   );
 }
-function Unsupported({ fail }: { fail: () => void }) {
-  useEffect(() => {
-    fail();
-  }, [fail]);
-  return null;
-}
 export default function StudioModel(props: Props) {
   const { fail } = props;
+  const [supported] = useState(() => {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return !!gl;
+  });
+  useEffect(() => {
+    if (!supported) fail();
+  }, [supported, fail]);
+  if (!supported) return null;
   return (
     <ModelBoundary fail={fail}>
       <Canvas
-        fallback={<Unsupported fail={fail} />}
         frameloop="demand"
         dpr={[1, 1.5]}
         performance={{ min: 0.75, debounce: 250 }}

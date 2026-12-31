@@ -90,7 +90,11 @@ function OpenRoom({ v, list }: { v: Machine; list: Machine[] }) {
       </section>
     );
   if (assets.isPending || (bid && !build.data)) return <Loading />;
-  const asset = assets.data?.[v.slug];
+  const candidate = assets.data?.[v.slug];
+  const asset =
+    candidate?.localPilot && build.data?.config.asset_version === "photo-v1"
+      ? undefined
+      : candidate;
   if (
     build.data &&
     build.data.config.asset_version !== (asset?.version ?? "photo-v1")
@@ -150,7 +154,7 @@ function Room({
   });
   const photo = available.find((p) => p.src === view.src) ?? available[0];
   const [message, say] = useState("");
-  const [show3d, enable] = useState(false);
+  const [show3d, enable] = useState(!!initial && !!asset?.localPilot);
   const [broken, disable] = useState(false);
   const [camera, preset] = useState("Front quarter");
   const config = {
@@ -218,6 +222,12 @@ function Room({
           <h1>
             <span>{brand(v.brand)}</span> {v.name}
           </h1>
+          {asset?.localPilot && (
+            <p className="pilotNote">
+              Local Yamaha R1M pilot / Exact model year unverified. No
+              replacement parts.
+            </p>
+          )}
           <Viewer
             photo={photo}
             zoom={view.zoom}
@@ -234,7 +244,17 @@ function Room({
           />
           <div className="roomCredit">
             {active ? (
-              asset.credit + " / " + asset.licence
+              asset.localPilot ? (
+                <>
+                  <a href={asset.source}>Yamaha R1M by {asset.credit}</a>{" "}
+                  <a href="https://creativecommons.org/licenses/by/4.0/">
+                    {asset.licence}
+                  </a>{" "}
+                  / Adapted static pose, geometry, finishes and UVs.
+                </>
+              ) : (
+                asset.credit + " / " + asset.licence
+              )
             ) : photo ? (
               <>
                 {v.brand === "demo"
@@ -308,7 +328,11 @@ function Room({
           </label>
           {interactive && (
             <button aria-pressed={active} onClick={() => enable(!active)}>
-              {active ? "Photography" : "View in 3D"}
+              {active
+                ? "Photography"
+                : asset.localPilot
+                  ? "View local 3D pilot"
+                  : "View in 3D"}
             </button>
           )}
           {active && (

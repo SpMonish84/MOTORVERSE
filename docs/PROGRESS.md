@@ -154,3 +154,7 @@ One local Chrome production sample measured 609 ms to decode the default photo a
 Restricted the model registry to six exact slugs with a Porsche GT3 RS and 2025 Japan R1M pilot. All 105 local photo mappings loaded. Artwork comparison, undo, redo, reset, garage reopening in two browser contexts, legacy fallback and bookings passed. Seven focused browser scenarios and 106 backend tests passed (93.48% coverage). Ruff, Pyright, Alembic drift, ESLint, TypeScript and production build passed.
 
 Local Chrome photo decode from navigation at 1440 and 390 px took 3691 and 560 ms during startup and concurrent tests, then 634 and 479 ms on a warm server. The image transfers were 17910 and 10296 bytes with zero model requests. Reduced motion was enabled and WebGL disabled. No real 3D GPU or load benchmark is available. Next step is the licensed pilot pair described in STUDIO_ASSETS.md.
+
+## Yamaha local pilot
+
+Integrated the private 14.59 MiB R1M with Studio and versioned Garage builds. Chrome on Intel UHD reached the first large indexed draw in 1.25–1.46 s from selection on localhost during development. Instrumented WebGL buffer uploads totalled 15,190,776 bytes across distinct buffers. This excludes textures, render targets and driver allocations.
