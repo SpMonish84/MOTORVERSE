@@ -16,11 +16,13 @@ import { gallery } from "./registry";
 import "./showroom.css";
 
 const brand = (id: string) =>
-  id === "mclaren"
-    ? "McLaren"
-    : id === "harley-davidson"
-      ? "Harley-Davidson"
-      : label(id);
+  id === "motorverse"
+    ? "MOTORVERSE"
+    : id === "mclaren"
+      ? "McLaren"
+      : id === "harley-davidson"
+        ? "Harley-Davidson"
+        : label(id);
 const collator = new Intl.Collator("en", {
   numeric: true,
   sensitivity: "base",
@@ -33,15 +35,54 @@ export default function Showroom() {
     queryKey: ["studio-catalogue"],
     queryFn: catalogue,
   });
+  const assets = useQuery({
+    queryKey: ["workshop-assets"],
+    queryFn: () => read<Record<string, Asset>>("assets"),
+  });
   if (isError) return <Failure retry={() => refetch()} />;
-  if (!data || !ready || !checked)
+  if (assets.isPending || !data || !ready || !checked)
     return (
       <section className="mvRoom">
         <h1>MOTORVERSE Studio</h1>
         <Loading />
       </section>
     );
-  const list = data.items;
+  const list = [...data.items];
+  for (const [slug, make, name, category] of [
+    [
+      "bmw-s1000rr-local-pilot",
+      "bmw",
+      "S1000RR older-generation prototype",
+      "prototype",
+    ],
+    [
+      "motorverse-sport-motorcycle",
+      "motorverse",
+      "Sport Motorcycle concept",
+      "concept",
+    ],
+  ]) {
+    if (assets.data?.[slug]?.localPilot)
+      list.push({
+        id: slug,
+        slug,
+        brand: make,
+        name,
+        category,
+        kind: "bike",
+        model_year: null,
+        road_legal: null,
+        variant: null,
+        fuel: null,
+        transmission: null,
+        base_cents: null,
+        demo_price: false,
+        currency: null,
+        competition_only: false,
+        verification: "unverified",
+        source_url: assets.data[slug].source,
+      });
+  }
   const slug = path.split("/")[2];
   const v = slug
     ? list.find((x) => x.slug === slug)
@@ -52,7 +93,14 @@ export default function Showroom() {
         Vehicle unavailable. <Link href="/configurator">Return to Studio</Link>
       </div>
     );
-  return <OpenRoom key={v.id + (account?.id ?? "guest")} v={v} list={list} />;
+  return (
+    <OpenRoom
+      candidate={assets.data?.[v.slug]}
+      key={v.id + (account?.id ?? "guest")}
+      v={v}
+      list={list}
+    />
+  );
 }
 
 async function read<T>(path: string): Promise<T> {
@@ -63,14 +111,18 @@ async function read<T>(path: string): Promise<T> {
   if (!r.ok) throw Error("Unavailable");
   return r.json();
 }
-function OpenRoom({ v, list }: { v: Machine; list: Machine[] }) {
+function OpenRoom({
+  v,
+  list,
+  candidate,
+}: {
+  candidate?: Asset;
+  v: Machine;
+  list: Machine[];
+}) {
   const [bid] = useState(() =>
     new URLSearchParams(location.search).get("build"),
   );
-  const assets = useQuery({
-    queryKey: ["workshop-assets"],
-    queryFn: () => read<Record<string, Asset>>("assets"),
-  });
   const build = useQuery({
     queryKey: ["workshop-build", bid],
     enabled: !!bid && /^[a-f0-9-]{36}$/.test(bid),
@@ -81,7 +133,8 @@ function OpenRoom({ v, list }: { v: Machine; list: Machine[] }) {
     bid &&
     (build.isError ||
       !/^[a-f0-9-]{36}$/.test(bid) ||
-      (build.data && build.data.vehicle_id !== v.id))
+      (build.data &&
+        (build.data.vehicle_id ?? build.data.studio_slug) !== v.id))
   )
     return (
       <section className="notice">
@@ -89,8 +142,7 @@ function OpenRoom({ v, list }: { v: Machine; list: Machine[] }) {
         <a href={"/configurator/" + v.slug}>Start new build</a>
       </section>
     );
-  if (assets.isPending || (bid && !build.data)) return <Loading />;
-  const candidate = assets.data?.[v.slug];
+  if (bid && !build.data) return <Loading />;
   const asset =
     candidate?.localPilot && build.data?.config.asset_version === "photo-v1"
       ? undefined
@@ -119,6 +171,7 @@ function Room({
   asset?: Asset;
 }) {
   const { account, saved, selected, update, low, issue } = usePrefs();
+  const standalone = v.id === v.slug;
   const inGarage = saved.includes(v.id);
   const key = "mv-studio-view:" + (account?.id ?? "guest") + ":" + v.id;
   const frames = gallery(v.slug);
@@ -154,7 +207,9 @@ function Room({
   });
   const photo = available.find((p) => p.src === view.src) ?? available[0];
   const [message, say] = useState("");
-  const [show3d, enable] = useState(!!initial && !!asset?.localPilot);
+  const [show3d, enable] = useState(
+    standalone || (!!initial && !!asset?.localPilot),
+  );
   const [broken, disable] = useState(false);
   const [camera, preset] = useState("Front quarter");
   const config = {
@@ -224,8 +279,9 @@ function Room({
           </h1>
           {asset?.localPilot && (
             <p className="pilotNote">
-              Local Yamaha R1M pilot / Exact model year unverified. No
-              replacement parts.
+              {asset.note ??
+                "Local Yamaha R1M pilot / Exact model year unverified."}{" "}
+              No replacement parts.
             </p>
           )}
           <Viewer
@@ -246,11 +302,22 @@ function Room({
             {active ? (
               asset.localPilot ? (
                 <>
-                  <a href={asset.source}>Yamaha R1M by {asset.credit}</a>{" "}
-                  <a href="https://creativecommons.org/licenses/by/4.0/">
+                  <a href={asset.source}>
+                    {v.name} by {asset.credit}
+                  </a>{" "}
+                  <a
+                    href={
+                      asset.licence === "CC0 1.0"
+                        ? "https://creativecommons.org/publicdomain/zero/1.0/"
+                        : "https://creativecommons.org/licenses/by/4.0/"
+                    }
+                  >
                     {asset.licence}
                   </a>{" "}
-                  / Adapted static pose, geometry, finishes and UVs.
+                  /{" "}
+                  {asset.note
+                    ? "Adapted geometry and material groups."
+                    : "Adapted static pose, geometry, finishes and UVs."}
                 </>
               ) : (
                 asset.credit + " / " + asset.licence
@@ -326,7 +393,7 @@ function Room({
               ))}
             </select>
           </label>
-          {interactive && (
+          {interactive && !standalone && (
             <button aria-pressed={active} onClick={() => enable(!active)}>
               {active
                 ? "Photography"
@@ -395,70 +462,81 @@ function Room({
               </label>
             )
           )}
-          <button className="roomSave" onClick={save}>
-            {inGarage ? <Check /> : <Bookmark />}
-            {inGarage
-              ? photo
-                ? "Save photo preferences"
-                : "In garage"
-              : "Save to garage"}
-          </button>
-          <button
-            onClick={() => {
-              setView({ src: "", zoom: 1 });
-              enable(false);
-              preset("Front quarter");
-              say("");
-            }}
-          >
-            <RotateCcw />
-            Reset view
-          </button>
+          {!standalone && (
+            <>
+              <button className="roomSave" onClick={save}>
+                {inGarage ? <Check /> : <Bookmark />}
+                {inGarage
+                  ? photo
+                    ? "Save photo preferences"
+                    : "In garage"
+                  : "Save to garage"}
+              </button>
+              <button
+                onClick={() => {
+                  setView({ src: "", zoom: 1 });
+                  enable(false);
+                  preset("Front quarter");
+                  say("");
+                }}
+              >
+                <RotateCcw />
+                Reset view
+              </button>
+            </>
+          )}
           <p role="status">
             {issue || message || (inGarage ? "Saved in your garage" : "")}
           </p>
-          <div className="roomLinks">
-            <Link prefetch={false} href={href(v)}>
-              Vehicle details <ArrowUpRight />
-            </Link>
-            <Link prefetch={false} href={"/compare?ids=" + ids.join(",")}>
-              Compare <ArrowUpRight />
-            </Link>
-          </div>
+          {!standalone && (
+            <div className="roomLinks">
+              <Link prefetch={false} href={href(v)}>
+                Vehicle details <ArrowUpRight />
+              </Link>
+              <Link prefetch={false} href={"/compare?ids=" + ids.join(",")}>
+                Compare <ArrowUpRight />
+              </Link>
+            </div>
+          )}
         </aside>
       </div>
-      <Workshop
-        slug={v.slug}
-        vehicle={v.id}
-        initial={initial}
-        config={config}
-        change={apply}
-        asset={active ? asset : undefined}
-        reset={() => {
-          apply(factory(asset));
-          preset("Front quarter");
-          bump((n) => n + 1);
-        }}
-        onSaved={() => refreshList((n) => n + 1)}
-      />
-      <section className="roomSpecs">
-        <h2>Specifications</h2>
-        {stats.length ? (
-          <dl>
-            {stats.map(([name, value]) => (
-              <div key={name}>
-                <dt>{name}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : (
-          <p>Specifications await verification.</p>
-        )}
-        <Link prefetch={false} href={href(v) + "#specifications"}>
-          View specifications and sources &rarr;
-        </Link>
-      </section>
+      {(!standalone || active) && (
+        <Workshop
+          standalone={standalone}
+          slug={v.slug}
+          vehicle={v.id}
+          initial={initial}
+          config={config}
+          change={apply}
+          asset={active ? asset : undefined}
+          reset={() => {
+            apply(factory(asset));
+            preset("Front quarter");
+            bump((n) => n + 1);
+          }}
+          onSaved={() => refreshList((n) => n + 1)}
+        />
+      )}
+      {!standalone && (
+        <section className="roomSpecs">
+          <h2>Specifications</h2>
+          {stats.length ? (
+            <dl>
+              {stats.map(([name, value]) => (
+                <div key={name}>
+                  <dt>{name}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <p>Specifications await verification.</p>
+          )}
+          <Link prefetch={false} href={href(v) + "#specifications"}>
+            View specifications and sources &rarr;
+          </Link>
+        </section>
+      )}
       <section className="roomGarage">
         <h2>Personal garage</h2>
         {list

@@ -19,15 +19,18 @@ def _checked(path: Path, modified: int) -> bytes | None:
     return data if hashlib.sha256(data).hexdigest() == DIGEST else None
 
 
-def local_model(request: Request) -> bytes | None:
-    if (
+def local_request(request: Request) -> bool:
+    return not (
         request.app.state.settings.environment != "development"
-        or os.getenv("MOTORVERSE_YAMAHA_PILOT") != "1"
         or os.getenv("MOTORVERSE_PUBLIC_BUILD") == "1"
         or not request.client
         or request.client.host not in {"127.0.0.1", "::1"}
         or request.url.hostname not in {"127.0.0.1", "::1", "localhost"}
-    ):
+    )
+
+
+def local_model(request: Request) -> bytes | None:
+    if os.getenv("MOTORVERSE_YAMAHA_PILOT") != "1" or not local_request(request):
         return None
     try:
         info = PATH.stat()

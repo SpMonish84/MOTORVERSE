@@ -10,6 +10,8 @@ import {
 import { useRef } from "react";
 import { draw, type Asset, type Config } from "./buildConfig";
 import {
+  Box3,
+  Float32BufferAttribute,
   CanvasTexture,
   Mesh,
   MeshStandardMaterial,
@@ -21,7 +23,9 @@ import { Canvas, useThree, useFrame, useLoader } from "@react-three/fiber";
 import {
   AdaptiveDpr,
   Bounds,
+  useBounds,
   Center,
+  useProgress,
   ContactShadows,
   OrbitControls,
   useGLTF,
@@ -55,7 +59,7 @@ type Props = {
 
 function CameraRig({ camera, reset }: { camera: string; reset: number }) {
   const vector = useRef<Vector3 | null>(null);
-  const initial = useRef(0);
+  const bounds = useBounds();
   const invalidate = useThree((s) => s.invalidate);
   useEffect(() => {
     const directions: Record<string, number[]> = {
@@ -76,11 +80,9 @@ function CameraRig({ camera, reset }: { camera: string; reset: number }) {
       !(controls.target instanceof Vector3)
     )
       return;
-    if (!initial.current)
-      initial.current = cam.position.distanceTo(controls.target);
     const goal = vector.current
       .clone()
-      .multiplyScalar(initial.current)
+      .multiplyScalar(bounds.getSize().distance)
       .add(controls.target);
     const snap =
       matchMedia("(prefers-reduced-motion: reduce)").matches ||
@@ -128,8 +130,43 @@ function CameraRig({ camera, reset }: { camera: string; reset: number }) {
   );
 }
 
+// Project the flat livery onto the broad sides of the painted shell. Source
+// texture coordinates stay intact, even for baked or overlapping UV islands.
+function sideProjection(targets: Mesh[]) {
+  const box = new Box3();
+  for (const mesh of targets) box.expandByObject(mesh, true);
+  const size = box.getSize(new Vector3());
+  const point = new Vector3();
+  return targets.map((mesh) => {
+    const geometry = mesh.geometry.clone();
+    const position = geometry.getAttribute("position");
+    const uv = new Float32Array(position.count * 2);
+    for (let i = 0; i < position.count; i++) {
+      point.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld);
+      uv[2 * i] = (point.x - box.min.x) / size.x;
+      uv[2 * i + 1] = (box.max.y - point.y) / size.y;
+    }
+    geometry.setAttribute("uv", new Float32BufferAttribute(uv, 2));
+    return geometry;
+  });
+}
+
 function Modular({ asset, config }: Props) {
   const base = useGLTF(asset.src, false, true);
+  const project = !!asset.artwork?.project && config.decals.length > 0;
+  const projected = useMemo(() => {
+    if (!project) return null;
+    const root = base.scene.clone(true);
+    if (!asset.forwardX) root.rotation.y = Math.PI / 2;
+    root.updateMatrixWorld(true);
+    const targets: Mesh[] = [];
+    root.traverse((obj) => {
+      if (obj instanceof Mesh && obj.material.name === asset.artwork?.mesh)
+        targets.push(obj);
+    });
+    return sideProjection(targets);
+  }, [base, asset, project]);
+  useEffect(() => () => projected?.forEach((g) => g.dispose()), [projected]);
   const parts = Object.entries(config.components).map(([slot, id]) => ({
     slot: asset.components[slot],
     choice: asset.components[slot].choices[id],
@@ -146,7 +183,17 @@ function Modular({ asset, config }: Props) {
   const textures = useLoader(TextureLoader, maps);
   const result = useMemo(() => {
     const root = base.scene.clone(true);
-    if (asset.localPilot) root.rotation.y = Math.PI / 2;
+    if (asset.localPilot && !asset.forwardX) root.rotation.y = Math.PI / 2;
+    root.updateMatrixWorld(true);
+    function matching(material: string) {
+      const targets: Mesh[] = [];
+      root.traverse((obj) => {
+        if (obj instanceof Mesh && obj.material.name === material)
+          targets.push(obj);
+      });
+      if (!targets.length) throw Error("Missing material group");
+      return targets;
+    }
     const owned: { dispose: () => void }[] = [];
     function node(name: string) {
       const obj = root.getObjectByName(name);
@@ -162,8 +209,10 @@ function Modular({ asset, config }: Props) {
     for (const [key, id] of Object.entries(config.materials)) {
       const slot = asset.materials[key],
         choice = slot.choices[id];
-      for (const name of [slot.mesh, ...(slot.additional ?? [])]) {
-        const obj = node(name);
+      const targets = slot.mesh
+        ? [slot.mesh, ...(slot.additional ?? [])].map(node)
+        : matching(slot.material);
+      for (const obj of targets) {
         if (
           !(obj instanceof Mesh) ||
           !(obj.material instanceof MeshStandardMaterial) ||
@@ -172,6 +221,7 @@ function Modular({ asset, config }: Props) {
           throw Error("Material mismatch");
         const mat = obj.material.clone();
         owned.push(mat);
+        if (asset.localPilot) mat.map = null;
         mat.color.set(choice.colour);
         mat.roughness = choice.roughness;
         mat.metalness = choice.metalness;
@@ -191,13 +241,13 @@ function Modular({ asset, config }: Props) {
       }
     }
     if (asset.artwork && config.decals.length) {
-      const target = node(asset.artwork.mesh),
+      const targets = asset.artwork.project
+          ? matching(asset.artwork.mesh)
+          : [node(asset.artwork.mesh)],
         channel = asset.artwork.uv;
-      if (
-        !(target instanceof Mesh) ||
-        !target.geometry.getAttribute(channel ? "uv" + channel : "uv")
-      )
-        throw Error("UV mismatch");
+      const meshes = targets.filter((obj): obj is Mesh => obj instanceof Mesh);
+      if (!meshes.length) throw Error("Artwork mesh missing");
+
       const canvas = document.createElement("canvas");
       canvas.width = 1024;
       canvas.height = 512;
@@ -220,11 +270,16 @@ function Modular({ asset, config }: Props) {
         polygonOffset: true,
         polygonOffsetFactor: -2,
       });
-      target.add(new Mesh(target.geometry, mat));
+      meshes.forEach((target, i) => {
+        const geometry = projected?.[i] ?? target.geometry;
+        if (!geometry.getAttribute(channel ? "uv" + channel : "uv"))
+          throw Error("UV mismatch");
+        target.add(new Mesh(geometry, mat));
+      });
       owned.push(map, mat);
     }
     return { root, owned };
-  }, [base, asset, config, parts, loaded, maps, textures]);
+  }, [base, asset, config, parts, loaded, maps, textures, projected]);
   useEffect(() => () => result.owned.forEach((x) => x.dispose()), [result]);
   return <primitive object={result.root} dispose={null} />;
 }
@@ -275,6 +330,7 @@ function Vehicle(props: Props) {
         <Center top>
           <Modular {...props} />
         </Center>
+        <CameraRig camera={props.camera} reset={props.reset} />
       </Bounds>
       <ContactShadows
         key={JSON.stringify(config.components)}
@@ -284,12 +340,21 @@ function Vehicle(props: Props) {
         blur={2}
         far={3}
       />
-      <CameraRig camera={props.camera} reset={props.reset} />
     </>
   );
 }
 export default function StudioModel(props: Props) {
-  const { fail } = props;
+  const { fail, asset } = props;
+  const loading = useProgress((s) => s.active);
+  const release = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    if (!asset.localPilot) return;
+    window.clearTimeout(release.current);
+    return () => {
+      // React may immediately remount in development.
+      release.current = window.setTimeout(() => useGLTF.clear(asset.src), 0);
+    };
+  }, [asset.src, asset.localPilot]);
   const [supported] = useState(() => {
     const gl = document.createElement("canvas").getContext("webgl2");
     gl?.getExtension("WEBGL_lose_context")?.loseContext();
@@ -301,6 +366,14 @@ export default function StudioModel(props: Props) {
   if (!supported) return null;
   return (
     <ModelBoundary fail={fail}>
+      {loading && (
+        <span
+          style={{ position: "absolute", top: 12, left: 12, zIndex: 1 }}
+          role="status"
+        >
+          Loading 3D...
+        </span>
+      )}
       <Canvas
         frameloop="demand"
         dpr={[1, 1.5]}

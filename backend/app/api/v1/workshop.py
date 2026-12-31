@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from app.api.v1.accounts import DB, User
 from app.models.catalog import users, vehicles
 from app.models.catalog import workshop as w
+from app.services import studio_pilots as pilots
 from app.services import yamaha_pilot as pilot
 
 router = APIRouter(prefix="/api/v1/workshop")
@@ -72,7 +73,8 @@ class Config(Strict):
 
 
 class Draft(Strict):
-    vehicle_id: UUID
+    vehicle_id: UUID | None
+    studio_slug: str | None = None
     name: str = Field(min_length=1, max_length=60, pattern=r"^[^\p{Cc}]+$")
     config: Config
     revision: int = Field(default=0, ge=0)
@@ -118,6 +120,9 @@ def visible_assets(request: Request) -> dict:
     result = registry()
     if pilot.SLUG not in result and pilot.local_model(request):
         result[pilot.SLUG] = pilot.ASSET
+    for slug in pilots.FILES:
+        if slug not in result and pilots.available(request, slug):
+            result[slug] = pilots.asset(slug)
     return result
 
 
@@ -133,6 +138,19 @@ def local_yamaha(request: Request):
     )
 
 
+@router.get("/local/{slug}.glb")
+def local_glb(slug: str, request: Request):
+    if not pilots.available(request, slug):
+        raise HTTPException(404, "Asset unavailable")
+    from fastapi.responses import FileResponse
+
+    return FileResponse(
+        pilots.path(slug),
+        media_type="model/gltf-binary",
+        headers={"Cross-Origin-Resource-Policy": "same-origin"},
+    )
+
+
 @router.get("")
 def index(db: DB, user: User):
     query = (
@@ -143,10 +161,12 @@ def index(db: DB, user: User):
             w.c.revision,
             w.c.created_at,
             w.c.updated_at,
-            vehicles.c.slug,
-            vehicles.c.name.label("model"),
+            sa.func.coalesce(vehicles.c.slug, w.c.studio_slug).label("slug"),
+            sa.func.coalesce(
+                vehicles.c.name, sa.case(pilots.STANDALONE, value=w.c.studio_slug)
+            ).label("model"),
         )
-        .join(vehicles)
+        .outerjoin(vehicles)
         .where(w.c.user_id == user.id)
     )
     return [dict(r) for r in db.execute(query.order_by(w.c.updated_at.desc())).mappings()]
@@ -161,7 +181,11 @@ def read(bid: UUID, db: DB, user: User):
 
 
 def validate(db: DB, data: Draft, request: Request):
-    slug = db.scalar(
+    if data.studio_slug is not None and (
+        data.vehicle_id is not None or data.studio_slug not in pilots.STANDALONE
+    ):
+        raise HTTPException(422, "Invalid Studio identity")
+    slug = data.studio_slug or db.scalar(
         sa.select(vehicles.c.slug).where(
             vehicles.c.id == data.vehicle_id, vehicles.c.published, vehicles.c.archived_at.is_(None)
         )
@@ -176,6 +200,10 @@ def validate(db: DB, data: Draft, request: Request):
         and pilot.local_model(request)
     ):
         spec = pilot.ASSET
+    if not spec and pilots.available(request, slug) and data.config.asset_version != "photo-v1":
+        spec = pilots.asset(slug)
+    if data.studio_slug and not spec:
+        raise HTTPException(409, "Studio pilot unavailable")
     if data.config.asset_version != spec.get("version", "photo-v1"):
         raise HTTPException(409, "Asset version changed")
     for group, choices in (
@@ -201,6 +229,7 @@ def create(data: Draft, db: DB, user: User, request: Request):
             .values(
                 user_id=user.id,
                 vehicle_id=data.vehicle_id,
+                studio_slug=data.studio_slug,
                 config=data.config.model_dump(),
                 name=data.name,
                 revision=1,
@@ -215,7 +244,7 @@ def create(data: Draft, db: DB, user: User, request: Request):
 @router.post("/{bid}")
 def update(bid: UUID, data: Draft, db: DB, user: User, request: Request):
     existing = read(bid, db, user)
-    if existing["vehicle_id"] != data.vehicle_id:
+    if existing["vehicle_id"] != data.vehicle_id or existing["studio_slug"] != data.studio_slug:
         raise HTTPException(409, "Vehicle changed")
     validate(db, data, request)
     row = (

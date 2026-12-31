@@ -132,3 +132,7 @@ Added an exact six-vehicle rollout gate, explicit photo preview labels and previ
 ## Phase 12I — Private Yamaha pilot
 
 Added an opt-in local R1M preview with eight editable material groups, fairing decals, orbit controls, WebGL fallback and versioned Garage persistence. No public models activated.
+
+## Phase 12J — Local Studio pilots
+
+Added private Revuelto, Chiron, older-generation S1000RR and MOTORVERSE Sport Motorcycle previews, texture-preserving finish changes, side-projected livery layers and standalone Garage builds (migration mv0007).

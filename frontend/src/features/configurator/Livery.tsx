@@ -33,9 +33,11 @@ async function tile(file: File) {
 }
 export default function Livery({
   layers,
+  projected,
   previous,
   change,
 }: {
+  projected?: boolean;
   layers: Layer[];
   previous?: Layer[];
   change: (next: Layer[]) => void;
@@ -76,8 +78,10 @@ export default function Livery({
     <fieldset disabled={busy} className="artPanel">
       <legend>Livery artwork</legend>
       <p>
-        Flat design sheet · 12 layers maximum. Artwork is applied only on an
-        approved UV surface.
+        Flat design sheet · 12 layers maximum.{" "}
+        {projected
+          ? "Side projection on primary paint. Graphics may mirror or stretch across panels."
+          : "Artwork requires a mapped 3D surface."}
       </p>
       <div className="artLayout">
         <div>

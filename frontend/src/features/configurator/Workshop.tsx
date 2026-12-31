@@ -46,6 +46,7 @@ export function BuildList({ refresh = 0 }: { refresh?: number }) {
 
 export function Workshop({
   vehicle,
+  standalone,
   slug,
   initial,
   config,
@@ -55,6 +56,7 @@ export function Workshop({
   onSaved,
 }: {
   vehicle: string;
+  standalone?: boolean;
   slug: string;
   initial?: Draft;
   config: Config;
@@ -101,7 +103,8 @@ export function Workshop({
         const next = await post<Draft>(
           "workshop" + (draft && !copy ? "/" + draft.id : ""),
           {
-            vehicle_id: vehicle,
+            vehicle_id: standalone ? null : vehicle,
+            studio_slug: standalone ? slug : undefined,
             name: copy ? name.trim().slice(0, 54) + " copy" : name.trim(),
             config,
             revision: copy ? 0 : (draft?.revision ?? 0),
@@ -156,6 +159,7 @@ export function Workshop({
             )),
           )}
         <Livery
+          projected={asset?.artwork?.project}
           layers={config.decals}
           previous={past.at(-1)?.decals}
           change={(decals) => edit({ ...config, decals })}

@@ -64,3 +64,24 @@ Keep the supplied package under `.cache/studio-assets/Yamaha/`. The API checks t
 The catalogue slug identifies the Garage record only. Exact 2025 alignment and redistribution rights remain unverified. The embedded attribution names shindedhirendra780 and CC BY 4.0. See the private SOURCE_AND_LICENSE.md before further use. The prepared pose, mesh simplification, UV changes and runtime finishes are adaptations. No replacement geometry is supplied. The stripe editor uses the main fairing's atlas tile and can split artwork across UV islands. The public registry and two-pilot approval requirement are unchanged.
 
 For the isolated test, use development settings with outbound mail disabled, Chrome, the local frontend in TEST_URL and the same process flag. Run `python tests/booking_browser.py` from backend with the project virtual environment. The flag selects the pilot scenario against disposable PostgreSQL.
+
+## Phase 12J private Studio pilots
+
+Run `alembic upgrade head` from the backend virtual environment. Migration mv0007 leaves existing catalogue references intact and allows exactly one catalogue ID or standalone Studio slug per custom build. A downgrade will refuse to drop the slug while standalone builds exist. Back up those builds before a downgrade.
+
+Set `$env:MOTORVERSE_STUDIO_PILOTS="1"` in the local development API shell and restart. Keep both servers on loopback. Yamaha still uses its independent flag. The API verifies size and SHA-256 against the allowlist in `backend/app/services/studio_pilots.py`. Do not expose these servers through a tunnel. No file belongs under public or in Git.
+
+Each path below is relative to `.cache/studio-assets/`. Open `/configurator/<folder>` for direct access. Choose **View local 3D pilot** on either car. The two standalone motorcycles appear in Studio only. Catalogue BMW photography is independent.
+
+| Private GLB | Source and supplied licence | Adaptation and controls |
+| --- | --- | --- |
+| lamborghini-revuelto/lamborghini-revuelto.glb | [ALIEEEN](https://sketchfab.com/3d-models/free-lamborghini-revuelto-cf52245eb68f48daa909c7ad2a8deaa3), CC BY 4.0 | Separated paint, mirrors, calipers, rims, interior accent, carbon, exhaust and windows |
+| bugatti-chiron/bugatti-chiron.glb | [ALIEEEN](https://sketchfab.com/3d-models/free-bugatti-chiron-374890e62c5a44e9a739ca638b6e0a18), CC BY 4.0 | Separated primary and secondary paint, spoiler, rims, calipers, carbon, interior accent, exhaust and windows |
+| bmw-s1000rr-local-pilot/bmw-s1000rr-local-pilot.glb | [zuckerbaer](https://sketchfab.com/3d-models/bmw-s1000rr-obj-high-poly-16412b2f34454e1c964e7f5db71fae9b), CC BY 4.0 | Simplified older-generation prototype, regenerated UVs and illustrative materials for body, mirrors, rims, calipers, seat, trim and windscreen |
+| motorverse-sport-motorcycle/motorverse-sport-motorcycle.glb | [tevy.dev](https://tevy.dev/models/sport-motorcycle), CC0 1.0 | Decoded textures, cleaned geometry, separated body, rims, mirrors and windscreen on unbranded concept |
+
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) reflect supplied metadata. Public approval still requires independent provenance and variant checks. Porsche remains inspection-only. No replacement parts are included.
+
+The viewer uses the named material groups across all matching meshes. Overrides remove the cloned base colour map only. Factory view uses the unchanged original. Side projection uses the primary paint shell's bounds and a separate overlay with generated texture coordinates. Artwork can mirror on the opposite side, stretch on curves or break at panel gaps. No physical wrap or fitment accuracy is implied.
+
+With outbound mail disabled and TEST_URL set to the local frontend, run `python tests/booking_browser.py` with the new flag to exercise all four models against disposable PostgreSQL. Unset the new flag for the existing Yamaha scenario.

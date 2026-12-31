@@ -21,13 +21,16 @@ export type Config = {
 };
 export type Draft = {
   id: string;
-  vehicle_id: string;
+  vehicle_id: string | null;
+  studio_slug?: string | null;
   revision: number;
   name: string;
   config: Config;
 };
 export type Asset = {
   localPilot?: boolean;
+  forwardX?: boolean;
+  note?: string;
   version: string;
   src: string;
   credit: string;
@@ -44,7 +47,7 @@ export type Asset = {
   materials: Record<
     string,
     {
-      mesh: string;
+      mesh?: string;
       additional?: string[];
       material: string;
       choices: Record<
@@ -60,7 +63,12 @@ export type Asset = {
       >;
     }
   >;
-  artwork?: { mesh: string; uv: number; atlas?: [number, number, number] };
+  artwork?: {
+    project?: boolean;
+    mesh: string;
+    uv: number;
+    atlas?: [number, number, number];
+  };
 };
 export function factory(asset?: Asset): Config {
   return {

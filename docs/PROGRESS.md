@@ -158,3 +158,7 @@ Local Chrome photo decode from navigation at 1440 and 390 px took 3691 and 560 m
 ## Yamaha local pilot
 
 Integrated the private 14.59 MiB R1M with Studio and versioned Garage builds. Chrome on Intel UHD reached the first large indexed draw in 1.25–1.46 s from selection on localhost during development. Instrumented WebGL buffer uploads totalled 15,190,776 bytes across distinct buffers. This excludes textures, render targets and driver allocations.
+
+## Phase 12J
+
+Added four opt-in local Studio models and independent Garage identities for the older BMW prototype and MOTORVERSE concept. Kept the 105 catalogue records, Yamaha pilot and production approval registry separate. See STUDIO_ASSETS.md for setup and limitations.

@@ -38,6 +38,8 @@ def run():
         tests = ["booking.spec.ts", "workshop.spec.ts"]
         if env.get("MOTORVERSE_YAMAHA_PILOT") == "1":
             tests = ["yamaha-pilot.spec.ts"]
+        if env.get("MOTORVERSE_STUDIO_PILOTS") == "1":
+            tests = ["studio-pilots.spec.ts"]
         if env.get("MV_MAILPIT") == "1":
             env.update(
                 SMTP_HOST="127.0.0.1",

@@ -380,7 +380,9 @@ builds = table(
 workshop = table(
     "workshop_builds",
     ref("user_id", "users", False, "CASCADE"),
-    ref("vehicle_id", "vehicles"),
+    ref("vehicle_id", "vehicles", True),
+    field("studio_slug", optional=True),
+    C("(vehicle_id IS NULL) <> (studio_slug IS NULL)"),
     field("name"),
     field("revision", sa.Integer),
     field("config", JSONB),

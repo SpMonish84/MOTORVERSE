@@ -86,3 +86,7 @@ All six base GLBs and compatible components remain unavailable. Blender and its 
 ## Local Yamaha preview
 
 The main fairing UV islands can fragment decals. No replacement parts or verified model year. Keep the GLB and renders private pending rights and variant review.
+
+## Phase 12J
+
+Private pilots require local files and matching versions to reopen. BMW generation and material assignments are illustrative. Neither standalone motorcycle has a catalogue photograph. Side-projected graphics can mirror or stretch over curved panels. Porsche authorization remains outstanding.
