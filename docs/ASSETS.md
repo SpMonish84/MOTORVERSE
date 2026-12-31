@@ -112,3 +112,7 @@ See the [Studio model and photography manifest](STUDIO_ASSETS.md) for the initia
 ## Phase 13A | 2026-12-31
 
 [Production inventory](PRODUCTION_MEDIA.csv) supersedes preliminary availability counts. Check content hashes before packaging and retain source credits. Private file names identify excluded artifacts only. See [release checklist](DEPLOYMENT_READINESS.md).
+
+## Phase 13A - Production preparation (2026-12-31)
+
+Use [PRODUCTION_MEDIA.csv](PRODUCTION_MEDIA.csv) for release packaging. The 296 rows include source originals and delivery copies separately. The 44 approved images depend on the recorded credits and terms. All 252 other files are held. Run `python scripts/check_media.py --inventory` privately or `python scripts/check_media.py` in a clean checkout. Review the rights and adjust the explicit allowlist before changing eligibility. Never upload the private preview directory.

@@ -1,0 +1,23 @@
+[Unit]
+Description=MOTORVERSE web
+After=network-online.target motorverse-api.service
+Wants=network-online.target
+
+[Service]
+User=motorverse-web
+Group=motorverse
+WorkingDirectory=/srv/motorverse/current/frontend
+EnvironmentFile=/etc/motorverse/web.env
+ExecStartPre=/srv/motorverse/current/backend/.venv/bin/python ../scripts/check_media.py
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/motorverse/current/frontend/.next/cache
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

@@ -106,3 +106,7 @@ Local pilots only. Full widebody kits need verified arch clearances. Exhaust swa
 ## Phase 12M - Account refinement and quality audit (2026-12-31)
 
 Release remains on hold. See DEPLOYMENT_READINESS.md for the hosted checks, PRODUCTION_MEDIA.csv for rights and SPEC_GAPS.md for coverage. Demo reservations do not send dealership emails. A new contact address requires the current password but has no separate inbox ownership challenge. Browser restoration was checked by reusing durable cookies in an empty context. Physical devices and a full operating-system restart remain untested. Public builds exclude all six local pilot GLBs.
+
+## Phase 13A - Production preparation (2026-12-31)
+
+Hold public traffic pending provider, DNS, certificate, secret and media approval, an authorized catalogue dataset, least-privilege database grants and a production restore drill. Validate staging hardware, outbound SMTP 587, actual systemd and reverse proxy operation, cookie restoration and provider quotas. All six private GLBs, both videos and supplied references remain excluded. Specification gaps are unchanged.

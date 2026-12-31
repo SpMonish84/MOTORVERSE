@@ -1,0 +1,23 @@
+[Unit]
+Description=MOTORVERSE api
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=motorverse
+Group=motorverse
+WorkingDirectory=/srv/motorverse/current/backend
+EnvironmentFile=/etc/motorverse/api.env
+ExecStartPre=/srv/motorverse/current/backend/.venv/bin/python ../scripts/check_api.py
+ExecStart=/srv/motorverse/current/backend/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --proxy-headers --forwarded-allow-ips 127.0.0.1 --no-access-log
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+Environment=PYTHONDONTWRITEBYTECODE=1
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

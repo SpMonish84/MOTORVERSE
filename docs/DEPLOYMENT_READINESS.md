@@ -2,6 +2,10 @@
 
 **Hold for staging approval.** No deployment or live migration was performed. The example domain below is deliberately reserved. Replace it with the approved hostname. Commands use PowerShell 7, Python 3.14, Node 24 and PostgreSQL 17 tools. Run each block from the repository root in a fresh shell with the appropriate secret store attached. Stop on any nonzero exit. Do not run the deployment steps until authorized.
 
+## Production preparation update
+
+See the [single-host deployment runbook](../infrastructure/production/README.md) for staged Linux commands, capacity assumptions, provider checks and service templates. The older evidence below describes previous milestones. The local 8000 and 8001 API processes now serve mv0008 with healthy readiness and guest profile 401. The 3105 frontend proxy reaches all six local pilots. Local validation does not constitute hosted approval.
+
 ## Evidence and limits
 
 - Phase 12K confirmed six working local pilots. No changes to assets, records, login flow or Garage layouts. Production-mode TestClient on loopback returned an empty model registry and 404 for sample private GLBs even with both opt-ins enabled. Checked secure guest cookie flags and readiness with a temporary test key. The actual production host and proxy remain untested.
@@ -36,6 +40,7 @@ $PSNativeCommandUseErrorActionPreference = $true
 $env:MOTORVERSE_SITE_ORIGIN = 'https://motorverse.example.org'
 $env:MOTORVERSE_API_ORIGIN = 'http://127.0.0.1:8000'
 $env:MOTORVERSE_PUBLIC_BUILD = '1'
+python scripts/check_media.py
 if (Test-Path frontend/public/vehicle-preview) { throw 'Private preview folder' }
 $allow = @{}
 foreach ($row in (Import-Csv docs/PRODUCTION_MEDIA.csv)) {
@@ -56,7 +61,7 @@ npm.cmd run typecheck
 npm.cmd run build
 ```
 
-[Production media manifest](PRODUCTION_MEDIA.csv) covers 167 files. The 44 tracked images are eligible under existing project records with applicable notices retained. See [rights register](ASSETS.md) and [archive credits](YAMAHA_ASSETS.csv). This is an inventory review, not independent legal clearance. Exclude all 105 supplied references, ten home images including posters, two films and six local GLBs. Preserve all originals privately. The six GLBs have supplied licences but no production approval. Carry attribution, adaptation notices and share-alike terms where applicable. The unrelated GT3 RS inspection map remains blocked.
+[Production media manifest](PRODUCTION_MEDIA.csv) covers 296 files. The 44 tracked images are eligible under existing project records with applicable notices retained. See [rights register](ASSETS.md) and [archive credits](YAMAHA_ASSETS.csv). This is an inventory review, not independent legal clearance. Exclude all 115 source files, 12 Studio previews and two unmapped derivatives in addition to all 105 supplied references, ten home images including posters, two films and six local GLBs. Preserve all originals privately. The six GLBs have supplied licences but no production approval. Carry attribution, adaptation notices and share-alike terms where applicable. The unrelated GT3 RS inspection map remains blocked.
 
 Public catalogue mappings cover 18 entries with 19 files including the labelled GT3 RS render. Studio excludes artist renders, leaving 17 with photography and 88 without. Unavailable labels, a neutral hero, credited discovery and engineering alternatives and disabled private models are intentional. Standalone pilot builds require their local files to reopen. Do not erase saved builds. Review [specification gaps](SPEC_GAPS.md) and [all 105 source records](CATALOGUE_AUDIT.csv) before signing off.
 

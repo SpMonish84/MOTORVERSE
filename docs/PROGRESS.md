@@ -182,3 +182,9 @@ Migrated local development to mv0008. Alembic check reported no drift and IDs we
 The old client forced a whole-page reload after a fixed interval. It now checks activity and revalidates with the server. Guest bootstrap binds the CSRF challenge to any stale cookie and never clears a newer authenticated cookie. The server still enforces the 30-minute idle and 12-hour absolute deadlines. These were verified failure paths in the implementation. A specific historical user logout could not be traced to one event. Production remains on hold.
 
 Both private pilot scenarios passed across all six models, including custom builds and Garage reopening. The first Carrera run exceeded a fixed delay during software rendering. The test now waits for the GLB transfer and loading UI before camera interaction.
+
+## Phase 13A - Production preparation (2026-12-31)
+
+Restarted both local loopback APIs. Confirmed guest profile HTTP 401 on 8000, 8001 and through 3105, the six local pilots on 8001 and 3105, 105 unique slugs and Alembic mv0008 with no drift. Nine focused health, session, transport and Studio tests passed with one existing deprecation warning. No live email sent. The clean production Chrome sample confirmed partial evidence on two vehicles and a simulated test ride. See the [runbook](../infrastructure/production/README.md).
+
+All 296 manifest hashes matched. A clean public tree passed. Unlisted and altered files failed. Offline API validation accepted synthetic settings and rejected seven unsafe variants. Nginx 1.30.9 passed nginx -t offline with a disposable certificate. No systemd start, provider provisioning, production TLS/database, new restore drill or deployment was attempted.

@@ -16,9 +16,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"
+      - run: python scripts/check_media.py
       - run: echo "POSTGRES_PASSWORD=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - run: docker compose up -d --wait
       - working-directory: frontend
+        env:
+          MOTORVERSE_PUBLIC_BUILD: "1"
+          MOTORVERSE_SITE_ORIGIN: https://motorverse.example.org
+          MOTORVERSE_API_ORIGIN: http://127.0.0.1:8000
         run: |
           npm ci
           npm run lint

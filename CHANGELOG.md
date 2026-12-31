@@ -152,3 +152,7 @@ Unified the local 3D viewer with Custom Build and Livery Artwork tabs. Added ind
 ## Phase 12M - Account refinement and quality audit (2026-12-31)
 
 Consolidated builds in Garage and added a private editable profile. Fixed session bootstrap races, activity handling, Indian booking date boundaries, numeric specification serialization and build-time caching of Yamaha archive outages. The public media approval gates remain unchanged.
+
+## Phase 13A - Production preparation (2026-12-31)
+
+Added public-build CI checks, an expanded hash and rights inventory, environment templates, offline validation, a loopback systemd and Nginx deployment plan, resource estimates and migration, backup and rollback instructions. No public deployment or credential changes.
