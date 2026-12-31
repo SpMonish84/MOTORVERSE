@@ -1,6 +1,10 @@
 from types import SimpleNamespace
+from typing import cast
 
-from fastapi import Request
+import pytest
+from fastapi import HTTPException, Request
+from pydantic import ValidationError
+from sqlalchemy.orm import Session
 
 from app.api.v1 import workshop
 from app.services import studio_pilots as pilots
@@ -40,6 +44,40 @@ def test_yamaha_is_local_only(monkeypatch, tmp_path):
     assert carrera["licence"] == "CC BY-SA 4.0"
     assert "Headlight lenses" in carrera["materials"]
     assert not carrera["components"]
+    assert "mesh" in carrera["modules"]["Rear wheel"]
+    assert "mesh" not in local[pilots.SPORT]["modules"]["Rear wheel"]
+    assert "Winglets" not in local[pilots.BMW]["modules"]
+    config = workshop.Config(
+        version=1,
+        asset_version=carrera["version"],
+        components={"Rear wheel": "mesh"},
+        materials={},
+        decals=[],
+    )
+    draft = workshop.Draft(vehicle_id=None, studio_slug=pilots.CARRERA, name="Track", config=config)
+    workshop.validate(cast(Session, None), draft, request)
+    config.components["Rear wheel"] = "three"
+    with pytest.raises(HTTPException, match="Unsupported modification"):
+        workshop.validate(cast(Session, None), draft, request)
+    config.components.clear()
+    old = {
+        "kind": "number",
+        "text": "46",
+        "x": 50,
+        "y": 50,
+        "rotation": 0,
+        "scale": 100,
+        "colour": "#fafafa",
+    }
+    layer = workshop.Layer.model_validate(old)
+    assert layer.opacity == 100 and layer.surface is None
+    config.decals = [layer]
+    workshop.validate(cast(Session, None), draft, request)
+    layer.surface = "Tank"
+    with pytest.raises(HTTPException, match="Unsupported artwork surface"):
+        workshop.validate(cast(Session, None), draft, request)
+    with pytest.raises(ValidationError):
+        workshop.Layer.model_validate({**old, "opacity": 101})
     assert not pilots.available(request, "porsche-911-gt3-rs")
     assert "Spoiler" in local[pilots.CHIRON]["materials"]
     assert "Front caliper" not in local[pilots.SPORT]["materials"]

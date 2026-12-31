@@ -1,4 +1,11 @@
+export type Placement = {
+  current: ((surface: Surface, x: number, y: number) => void) | null;
+};
+export type Surface =
+  "Right" | "Left" | "Tank" | "Tail" | "Windscreen" | "Bonnet" | "Roof";
 export type Layer = {
+  surface?: Surface | null;
+  opacity?: number;
   kind: "text" | "number" | "diamond" | "stripe" | "upload";
   text: string;
   colour: string;
@@ -29,6 +36,9 @@ export type Draft = {
 };
 export type Asset = {
   localPilot?: boolean;
+  pilot?: string;
+  modules?: Record<string, string[]>;
+  surfaces?: Surface[];
   forwardX?: boolean;
   note?: string;
   version: string;
@@ -87,6 +97,7 @@ export function draw(canvas: HTMLCanvasElement, layers: Layer[]) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   for (const l of layers) {
     ctx.save();
+    ctx.globalAlpha = (l.opacity ?? 100) / 100;
     ctx.translate((canvas.width * l.x) / 100, (canvas.height * l.y) / 100);
     ctx.rotate((l.rotation * Math.PI) / 180);
     const scale = ((l.scale / 100) * canvas.width) / 768;

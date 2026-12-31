@@ -8,11 +8,22 @@ import {
   type ReactNode,
 } from "react";
 import { useRef } from "react";
-import { draw, type Asset, type Config } from "./buildConfig";
+import { fitParts } from "./parts";
+import { patchGeometry } from "./surfaces";
+import {
+  draw,
+  type Layer,
+  type Surface,
+  type Placement,
+  type Asset,
+  type Config,
+} from "./buildConfig";
 import {
   Box3,
   Float32BufferAttribute,
   CanvasTexture,
+  LinearFilter,
+  type Object3D,
   Mesh,
   MeshStandardMaterial,
   SRGBColorSpace,
@@ -55,9 +66,37 @@ type Props = {
   camera: string;
   reset: number;
   fail: () => void;
+  place: Placement;
+  step: number;
 };
 
-function CameraRig({ camera, reset }: { camera: string; reset: number }) {
+function CameraRig({
+  camera,
+  reset,
+  step,
+}: Pick<Props, "camera" | "reset" | "step">) {
+  const prev = useRef(step);
+  const get = useThree((s) => s.get);
+  useEffect(() => {
+    const { camera: cam, controls, invalidate } = get();
+    if (
+      controls &&
+      "target" in controls &&
+      controls.target instanceof Vector3 &&
+      prev.current !== step
+    ) {
+      const offset = cam.position.clone().sub(controls.target);
+      offset.setLength(
+        Math.max(
+          1,
+          Math.min(16, offset.length() * Math.pow(0.82, step - prev.current)),
+        ),
+      );
+      cam.position.copy(controls.target).add(offset);
+      invalidate();
+    }
+    prev.current = step;
+  }, [step, get]);
   const vector = useRef<Vector3 | null>(null);
   const bounds = useBounds();
   const invalidate = useThree((s) => s.invalidate);
@@ -65,7 +104,10 @@ function CameraRig({ camera, reset }: { camera: string; reset: number }) {
     const directions: Record<string, number[]> = {
       "Front quarter": [4, 2, 6],
       Front: [1, 0.12, 0],
-      Profile: [0, 0.13, 1],
+      Profile: [0, 0.04, 1],
+      Left: [0, 0.04, -1],
+      Top: [0, 1, 0.001],
+      Windscreen: [1, 0.55, 0],
       Rear: [-1, 0.12, 0],
       "Rear quarter": [-4, 2, 6],
     };
@@ -151,9 +193,81 @@ function sideProjection(targets: Mesh[]) {
   });
 }
 
-function Modular({ asset, config }: Props) {
+function PanelArt({
+  root,
+  slug,
+  surface,
+  layers,
+  place,
+}: {
+  root: Object3D;
+  slug: string;
+  surface: Surface;
+  layers: Layer[];
+  place: Placement;
+}) {
+  const shape = useMemo(
+    () => patchGeometry(root, slug, surface),
+    [root, slug, surface],
+  );
+  useEffect(() => () => shape.dispose(), [shape]);
+  const texture = useMemo(() => {
+    const sheet = document.createElement("canvas");
+    sheet.width = 1024;
+    sheet.height = 512;
+    draw(
+      sheet,
+      layers.filter((l) => l.surface === surface),
+    );
+    const ctx = sheet.getContext("2d")!;
+    // Transparent border prevents edge texels extending beyond this panel.
+    ctx.clearRect(0, 0, 1024, 3);
+    ctx.clearRect(0, 509, 1024, 3);
+    ctx.clearRect(0, 0, 3, 512);
+    ctx.clearRect(1021, 0, 3, 512);
+    const map = new CanvasTexture(sheet);
+    map.flipY = false;
+    map.colorSpace = SRGBColorSpace;
+    map.generateMipmaps = false;
+    map.minFilter = LinearFilter;
+    return map;
+  }, [surface, layers]);
+  useEffect(() => () => texture.dispose(), [texture]);
+  return (
+    <mesh
+      geometry={shape}
+      renderOrder={5}
+      onClick={(e) => {
+        if (e.delta > 4 || !e.uv || !place.current) return;
+        const { x, y } = e.uv;
+        if (x >= 0 && x <= 1 && y >= 0 && y <= 1)
+          place.current(surface, Math.round(x * 100), Math.round(y * 100));
+      }}
+    >
+      <meshBasicMaterial
+        map={texture}
+        transparent
+        depthWrite={false}
+        polygonOffset
+        polygonOffsetFactor={-2}
+        polygonOffsetUnits={-2}
+        toneMapped={false}
+      />
+    </mesh>
+  );
+}
+const noLegacy: Layer[] = [];
+function Modular({ asset, config, place }: Props) {
   const base = useGLTF(asset.src, false, true);
-  const project = !!asset.artwork?.project && config.decals.length > 0;
+  const { decals, materials, components } = config;
+  const legacy = useMemo(
+    () =>
+      decals.some((l) => !l.surface)
+        ? decals.filter((l) => !l.surface)
+        : noLegacy,
+    [decals],
+  );
+  const project = !!asset.artwork?.project && legacy.length > 0;
   const projected = useMemo(() => {
     if (!project) return null;
     const root = base.scene.clone(true);
@@ -167,19 +281,29 @@ function Modular({ asset, config }: Props) {
     return sideProjection(targets);
   }, [base, asset, project]);
   useEffect(() => () => projected?.forEach((g) => g.dispose()), [projected]);
-  const parts = Object.entries(config.components).map(([slot, id]) => ({
-    slot: asset.components[slot],
-    choice: asset.components[slot].choices[id],
-  }));
+  const parts = useMemo(
+    () =>
+      Object.entries(components)
+        .filter(([slot]) => asset.components[slot])
+        .map(([slot, id]) => ({
+          slot: asset.components[slot],
+          choice: asset.components[slot].choices[id],
+        })),
+    [components, asset],
+  );
   const loaded = useGLTF(
     parts.map((p) => p.choice.src),
     false,
     true,
   );
-  const maps = Object.entries(config.materials).flatMap(([key, id]) => {
-    const file = asset.materials[key].choices[id].map;
-    return file ? [file] : [];
-  });
+  const maps = useMemo(
+    () =>
+      Object.entries(materials).flatMap(([key, id]) => {
+        const file = asset.materials[key].choices[id].map;
+        return file ? [file] : [];
+      }),
+    [materials, asset],
+  );
   const textures = useLoader(TextureLoader, maps);
   const result = useMemo(() => {
     const root = base.scene.clone(true);
@@ -206,7 +330,7 @@ function Modular({ asset, config }: Props) {
       });
       node(slot.mount).add(loaded[i].scene.clone(true));
     });
-    for (const [key, id] of Object.entries(config.materials)) {
+    for (const [key, id] of Object.entries(materials)) {
       const slot = asset.materials[key],
         choice = slot.choices[id];
       const targets = slot.mesh
@@ -240,7 +364,11 @@ function Modular({ asset, config }: Props) {
         obj.material = mat;
       }
     }
-    if (asset.artwork && config.decals.length) {
+    const modules =
+      asset.pilot && Object.keys(components).length
+        ? fitParts(root, asset, { materials, components }, owned)
+        : null;
+    if (asset.artwork && legacy.length) {
       const targets = asset.artwork.project
           ? matching(asset.artwork.mesh)
           : [node(asset.artwork.mesh)],
@@ -251,7 +379,7 @@ function Modular({ asset, config }: Props) {
       const canvas = document.createElement("canvas");
       canvas.width = 1024;
       canvas.height = 512;
-      draw(canvas, config.decals);
+      draw(canvas, legacy);
       const map = new CanvasTexture(canvas);
       map.flipY = false;
       map.colorSpace = SRGBColorSpace;
@@ -278,10 +406,39 @@ function Modular({ asset, config }: Props) {
       });
       owned.push(map, mat);
     }
-    return { root, owned };
-  }, [base, asset, config, parts, loaded, maps, textures, projected]);
+    return { root, owned, modules };
+  }, [
+    base,
+    asset,
+    components,
+    materials,
+    legacy,
+    parts,
+    loaded,
+    maps,
+    textures,
+    projected,
+  ]);
   useEffect(() => () => result.owned.forEach((x) => x.dispose()), [result]);
-  return <primitive object={result.root} dispose={null} />;
+  return (
+    <>
+      <primitive object={result.root} dispose={null} />
+      {result.modules && <primitive object={result.modules} dispose={null} />}
+      {asset.pilot &&
+        asset.surfaces
+          ?.filter((surface) => decals.some((l) => l.surface === surface))
+          .map((surface) => (
+            <PanelArt
+              key={surface}
+              root={result.root}
+              slug={asset.pilot!}
+              surface={surface}
+              layers={decals}
+              place={place}
+            />
+          ))}
+    </>
+  );
 }
 
 function Vehicle(props: Props) {
@@ -324,13 +481,17 @@ function Vehicle(props: Props) {
         fit
         clip
         observe
-        margin={props.asset.localPilot ? 0.84 : 1.2}
+        margin={props.asset.localPilot ? 0.7 : 1.2}
         maxDuration={0}
       >
         <Center top>
           <Modular {...props} />
         </Center>
-        <CameraRig camera={props.camera} reset={props.reset} />
+        <CameraRig
+          step={props.step}
+          camera={props.camera}
+          reset={props.reset}
+        />
       </Bounds>
       <ContactShadows
         key={JSON.stringify(config.components)}

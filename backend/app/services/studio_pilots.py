@@ -94,6 +94,30 @@ def available(request: Request, slug: str) -> bool:
         return False
 
 
+def workshop(slug: str, model: dict) -> dict:
+    bike = slug in {BMW, SPORT, yamaha.SLUG}
+    wheels = ["three", "five", "racing"] if bike else ["five", "ten", "mesh", "racing"]
+    modules = {"Front wheel": wheels, "Rear wheel": wheels}
+    surfaces = ["Right", "Left", "Windscreen"]
+    if bike:
+        surfaces.extend(["Tank", "Tail"])
+        modules["Mirrors"] = ["sport", "compact"]
+        modules["Screen"] = ["touring", "race"]
+        if slug != BMW:
+            modules["Winglets"] = ["sport", "race"]
+    else:
+        surfaces.extend(["Bonnet", "Roof"])
+        modules.update(
+            {
+                "Rear aero": ["ducktail", "sport", "gt"],
+                "Splitter": ["sport"],
+                "Side skirts": ["sport"],
+                "Diffuser": ["sport"],
+            }
+        )
+    return {**model, "pilot": slug, "surfaces": surfaces, "modules": modules}
+
+
 def asset(slug: str) -> dict:
     digest, _, author, source = FILES[slug]
     enabled = {

@@ -12,7 +12,7 @@ async function isolated(page: Page) {
   });
 }
 
-export async function registerPilot(p: Page) {
+export async function registerPilot(p: Page, phone = "+12025550171") {
   test.skip(process.env.MV_ISOLATED !== "1", "Disposable fixture required");
   if (!/^mv_test_[a-f0-9]{32}$/.test(process.env.POSTGRES_DB || ""))
     throw Error("Test database required");
@@ -22,7 +22,7 @@ export async function registerPilot(p: Page) {
   await p.goto("/register");
   await p.getByLabel("Full name").fill("Driver");
   await p.getByLabel("Email address").fill(email);
-  await p.getByLabel("Mobile phone").fill("+12025550171");
+  await p.getByLabel("Mobile phone").fill(phone);
   await p.locator("#password").fill(password);
   await p.locator("#confirm").fill(password);
   await p.getByRole("button", { name: /Create account/ }).click();

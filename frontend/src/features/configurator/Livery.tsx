@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useEffect, useState } from "react";
-import { draw, type Layer } from "./buildConfig";
+import { draw, type Layer, type Placement, type Surface } from "./buildConfig";
 
 async function tile(file: File) {
   if (file.type !== "image/png" || file.size > 1048576) throw Error();
@@ -33,11 +33,17 @@ async function tile(file: File) {
 }
 export default function Livery({
   layers,
-  projected,
+  aim,
+  place: placeRef,
+  surfaces,
+  active,
   previous,
   change,
 }: {
-  projected?: boolean;
+  aim: (next: string) => void;
+  place: Placement;
+  surfaces?: Surface[];
+  active: boolean;
   layers: Layer[];
   previous?: Layer[];
   change: (next: Layer[]) => void;
@@ -51,16 +57,45 @@ export default function Livery({
   const comparing = previous && comparison === layers;
   const current = Math.min(index, layers.length - 1),
     layer = layers[current];
+  const [pending, target] = useState<Surface>("Right");
+  const surface = layer?.surface ?? pending;
+  function face(next: Surface) {
+    target(next);
+    aim(
+      next === "Right"
+        ? "Profile"
+        : next === "Left" || next === "Windscreen"
+          ? next
+          : "Top",
+    );
+  }
   useEffect(() => {
-    if (canvas.current) draw(canvas.current, comparing ? previous : layers);
-  }, [layers, previous, comparing]);
+    const items = comparing ? previous : layers;
+    if (canvas.current)
+      draw(
+        canvas.current,
+        surfaces ? items.filter((l) => l.surface === layer?.surface) : items,
+      );
+  }, [layers, previous, comparing, surfaces, layer]);
+  useEffect(() => {
+    if (!active || !layer?.surface || busy) return;
+    placeRef.current = (side, x, y) => {
+      if (side === layer.surface)
+        change(layers.map((l, i) => (i === current ? { ...l, x, y } : l)));
+    };
+    return () => {
+      placeRef.current = null;
+    };
+  }, [active, layer, placeRef, layers, current, change, busy]);
   function add(kind: Layer["kind"], pixels?: string) {
     if (layers.length >= 12) return;
+    if (surfaces) face(surface);
     pick(layers.length);
     change([
       ...layers,
       {
         kind,
+        ...(surfaces ? { surface, opacity: 100 } : {}),
         text: kind === "number" ? "07" : kind === "text" ? "MOTORVERSE" : "",
         colour: kind === "stripe" ? "#ed3434" : "#ffffff",
         x: 50,
@@ -76,17 +111,49 @@ export default function Livery({
   }
   return (
     <fieldset disabled={busy} className="artPanel">
-      <legend>Livery artwork</legend>
-      <p>
-        Flat design sheet · 12 layers maximum.{" "}
-        {projected
-          ? "Side projection on primary paint. Graphics may mirror or stretch across panels."
-          : "Artwork requires a mapped 3D surface."}
-      </p>
+      {surfaces ? (
+        <>
+          <label>
+            Surface
+            <select
+              value={layer && !layer.surface ? "" : surface}
+              onChange={(e) => {
+                const next = e.target.value as Surface;
+                face(next);
+                if (layer) patch({ surface: next });
+              }}
+            >
+              {layer && !layer.surface && (
+                <option disabled value="">
+                  Legacy artwork
+                </option>
+              )}
+              {surfaces.map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+          </label>
+          <p>
+            {layer
+              ? "Tap the design sheet or the selected vehicle panel to place the layer."
+              : "Choose a panel and add up to 12 layers."}
+          </p>
+        </>
+      ) : (
+        <legend>Livery artwork</legend>
+      )}
       <div className="artLayout">
         <div>
           <canvas
             ref={canvas}
+            onClick={(e) => {
+              if (!layer) return;
+              const rect = e.currentTarget.getBoundingClientRect();
+              patch({
+                x: Math.round((100 * (e.clientX - rect.left)) / rect.width),
+                y: Math.round((100 * (e.clientY - rect.top)) / rect.height),
+              });
+            }}
             width={768}
             height={384}
             aria-label="Flat livery design"
@@ -151,10 +218,18 @@ export default function Livery({
           <div>
             <label>
               Layer
-              <select value={current} onChange={(e) => pick(+e.target.value)}>
+              <select
+                value={current}
+                onChange={(e) => {
+                  const i = +e.target.value;
+                  pick(i);
+                  const next = layers[i].surface;
+                  if (next) face(next);
+                }}
+              >
                 {layers.map((l, i) => (
                   <option key={i} value={i}>
-                    {i + 1} / {l.kind}
+                    {i + 1} / {l.kind} {l.surface}
                   </option>
                 ))}
               </select>
@@ -186,25 +261,57 @@ export default function Livery({
                 />
               </label>
             )}
-            {(["x", "y", "scale", "rotation"] as const).map((k) => (
+            {(["x", "y", "scale", "rotation", "opacity"] as const).map((k) => (
               <label key={k}>
-                {k} · {layer[k]}
+                {k} · {layer[k] ?? 100}
                 {k === "rotation" ? "°" : "%"}
                 <input
                   type="range"
                   aria-label={k}
                   min={k === "rotation" ? -180 : k === "scale" ? 10 : 0}
                   max={k === "rotation" ? 180 : k === "scale" ? 200 : 100}
-                  value={layer[k]}
+                  value={layer[k] ?? 100}
                   onChange={(e) => patch({ [k]: +e.target.value })}
                 />
               </label>
             ))}
-            <button
-              onClick={() => change(layers.filter((_, i) => i !== current))}
-            >
-              Remove layer
-            </button>
+            <div className="workActions">
+              {surfaces &&
+                layer.kind !== "upload" &&
+                (layer.surface === "Right" || layer.surface === "Left") && (
+                  <button
+                    disabled={layers.length >= 12}
+                    onClick={() => {
+                      const next = layer.surface === "Right" ? "Left" : "Right";
+                      face(next);
+                      pick(layers.length);
+                      change([...layers, { ...layer, surface: next }]);
+                    }}
+                  >
+                    Copy to opposite side
+                  </button>
+                )}
+              {[-1, 1].map((dir) => (
+                <button
+                  key={dir}
+                  disabled={!layers[current + dir]}
+                  onClick={() => {
+                    const next = layers.slice();
+                    next[current] = layers[current + dir];
+                    next[current + dir] = layer;
+                    pick(current + dir);
+                    change(next);
+                  }}
+                >
+                  {dir < 0 ? "Move down" : "Move up"}
+                </button>
+              ))}
+              <button
+                onClick={() => change(layers.filter((_, i) => i !== current))}
+              >
+                Remove layer
+              </button>
+            </div>
           </div>
         ) : (
           <p>Add a number, lettering or graphic to start.</p>

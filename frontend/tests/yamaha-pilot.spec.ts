@@ -17,6 +17,28 @@ test("Yamaha pilot renders and persists a custom build", async ({
   expect(loads).toBe(0);
   const response = p.waitForResponse(/yamaha\.glb$/);
   await start.click();
+  const chip = (part: string, id: string) =>
+    p.getByRole("button", {
+      name:
+        part +
+        " / " +
+        ((
+          {
+            blue: "Cobalt metallic",
+            scarlet: "Scarlet gloss",
+            graphite: "Graphite matte",
+            pearl: "Pearl white",
+            gold: "Satin gold",
+            black: "Black",
+            silver: "Silver",
+            clear: "Clear",
+            amber: "Amber",
+          } as Record<string, string>
+        )[id] ?? "Factory"),
+      exact: true,
+    });
+  const tab = (name: string) =>
+    p.getByRole("button", { name, exact: true }).click();
   const canvas = p.locator(".roomStage canvas");
   const field = (name: string) =>
     p.getByRole("combobox", { name, exact: true });
@@ -25,22 +47,26 @@ test("Yamaha pilot renders and persists a custom build", async ({
     await p.waitForTimeout(750);
     return canvas.screenshot();
   };
-  await expect(field("Fairing")).toBeVisible();
+  await expect(chip("Fairing", "")).toBeVisible();
   expect((await response).ok()).toBeTruthy();
   await p.waitForTimeout(2000);
   expect(loads).toBe(1);
   const original = await shot();
-  await field("Fairing").selectOption("scarlet");
+  await chip("Fairing", "scarlet").click();
   const paint = await shot();
   expect(!paint.equals(original)).toBeTruthy();
-  await field("Front rim").selectOption("gold");
+  await chip("Front rim", "gold").click();
   const front = await shot();
   expect(!front.equals(paint)).toBeTruthy();
-  await field("Rear rim").selectOption("silver");
+  await chip("Rear rim", "silver").click();
   const rear = await shot();
   expect(!rear.equals(front)).toBeTruthy();
-  await expect(field("Front rim")).toHaveValue("gold");
-  await expect(field("Tank")).toHaveValue("");
+  await expect(chip("Front rim", "gold")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(chip("Tank", "")).toHaveAttribute("aria-pressed", "true");
+  await tab("Livery Artwork");
   await p.getByText("Add stripe", { exact: true }).click();
   let prior = rear;
   for (const [key, value] of [
@@ -66,6 +92,8 @@ test("Yamaha pilot renders and persists a custom build", async ({
   await p.mouse.wheel(0, -300);
   expect(!(await shot()).equals(rotated)).toBeTruthy();
   await field("Camera").selectOption("Profile");
+  await tab("Custom Build");
+  await tab("Front wheel / five");
   for (const [part, finish] of [
     ["Front fender", "pearl"],
     ["Tail", "graphite"],
@@ -73,7 +101,7 @@ test("Yamaha pilot renders and persists a custom build", async ({
     ["Mirror housing", "scarlet"],
     ["Windscreen", "clear"],
   ]) {
-    await field(part).selectOption(finish);
+    await chip(part, finish).click();
   }
   await shot();
   await p.getByLabel("Custom build name").fill("Pilot");
@@ -81,8 +109,18 @@ test("Yamaha pilot renders and persists a custom build", async ({
   await expect(p).toHaveURL(/yamaha-r1m-2025\?build=/);
   await p.setViewportSize({ width: 390, height: 844 });
   await p.reload();
-  await expect(field("Rear rim")).toHaveValue("silver");
-  await expect(field("Fairing")).toHaveValue("scarlet");
+  await expect(chip("Rear rim", "silver")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(chip("Fairing", "scarlet")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(
+    p.getByRole("button", { name: "Front wheel / five" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await tab("Livery Artwork");
   await expect(
     p.getByRole("slider", { name: "rotation", exact: true }),
   ).toHaveValue("31");
@@ -93,8 +131,9 @@ test("Yamaha pilot renders and persists a custom build", async ({
     await p.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(390);
   await p.getByText("Reset to factory", { exact: true }).click();
+  await tab("Custom Build");
   for (const part of ["Rear rim", "Front rim", "Fairing"])
-    await expect(field(part)).toHaveValue("");
+    await expect(chip(part, "")).toHaveAttribute("aria-pressed", "true");
   await expect(p.getByText("Remove layer")).toHaveCount(0);
   expect(!(await shot()).equals(mobile)).toBeTruthy();
   await p.getByText("Photography", { exact: true }).click();

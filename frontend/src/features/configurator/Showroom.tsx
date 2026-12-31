@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
@@ -11,7 +11,13 @@ import { Loading, Failure } from "../discovery/Shared";
 import Garage from "./Garage";
 import Viewer from "./Viewer";
 import { Workshop, BuildList } from "./Workshop";
-import { factory, type Asset, type Config, type Draft } from "./buildConfig";
+import {
+  factory,
+  type Asset,
+  type Config,
+  type Draft,
+  type Placement,
+} from "./buildConfig";
 import { gallery } from "./registry";
 import "./showroom.css";
 
@@ -220,6 +226,8 @@ function Room({
     standalone || (!!initial && !!asset?.localPilot),
   );
   const [broken, disable] = useState(false);
+  const place = useRef<Placement["current"]>(null);
+  const [collapsed, collapse] = useState(false);
   const [camera, preset] = useState("Front quarter");
   const config = {
     ...state,
@@ -271,7 +279,7 @@ function Room({
     .filter(([, value]) => value != null)
     .slice(0, 4);
   return (
-    <article className="mvRoom">
+    <article className={active ? "mvRoom liveRoom" : "mvRoom"}>
       <div className="roomMain">
         <section>
           <div className="roomKicker">
@@ -290,10 +298,10 @@ function Room({
             <p className="pilotNote">
               {asset.note ??
                 "Local Yamaha R1M pilot / Exact model year unverified."}{" "}
-              No replacement parts.
             </p>
           )}
           <Viewer
+            place={place}
             photo={photo}
             zoom={view.zoom}
             onZoom={(zoom) => setView({ ...view, zoom })}
@@ -307,6 +315,52 @@ function Room({
               say("3D unavailable on this device.");
             }}
           />
+          {active && (
+            <div className="cameraBar">
+              <label>
+                Lighting
+                <select
+                  value={config.environment}
+                  onChange={(e) =>
+                    setState({
+                      ...config,
+                      environment:
+                        e.target.value === "studio" ? "studio" : "garage",
+                    })
+                  }
+                >
+                  <option value="garage">Dark garage</option>
+                  <option value="studio">Neutral studio</option>
+                </select>
+              </label>
+              <button
+                onClick={() => {
+                  preset("Front quarter");
+                  bump((n) => n + 1);
+                }}
+              >
+                Reset camera
+              </button>
+
+              <label>
+                Camera
+                <select value={camera} onChange={(e) => preset(e.target.value)}>
+                  {[
+                    "Front quarter",
+                    "Front",
+                    "Profile",
+                    "Left",
+                    "Top",
+                    "Windscreen",
+                    "Rear",
+                    "Rear quarter",
+                  ].map((x) => (
+                    <option key={x}>{x}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          )}
           <div className="roomCredit">
             {active ? (
               asset.localPilot ? (
@@ -361,105 +415,76 @@ function Room({
           </div>
         </section>
         <aside aria-label="Studio configuration">
-          <h2>Choose your vehicle</h2>
-          <div className="roomTypes">
-            {["car", "bike"].map((k) => (
-              <button
-                key={k}
-                aria-pressed={v.kind === k}
-                onClick={() => {
-                  if (k !== v.kind) {
-                    const first =
-                      list.find(
-                        (x) => x.kind === k && gallery(x.slug).length,
-                      ) ?? list.find((x) => x.kind === k);
-                    if (first) choose(first.slug);
-                  }
-                }}
-              >
-                {k === "car" ? "Cars" : "Motorcycles"}
-              </button>
-            ))}
-          </div>
-          <label>
-            Manufacturer
-            <select
-              value={v.brand}
-              onChange={(e) =>
-                choose(family.find((x) => x.brand === e.target.value)!.slug)
-              }
+          {active && (
+            <button
+              className="foldPanel"
+              aria-expanded={!collapsed}
+              onClick={() => collapse(!collapsed)}
             >
-              {brands.map((b) => (
-                <option key={b} value={b}>
-                  {brand(b)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Model
-            <select value={v.slug} onChange={(e) => choose(e.target.value)}>
-              {variants.map((m) => (
-                <option key={m.id} value={m.slug}>
-                  {m.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          {interactive && !standalone && (
-            <button aria-pressed={active} onClick={() => enable(!active)}>
-              {active
-                ? "Photography"
-                : asset.localPilot
-                  ? "View local 3D pilot"
-                  : "View in 3D"}
+              {collapsed ? "Show controls" : "Hide controls"}
             </button>
           )}
-          {active && (
-            <>
+          <div
+            className={active && collapsed ? "workPanel folded" : "workPanel"}
+          >
+            <details open={!active} className="vehiclePicker">
+              <summary>Choose your vehicle</summary>
+
+              <div className="roomTypes">
+                {["car", "bike"].map((k) => (
+                  <button
+                    key={k}
+                    aria-pressed={v.kind === k}
+                    onClick={() => {
+                      if (k !== v.kind) {
+                        const first =
+                          list.find(
+                            (x) => x.kind === k && gallery(x.slug).length,
+                          ) ?? list.find((x) => x.kind === k);
+                        if (first) choose(first.slug);
+                      }
+                    }}
+                  >
+                    {k === "car" ? "Cars" : "Motorcycles"}
+                  </button>
+                ))}
+              </div>
               <label>
-                Lighting
+                Manufacturer
                 <select
-                  value={config.environment}
+                  value={v.brand}
                   onChange={(e) =>
-                    setState({
-                      ...config,
-                      environment:
-                        e.target.value === "studio" ? "studio" : "garage",
-                    })
+                    choose(family.find((x) => x.brand === e.target.value)!.slug)
                   }
                 >
-                  <option value="garage">Dark garage</option>
-                  <option value="studio">Neutral studio</option>
+                  {brands.map((b) => (
+                    <option key={b} value={b}>
+                      {brand(b)}
+                    </option>
+                  ))}
                 </select>
               </label>
-              <button
-                onClick={() => {
-                  preset("Front quarter");
-                  bump((n) => n + 1);
-                }}
-              >
-                Reset camera
+              <label>
+                Model
+                <select value={v.slug} onChange={(e) => choose(e.target.value)}>
+                  {variants.map((m) => (
+                    <option key={m.id} value={m.slug}>
+                      {m.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </details>
+            {interactive && !standalone && (
+              <button aria-pressed={active} onClick={() => enable(!active)}>
+                {active
+                  ? "Photography"
+                  : asset.localPilot
+                    ? "View local 3D pilot"
+                    : "View in 3D"}
               </button>
-            </>
-          )}
-          {active ? (
-            <label>
-              Camera
-              <select value={camera} onChange={(e) => preset(e.target.value)}>
-                {[
-                  "Front quarter",
-                  "Front",
-                  "Profile",
-                  "Rear",
-                  "Rear quarter",
-                ].map((x) => (
-                  <option key={x}>{x}</option>
-                ))}
-              </select>
-            </label>
-          ) : (
-            available.length > 1 && (
+            )}
+            {!active && available.length > 1 && (
               <label>
                 Photographed views
                 <select
@@ -473,63 +498,68 @@ function Room({
                   ))}
                 </select>
               </label>
-            )
-          )}
-          {!standalone && (
-            <>
-              <button className="roomSave" onClick={save}>
-                {inGarage ? <Check /> : <Bookmark />}
-                {inGarage
-                  ? photo
-                    ? "Save photo preferences"
-                    : "In garage"
-                  : "Save to garage"}
-              </button>
-              <button
-                onClick={() => {
-                  setView({ src: "", zoom: 1 });
-                  enable(false);
-                  preset("Front quarter");
-                  say("");
+            )}
+            {(!standalone || active) && (
+              <Workshop
+                place={place}
+                aim={(next) => {
+                  preset(next);
+                  bump((n) => n + 1);
                 }}
-              >
-                <RotateCcw />
-                Reset view
-              </button>
-            </>
-          )}
-          <p role="status">
-            {issue || message || (inGarage ? "Saved in your garage" : "")}
-          </p>
-          {!standalone && (
-            <div className="roomLinks">
-              <Link prefetch={false} href={href(v)}>
-                Vehicle details <ArrowUpRight />
-              </Link>
-              <Link prefetch={false} href={"/compare?ids=" + ids.join(",")}>
-                Compare <ArrowUpRight />
-              </Link>
-            </div>
-          )}
+                standalone={standalone}
+                slug={v.slug}
+                vehicle={v.id}
+                initial={initial}
+                config={config}
+                change={apply}
+                asset={active ? asset : undefined}
+                reset={() => {
+                  apply(factory(asset));
+                  preset("Front quarter");
+                  bump((n) => n + 1);
+                }}
+                onSaved={() => refreshList((n) => n + 1)}
+              />
+            )}
+            {!standalone && (
+              <>
+                <button className="roomSave" onClick={save}>
+                  {inGarage ? <Check /> : <Bookmark />}
+                  {inGarage
+                    ? photo
+                      ? "Save photo preferences"
+                      : "In garage"
+                    : "Save to garage"}
+                </button>
+                <button
+                  onClick={() => {
+                    setView({ src: "", zoom: 1 });
+                    enable(false);
+                    preset("Front quarter");
+                    say("");
+                  }}
+                >
+                  <RotateCcw />
+                  Reset view
+                </button>
+              </>
+            )}
+            <p role="status">
+              {issue || message || (inGarage ? "Saved in your garage" : "")}
+            </p>
+            {!standalone && (
+              <div className="roomLinks">
+                <Link prefetch={false} href={href(v)}>
+                  Vehicle details <ArrowUpRight />
+                </Link>
+                <Link prefetch={false} href={"/compare?ids=" + ids.join(",")}>
+                  Compare <ArrowUpRight />
+                </Link>
+              </div>
+            )}
+          </div>
         </aside>
       </div>
-      {(!standalone || active) && (
-        <Workshop
-          standalone={standalone}
-          slug={v.slug}
-          vehicle={v.id}
-          initial={initial}
-          config={config}
-          change={apply}
-          asset={active ? asset : undefined}
-          reset={() => {
-            apply(factory(asset));
-            preset("Front quarter");
-            bump((n) => n + 1);
-          }}
-          onSaved={() => refreshList((n) => n + 1)}
-        />
-      )}
       {!standalone && (
         <section className="roomSpecs">
           <h2>Specifications</h2>

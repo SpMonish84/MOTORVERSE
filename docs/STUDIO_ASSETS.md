@@ -93,3 +93,20 @@ Use the Phase 12J local flag and migration above. Keep `.cache/studio-assets/por
 [Original Carrera 4S](https://sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf) by [Karol Miklas / Lionsharp Studios](https://sketchfab.com/karolmiklas), supplied via [PlayCanvas](https://github.com/playcanvas/web-components/tree/main/examples/assets/models). The original and prepared model carry [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Preparation decoded Draco, converted WebP to PNG, split material groups and detached the shadow/credit card. Studio displays the attribution and licence. No endorsement is implied.
 
 The 17,558,964-byte GLB uses 12 mapped meshes for body paint, independent front/rear rims and calipers, window tint and headlight lens tint. Livery uses the shared side projection. Original clearcoat retained. Exact year unknown. No beam simulation or component swaps.
+
+## Phase 12L - Advanced 3D Workshop (2026-12-31)
+
+The six local pilots reuse the existing gated GLBs and credits. Keep the renderer lazy. The API in `backend/app/services/studio_pilots.py` lists valid modules and surfaces. Match these IDs to `frontend/src/features/configurator/parts.ts` and `surfaces.ts`. Recheck mesh names, disc separation, steering, mounts and projection depths in millimetres whenever a GLB changes.
+
+| Local pilot | Independent front and rear wheel designs | Other geometry | Artwork beyond left/right and windscreen |
+| --- | --- | --- | --- |
+| Porsche 911 Carrera 4S | Five, ten, mesh, racing | Car aero, steered front hubs | Bonnet, roof |
+| Lamborghini Revuelto | Five, ten, mesh, racing | Car aero | Bonnet, roof |
+| Bugatti Chiron | Five, ten, mesh, racing | Car aero over retained deck | Bonnet, roof |
+| Yamaha YZF-R1M | Three, five, racing | Screens, mirrors, winglets | Tank, tail |
+| BMW S 1000 RR older prototype | Three, five, racing | Screens, mirrors | Tank, tail |
+| MOTORVERSE concept | Three, five, racing | Screens, mirrors, winglets | Tank, tail |
+
+Car aero includes removable ducktail, sport or GT additions and separate sport splitter, skirts and diffuser. The original deck stays intact. These are original visual designs. No physical fitment or model-year certification is implied.
+
+Choose Livery Artwork, select the surface and add text or a number. Click the panel or sheet to move it. Copy to the opposite side for an independently editable layer. Check MOTORVERSE and 46 from both profiles after changing mounts. Legacy layers without a surface retain their original mapping. Garage uses existing component IDs and optional layer surface and opacity fields. No database migration is needed.

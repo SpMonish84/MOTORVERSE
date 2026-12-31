@@ -27,6 +27,8 @@ class Strict(BaseModel):
 
 class Layer(Strict):
     kind: Literal["number", "text", "stripe", "diamond", "upload"]
+    surface: str | None = Field(default=None, max_length=16)
+    opacity: int = Field(default=100, ge=0, le=100)
     x: int = Field(ge=0, le=100)
     y: int = Field(ge=0, le=100)
     scale: int = Field(ge=10, le=200)
@@ -119,10 +121,10 @@ def registry() -> dict:
 def visible_assets(request: Request) -> dict:
     result = registry()
     if pilot.SLUG not in result and pilot.local_model(request):
-        result[pilot.SLUG] = pilot.ASSET
+        result[pilot.SLUG] = pilots.workshop(pilot.SLUG, pilot.ASSET)
     for slug in pilots.FILES:
         if slug not in result and pilots.available(request, slug):
-            result[slug] = pilots.asset(slug)
+            result[slug] = pilots.workshop(slug, pilots.asset(slug))
     return result
 
 
@@ -206,11 +208,18 @@ def validate(db: DB, data: Draft, request: Request):
         raise HTTPException(409, "Studio pilot unavailable")
     if data.config.asset_version != spec.get("version", "photo-v1"):
         raise HTTPException(409, "Asset version changed")
+    if spec.get("localPilot"):
+        spec = pilots.workshop(slug, spec)
+    for layer in data.config.decals:
+        if layer.surface is not None and layer.surface not in spec.get("surfaces", []):
+            raise HTTPException(422, "Unsupported artwork surface")
     for group, choices in (
         ("components", data.config.components),
         ("materials", data.config.materials),
     ):
         for key, value in choices.items():
+            if group == "components" and value in spec.get("modules", {}).get(key, []):
+                continue
             if value not in spec.get(group, {}).get(key, {}).get("choices", {}):
                 raise HTTPException(422, "Unsupported modification")
 

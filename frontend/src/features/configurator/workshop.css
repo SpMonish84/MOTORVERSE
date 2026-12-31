@@ -114,3 +114,320 @@ a.startWorkshop {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Shared chassis and scrollable workbench */
+.mvRoom .foldPanel,
+.workPanel [hidden],
+.workPanel[hidden] {
+  display: none;
+}
+.vehiclePicker summary {
+  cursor: pointer;
+  font: 600 17px var(--font-display);
+  padding-block: 10px;
+}
+.workPanel > .roomTypes,
+.workPanel > button {
+  width: 100%;
+}
+.workPanel > .workshop {
+  margin: 12px 0;
+  padding: 0;
+  border: none;
+  background: none;
+}
+.workPanel {
+  min-width: 0;
+}
+.roomMain .artLayout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.liveRoom.mvRoom {
+  padding: 20px clamp(14px, 2vw, 40px);
+}
+.liveRoom .roomMain {
+  grid-template-columns: minmax(0, 2fr) minmax(340px, 1fr);
+  gap: 20px;
+}
+.liveRoom .roomMain > section {
+  position: sticky;
+  top: 76px;
+}
+.liveRoom .roomMain h1 {
+  font-size: clamp(24px, 2.7vw, 48px);
+  margin: 8px 0;
+}
+.liveRoom .pilotNote {
+  margin: 4px 0 12px;
+  font-size: 12px;
+}
+.liveRoom .roomMain aside {
+  padding: 0;
+  overflow: hidden;
+}
+.liveRoom .workPanel {
+  padding: 14px 16px;
+  max-height: calc(100dvh - 102px);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #62666d #17191c;
+}
+.liveRoom .roomStage:not(.roomDialog *) {
+  width: 100%;
+  height: clamp(310px, 54dvh, 47vw);
+  aspect-ratio: auto;
+  margin: 0;
+  overflow: hidden;
+}
+.cameraBar {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  margin-top: 8px;
+}
+.cameraBar label {
+  margin: 0;
+  flex: 1;
+  font-size: 12px;
+}
+.cameraBar select {
+  margin-top: 3px;
+  padding: 8px;
+  height: 40px;
+}
+.cameraBar button,
+.workPanel > button {
+  background: #252930;
+  border: var(--lineG);
+  min-height: 40px;
+}
+.cameraBar button {
+  order: 3;
+}
+.liveRoom .roomCredit {
+  font-size: 12px;
+  margin: 8px 0;
+}
+.liveRoom .roomCredit a {
+  text-decoration: underline;
+}
+.benchTabs {
+  position: sticky;
+  top: -14px;
+  display: flex;
+  background: #121418;
+  padding: 8px 0;
+  z-index: 2;
+  gap: 5px;
+}
+.benchTabs button {
+  flex: 1;
+  padding: 7px 4px;
+  font-size: 13px;
+}
+.liveRoom .benchTabs button[aria-pressed="true"],
+.liveRoom .workshop .saveDraft {
+  color: white;
+  background: #c92a22;
+  border-color: #fa5549;
+}
+.finishRow {
+  padding: 14px 0;
+  border-bottom: var(--lineG);
+}
+.finishRow > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.finishRow svg {
+  width: 18px;
+  height: 18px;
+  color: #c6cbd4;
+}
+.finishRow small {
+  margin-left: auto;
+  letter-spacing: 0;
+  font-size: 12px;
+  color: #f2aaa5;
+}
+.chips,
+.designs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 9px;
+}
+.chips button {
+  border-radius: 50%;
+  padding: 3px;
+  width: 39px;
+  height: 39px;
+  min-height: 39px;
+  border-color: transparent;
+  background: transparent;
+}
+.chips span {
+  width: 29px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-image: linear-gradient(145deg, #ffffff61, transparent 42%, #0005);
+  box-shadow: inset 0 0 0 1px #ffffff29;
+}
+.chips button[aria-pressed="true"],
+.designs button[aria-pressed="true"] {
+  border-color: #ff746c;
+  box-shadow: 0 0 0 1px #ff746c;
+  background: #3e2224;
+}
+.designs button {
+  padding: 6px;
+  flex: 1;
+  flex-direction: column;
+  font-size: 12px;
+  text-transform: capitalize;
+  min-width: 55px;
+}
+.designs button svg {
+  width: 44px;
+  height: 36px;
+}
+.benchFooter {
+  background: #181a20;
+  border-top: var(--lineG);
+  padding: 8px;
+  margin-top: 12px;
+}
+.workPanel .workActions {
+  gap: 6px;
+  margin: 6px 0;
+}
+.workPanel .workActions button {
+  padding: 7px 9px;
+  min-height: 38px;
+  font-size: 13px;
+}
+.workPanel .benchFooter label {
+  margin: 5px 0;
+}
+.workPanel .benchFooter input {
+  padding: 8px;
+  background: #101115;
+}
+.workPanel .saveDraft {
+  flex: 1;
+}
+.workPanel .artPanel canvas {
+  cursor: crosshair;
+}
+.workPanel button:focus-visible,
+.workPanel summary:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+@media (min-width: 901px) and (min-height: 760px) {
+  .liveRoom .benchFooter {
+    position: sticky;
+    bottom: -14px;
+    margin-inline: -8px;
+    z-index: 1;
+  }
+}
+@media (max-width: 900px) {
+  .liveRoom .roomMain {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    height: max(650px, calc(100svh - 98px));
+    gap: 10px;
+  }
+  .liveRoom .roomMain > section {
+    position: static;
+    z-index: 3;
+    background: #0d0f13;
+    padding-top: 4px;
+  }
+  .liveRoom .roomStage:not(.roomDialog *) {
+    height: clamp(165px, 29dvh, 53vw);
+  }
+  .liveRoom .roomStage:not(.roomDialog *) .roomTools {
+    bottom: 4px;
+    right: 4px;
+  }
+  .liveRoom .roomTools button {
+    width: 36px;
+    min-height: 36px;
+    padding: 5px;
+  }
+  .liveRoom .roomTools .factoryCompare {
+    width: auto;
+    font-size: 12px;
+  }
+  .liveRoom .roomCredit {
+    max-height: 40px;
+    overflow: auto;
+    font-size: 11px;
+  }
+  .liveRoom .cameraBar select {
+    padding: 3px;
+    font-size: 12px;
+    height: 35px;
+  }
+  .liveRoom .cameraBar button {
+    font-size: 12px;
+    min-height: 35px;
+    padding: 5px;
+  }
+  .liveRoom .workPanel {
+    max-height: 100%;
+    padding: 12px;
+  }
+  .liveRoom .foldPanel {
+    display: flex;
+    width: 100%;
+    min-height: 36px;
+    background: #262b32;
+  }
+  .liveRoom .roomKicker {
+    display: none;
+  }
+  .liveRoom .roomMain h1 {
+    font-size: 21px;
+  }
+  .liveRoom .pilotNote {
+    font-size: 11px;
+    margin: 4px 0;
+  }
+}
+@media (max-height: 620px) {
+  .liveRoom .roomMain > section {
+    position: static;
+  }
+}
+
+@media (max-width: 900px) {
+  .liveRoom .roomMain > aside {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .liveRoom .roomMain > aside:has([aria-expanded="false"]) {
+    height: auto;
+  }
+  .liveRoom .workPanel {
+    min-height: 0;
+    flex: 1;
+  }
+  .liveRoom .workPanel.folded {
+    display: none;
+  }
+  .liveRoom .foldPanel {
+    flex-shrink: 0;
+  }
+  .liveRoom .roomMain:has(.foldPanel[aria-expanded="false"]) {
+    height: auto;
+  }
+}

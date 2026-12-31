@@ -170,3 +170,7 @@ Registered the Carrera 4S as a standalone local car. Chrome verified paint, rims
 ## Phase 13A | 2026-12-31
 
 49 distinct focused backend tests passed across the initial run and corrected fixture rerun. Five public frontend scenarios and one disposable booking workflow passed. Ruff, Pyright, ESLint, TypeScript and a clean public production build passed. A local PostgreSQL 17 backup restored 105 ID/slug pairs before migration to mv0007. Gmail accepted STARTTLS and authentication without a send. See [release checklist](DEPLOYMENT_READINESS.md). No deployment.
+
+## Phase 12L - Advanced 3D Workshop (2026-12-31)
+
+Validated Carrera 4S and YZF-R1M pilots first, then the remaining four. Inspected both profiles with MOTORVERSE and 46 in Chrome on all six. Adjusted artwork around the Yamaha winglets, BMW badge and concept frame. Two focused Playwright tests passed including Garage round trips and blocked WebGL on Yamaha. Three focused backend tests passed. Checked direct placement, tab state and document width at 320, 390, 768 and 1440 CSS pixels. See STUDIO_ASSETS.md for the local capability matrix. Public asset clearance and deployment remain separate.

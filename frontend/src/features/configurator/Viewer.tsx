@@ -4,7 +4,12 @@ import dynamic from "next/dynamic";
 import { Maximize2, Minimize2, Plus, Minus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { usePrefs } from "@/stores/preferences";
-import { factory, type Asset, type Config } from "./buildConfig";
+import {
+  factory,
+  type Asset,
+  type Config,
+  type Placement,
+} from "./buildConfig";
 import type { Photo } from "../showroom/media";
 
 const Model = dynamic(() => import("./StudioModel"), {
@@ -17,6 +22,7 @@ type Props = {
   onZoom: (z: number) => void;
   onFail: (src: string) => void;
   model?: Asset;
+  place: Placement;
   config: Config;
   reset: number;
   camera: string;
@@ -33,7 +39,9 @@ export default function Viewer({
   reset,
   camera,
   onModelFail,
+  place,
 }: Props) {
+  const [step, stepZoom] = useState(0);
   const low = usePrefs((s) => s.low);
   const [allow, load] = useState(false);
   const [expanded, expand] = useState(false);
@@ -66,6 +74,8 @@ export default function Viewer({
       {model ? (
         <Model
           asset={model}
+          step={step}
+          place={place}
           config={
             before
               ? { ...factory(model), environment: config.environment }
@@ -123,7 +133,22 @@ export default function Viewer({
               {before ? "After / Custom" : "Before / Factory"}
             </button>
           )}
-          {!model && (
+          {model ? (
+            <>
+              <button
+                aria-label="Zoom out"
+                onClick={() => stepZoom((n) => n - 1)}
+              >
+                <Minus />
+              </button>
+              <button
+                aria-label="Zoom in"
+                onClick={() => stepZoom((n) => n + 1)}
+              >
+                <Plus />
+              </button>
+            </>
+          ) : (
             <>
               <button
                 aria-label="Zoom out"

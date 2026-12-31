@@ -144,3 +144,7 @@ Added a local-only Carrera 4S with seven editable material groups, projected art
 ## Phase 13A | 2026-12-31
 
 Hardened HTTPS origin validation, migration readiness, SQL and API log redaction, and public media isolation. Clarified simulated appointments. Added public inventory, field gap summary and recovery checklist.
+
+## Phase 12L - Advanced 3D Workshop (2026-12-31)
+
+Unified the local 3D viewer with Custom Build and Livery Artwork tabs. Added independent panel artwork, direct positioning, opacity, layer ordering and model-specific procedural parts. Preserved factory comparison, previous Garage configurations and the photography fallback.

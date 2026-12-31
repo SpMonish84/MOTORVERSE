@@ -98,3 +98,7 @@ The standalone Carrera 4S has no verified year or dedicated fallback photograph.
 ## Phase 13A | 2026-12-31
 
 Release on hold pending hosted environment, stable OTP_KEY, approved production data, provider restore drill, HTTPS and trusted proxy validation, external mailbox confirmation, accessibility and performance sign-off. All 105 vehicles have evidence gaps. Private media remains excluded. See [release checklist](DEPLOYMENT_READINESS.md).
+
+## Phase 12L - Advanced 3D Workshop (2026-12-31)
+
+Local pilots only. Full widebody kits need verified arch clearances. Exhaust swaps need separated silencers and pipe mounts. BMW winglets and complete replacement fairings lack clear attachment geometry. The upload limit remains one image per build, so duplicate-side copying is limited to generated artwork. Artwork outside a mapped region can be clipped. Review each side before saving. Physical mobile GPU performance and every part combination remain unverified.

@@ -6,9 +6,31 @@ test("private pilots render, restore factory materials and round-trip Garage bui
 }) => {
   test.skip(process.env.MOTORVERSE_STUDIO_PILOTS !== "1");
   test.setTimeout(240000);
-  await registerPilot(p);
+  await registerPilot(p, "+12025550172");
   const errors: string[] = [];
   p.on("pageerror", (e) => errors.push(e.message));
+  const chip = (part: string, id: string) =>
+    p.getByRole("button", {
+      name:
+        part +
+        " / " +
+        ((
+          {
+            blue: "Cobalt metallic",
+            scarlet: "Scarlet gloss",
+            graphite: "Graphite matte",
+            pearl: "Pearl white",
+            gold: "Satin gold",
+            black: "Black",
+            silver: "Silver",
+            clear: "Clear",
+            amber: "Amber",
+          } as Record<string, string>
+        )[id] ?? "Factory"),
+      exact: true,
+    });
+  const tab = (name: string) =>
+    p.getByRole("button", { name, exact: true }).click();
   const canvas = p.locator(".roomStage canvas");
   const field = (name: string) =>
     p.getByRole("combobox", { name, exact: true });
@@ -57,6 +79,7 @@ test("private pilots render, restore factory materials and round-trip Garage bui
         );
       expect((await response).ok()).toBeTruthy();
       await p.waitForTimeout(1500);
+      await button("Reset camera").click();
       const original = await shot();
       let prior = original;
       for (const [key, value] of [
@@ -64,7 +87,7 @@ test("private pilots render, restore factory materials and round-trip Garage bui
         ["Front rim", "gold"],
         ["Rear rim", "scarlet"],
       ]) {
-        await field(key).selectOption(value);
+        await chip(key, value).click();
         const frame = await shot();
         expect(frame.equals(prior), key).toBe(false);
         prior = frame;
@@ -76,12 +99,13 @@ test("private pilots render, restore factory materials and round-trip Garage bui
           ["Windows", "clear"],
           ["Headlight lenses", "amber"],
         ]) {
-          await field(part).selectOption(value);
+          await chip(part, value).click();
           const frame = await shot();
           expect(frame.equals(prior), part).toBe(false);
           prior = frame;
         }
       }
+      await tab("Livery Artwork");
       await button("Add stripe").click();
       const stripe = await shot();
       expect(stripe.equals(prior)).toBe(false);
@@ -93,6 +117,7 @@ test("private pilots render, restore factory materials and round-trip Garage bui
         await p.getByRole("slider", { name: key, exact: true }).fill(value);
       }
       expect((await shot()).equals(stripe)).toBe(false);
+      await button("Reset camera").click();
       await button("Before / Factory").click();
       const restored = await shot();
       // Ignore subpixel antialiasing differences after the page scrolls.
@@ -119,10 +144,9 @@ test("private pilots render, restore factory materials and round-trip Garage bui
       );
       expect(error, "factory pixel error").toBeLessThan(0.25);
       await button("After / Custom").click();
-      for (const select of await p.locator(".workshop select").all()) {
-        if ((await select.inputValue()) === "")
-          await select.selectOption({ index: 1 });
-      }
+      await tab("Custom Build");
+      await tab("Front wheel / five");
+      await tab("Rear wheel / racing");
       await field("Camera").selectOption("Profile");
       const profile = await shot();
       if (slug === carrera) {
@@ -150,13 +174,35 @@ test("private pilots render, restore factory materials and round-trip Garage bui
         .click();
       await expect(p).toHaveURL(new RegExp(path + "\\?build="));
       if (slug === carrera) {
-        await expect(field("Headlight lenses")).toHaveValue("amber");
-        await expect(field("Windows")).toHaveValue("clear");
-        await expect(field("Rear caliper")).toHaveValue("scarlet");
-        await expect(field("Front caliper")).toHaveValue("blue");
+        await expect(chip("Headlight lenses", "amber")).toHaveAttribute(
+          "aria-pressed",
+          "true",
+        );
+        await expect(chip("Windows", "clear")).toHaveAttribute(
+          "aria-pressed",
+          "true",
+        );
+        await expect(chip("Rear caliper", "scarlet")).toHaveAttribute(
+          "aria-pressed",
+          "true",
+        );
+        await expect(chip("Front caliper", "blue")).toHaveAttribute(
+          "aria-pressed",
+          "true",
+        );
       }
-      await expect(field("Front rim")).toHaveValue("gold");
-      await expect(field("Rear rim")).toHaveValue("scarlet");
+      await expect(chip("Front rim", "gold")).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      await expect(chip("Rear rim", "scarlet")).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      await expect(
+        p.getByRole("button", { name: "Front wheel / five" }),
+      ).toHaveAttribute("aria-pressed", "true");
+      await tab("Livery Artwork");
       await expect(
         p.getByRole("slider", { name: "rotation", exact: true }),
       ).toHaveValue("25");
@@ -166,7 +212,11 @@ test("private pilots render, restore factory materials and round-trip Garage bui
         await p.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(390);
       await button("Reset to factory").click();
-      await expect(field("Primary paint")).toHaveValue("");
+      await tab("Custom Build");
+      await expect(chip("Primary paint", "")).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
       expect((await shot()).equals(mobile)).toBe(false);
       await name.fill(slug + " edited");
       await button("Update build").click();
