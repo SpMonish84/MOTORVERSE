@@ -23,7 +23,11 @@ eligible = sa.and_(
 
 
 def calendar(db: sa.Connection):
-    today = datetime.now(UTC).replace(minute=0, second=0, microsecond=0)
+    # Indian venues share UTC+05:30 year round. Anchor the booking horizon
+    # to their local date. The published hours below are already in UTC.
+    today = (datetime.now(UTC) + timedelta(hours=5, minutes=30)).replace(
+        hour=0, minute=0, second=0, microsecond=0
+    )
     ids = list(db.scalars(sa.select(v.id).where(eligible)))
     for city in cities:
         name = "Motorverse Fictional Lab · " + city

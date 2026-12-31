@@ -58,6 +58,7 @@ users = table(
     "users",
     field("email_normalized", unique=True),
     field("phone", optional=True, unique=True),
+    field("profile", JSONB, optional=True),
     C("phone ~ '^[+][1-9][0-9]{6,14}$'"),
     field("otp_digest", optional=True),
     field("otp_sent_at", T, optional=True),

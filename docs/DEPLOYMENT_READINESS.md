@@ -12,6 +12,13 @@
 - Production frontend built in a separate tracked-file workspace using existing locked dependencies. Five focused Chrome scenarios passed for discovery, search, invalid routes, home media and navigation, comparison persistence and responsive widths from 360 to 1920. The local API served test data. Real devices, hosted latency, browser accessibility and cross-domain delivery remain open.
 - Test drives and rides are simulated. Booking and confirmation explicitly say so. No real dealer scheduling, payment or appointment is provided. Preserve the simulator labels. Never import test users, appointments or personal data into a new production service.
 
+## Phase 12M release update
+
+- [ ] Apply `mv0008` with the migration steps below. The nullable users.profile JSONB addition has no backfill. Allow for an exclusive schema lock. Keep a pre-change backup. Downgrade refuses to discard populated profiles. Restore privately to a separate database if necessary.
+- [ ] Restart every API worker and rebuild the frontend together. GET /api/v1/account/profile must return 401 for a guest. A 405 indicates an old backend. Confirm the four account tabs, legacy redirect and a session restored from durable cookies on the approved HTTPS origin.
+- [ ] Check Yamaha and both motorsport landing pages for actual content even after a build without API access. HTTP 200 alone cannot identify a cached outage.
+- [ ] Reconfirm delivery on the target host. Development Gmail authentication and the three test messages were verified in the approved inbox. Bookings have in-app confirmation and calendar export only.
+
 ## 1. Secrets and origins
 
 - [ ] Configure server-only `ENVIRONMENT=production`, `FRONTEND_ORIGIN=https://motorverse.example.org` (bare origin), `POSTGRES_HOST`, `POSTGRES_PORT=5432`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `PGSSLMODE=verify-full` and `PGSSLROOTCERT` pointing to the provider CA. Use a restricted runtime role and an authorized migration role. Supply database credentials through the secret manager.
@@ -83,7 +90,7 @@ $env:POSTGRES_DB=$copy
 psql -X -v ON_ERROR_STOP=1 -d $copy -c 'SELECT version_num FROM alembic_version; SELECT count(*),count(DISTINCT slug) FROM vehicles; SELECT count(*) FROM workshop_builds; SELECT count(*) FROM bookings;'
 ```
 
-- [ ] Require mv0007, 105 unique catalogue IDs/slugs for a populated release and matching source/backup counts. Compare ID/slug pairs, evidence, users, sessions, Garage and booking integrity privately. Reconcile 43 ID-bound supplement records before release. For an empty installation provision an approved catalogue-only import preserving IDs first. No production dataset or provider has been approved here.
+- [ ] Require mv0008, 105 unique catalogue IDs/slugs for a populated release and matching source/backup counts. Compare ID/slug pairs, evidence, users, sessions, Garage and booking integrity privately. Reconcile 43 ID-bound supplement records before release. For an empty installation provision an approved catalogue-only import preserving IDs first. No production dataset or provider has been approved here.
 - [ ] Only after approval, in a **fresh production shell** confirm the live target and run one migration job.
 
 ```powershell

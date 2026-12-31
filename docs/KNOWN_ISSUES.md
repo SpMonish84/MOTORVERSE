@@ -102,3 +102,7 @@ Release on hold pending hosted environment, stable OTP_KEY, approved production 
 ## Phase 12L - Advanced 3D Workshop (2026-12-31)
 
 Local pilots only. Full widebody kits need verified arch clearances. Exhaust swaps need separated silencers and pipe mounts. BMW winglets and complete replacement fairings lack clear attachment geometry. The upload limit remains one image per build, so duplicate-side copying is limited to generated artwork. Artwork outside a mapped region can be clipped. Review each side before saving. Physical mobile GPU performance and every part combination remain unverified.
+
+## Phase 12M - Account refinement and quality audit (2026-12-31)
+
+Release remains on hold. See DEPLOYMENT_READINESS.md for the hosted checks, PRODUCTION_MEDIA.csv for rights and SPEC_GAPS.md for coverage. Demo reservations do not send dealership emails. A new contact address requires the current password but has no separate inbox ownership challenge. Browser restoration was checked by reusing durable cookies in an empty context. Physical devices and a full operating-system restart remain untested. Public builds exclude all six local pilot GLBs.

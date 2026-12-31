@@ -77,9 +77,14 @@ test("private pilots render, restore factory materials and round-trip Garage bui
         await expect(p.locator(".roomMain h1")).toContainText(
           /prototype|concept/,
         );
-      expect((await response).ok()).toBeTruthy();
-      await p.waitForTimeout(1500);
-      await button("Reset camera").click();
+      const model = await response;
+      expect(model.ok()).toBeTruthy();
+      await model.finished();
+      await expect(canvas).toBeVisible({ timeout: 30000 });
+      await expect(p.getByText("Loading 3D...", { exact: true })).toBeHidden({
+        timeout: 30000,
+      });
+      await button("Reset camera").click({ timeout: 30000 });
       const original = await shot();
       let prior = original;
       for (const [key, value] of [

@@ -148,3 +148,7 @@ Hardened HTTPS origin validation, migration readiness, SQL and API log redaction
 ## Phase 12L - Advanced 3D Workshop (2026-12-31)
 
 Unified the local 3D viewer with Custom Build and Livery Artwork tabs. Added independent panel artwork, direct positioning, opacity, layer ordering and model-specific procedural parts. Preserved factory comparison, previous Garage configurations and the photography fallback.
+
+## Phase 12M - Account refinement and quality audit (2026-12-31)
+
+Consolidated builds in Garage and added a private editable profile. Fixed session bootstrap races, activity handling, Indian booking date boundaries, numeric specification serialization and build-time caching of Yamaha archive outages. The public media approval gates remain unchanged.

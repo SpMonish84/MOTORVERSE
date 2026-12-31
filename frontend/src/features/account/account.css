@@ -278,3 +278,62 @@ form.row9 {
 .mv9 .danger9 > button {
   color: #ff7676;
 }
+
+.driver9 {
+  grid-column: 1/-1;
+  padding: 0 clamp(14px, 3vw, 36px) 22px;
+  margin-top: 24px;
+  border: var(--line);
+  background: linear-gradient(115deg, #14161b, #0b0c10);
+  border-radius: 12px;
+  min-width: 0;
+}
+.driver9 .avatar9 {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: #272a31;
+  display: grid;
+  place-items: center;
+  font: 700 2rem var(--font-display);
+  border: 2px solid #777b84;
+}
+.driver9 .row9 > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.driver9 svg {
+  display: inline;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.driver9 select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid #747680;
+  border-radius: 6px;
+  padding: 13px;
+  color: inherit;
+  background: #14161b;
+}
+.driver9 input {
+  box-sizing: border-box;
+}
+.driver9 [role="alert"] {
+  color: #ff9d91;
+}
+.fields9 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+  gap: 20px;
+  margin-top: 22px;
+}
+.fields9 dt {
+  color: #b8bbc5;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+.fields9 dd {
+  margin: 0;
+}

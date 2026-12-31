@@ -43,6 +43,34 @@ def register(client):
     return info
 
 
+def test_private_profile(deletion_client):
+    import base64
+
+    client = deletion_client
+    assert client.get("account/profile").status_code == 401
+    info = register(client)
+    route = "account/profile"
+    old = client.get(route).json()
+    assert old["created_at"] and not old["details"]
+    data = {"display_name": "Pilot", "details": {"city": "Pune", "portrait": "AAAA"}}
+    assert client.post(route, json=data).status_code == 422
+    data["details"]["portrait"] = base64.b64encode(bytes(96 * 96 * 4)).decode()
+    assert (
+        client.post(route, json=dict(data, details={"birth_date": "2999-01-01"})).status_code == 422
+    )
+    assert client.post(route, json=data).is_success
+    assert client.get(route).json()["details"] == data["details"]
+    assert "portrait" not in client.get("auth/csrf").text
+    changed = dict(data, email=credentials()["email"], phone="+442079460123", details={})
+    assert client.post(route, json=changed).status_code == 401
+    assert client.post(route, json=dict(changed, current=info["password"])).is_success
+    assert not client.get(route).json()["details"]
+    assert client.post("auth/logout", json={}).is_success
+    bootstrap(client)
+    assert client.post("auth/login", json=dict(info, email=changed["phone"])).is_success
+    assert bootstrap(client)["email"] == changed["email"]
+
+
 def test_sessions(client, database):
     assert client.get("account").status_code == 401
     assert client.post("auth/login", json=credentials()).status_code == 403
@@ -81,7 +109,7 @@ def test_sessions(client, database):
     bootstrap(client)
     assert client.post("auth/logout-all", json={}).is_success
     assert client.get("account").status_code == 401
-    register(client)
+    info = register(client)
     with database.begin() as db:
         db.execute(
             sessions.update()
@@ -94,6 +122,11 @@ def test_sessions(client, database):
             .values(last_seen_at=sa.func.now() - timedelta(hours=1))
         )
     assert client.get("account").status_code == 401
+    guest = client.get("auth/csrf")
+    assert not guest.headers["set-cookie"].startswith(key + "=")
+    assert guest.json()["account"] is None
+    bootstrap(client)
+    assert client.post("auth/login", json=info).is_success
 
 
 def test_ownership(client, database):

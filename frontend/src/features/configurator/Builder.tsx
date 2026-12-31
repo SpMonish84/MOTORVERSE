@@ -492,7 +492,7 @@ export default function Builder({ slug }: { slug: Slug }) {
           </button>
         </form>
         {account ? (
-          <Link href="/account/builds">Manage saved builds →</Link>
+          <Link href="/account/garage">Manage saved builds →</Link>
         ) : (
           garage.map((item, i) => (
             <div className="saveRow" key={i}>

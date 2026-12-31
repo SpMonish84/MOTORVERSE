@@ -191,14 +191,22 @@ export function useLoadPrefs() {
       if (e.persisted) location.reload();
     };
     window.addEventListener("pageshow", resume);
+    // Revalidate on real interaction, never extend the idle limit in the background.
+    function active(e: Event) {
+      if (e.isTrusted && usePrefs.getState().account && Date.now() >= nextCheck)
+        void refresh();
+    }
+    window.addEventListener("pointerdown", active);
+    window.addEventListener("keydown", active);
     const timer = setInterval(() => {
-      if (usePrefs.getState().account && Date.now() > deadline)
-        location.reload();
+      if (usePrefs.getState().account && Date.now() >= deadline) void refresh();
     }, 15000);
     window.addEventListener("storage", read);
     window.addEventListener("pageshow", read);
     return () => {
       clearInterval(timer);
+      window.removeEventListener("pointerdown", active);
+      window.removeEventListener("keydown", active);
       bus?.close();
       window.removeEventListener("pageshow", resume);
       window.removeEventListener("storage", read);
@@ -208,7 +216,8 @@ export function useLoadPrefs() {
 }
 let leaving = false;
 let token = "",
-  deadline = 0;
+  deadline = 0,
+  nextCheck = 0;
 let loading: Promise<void> | undefined;
 export function refresh() {
   if (loading) return loading;
@@ -229,6 +238,7 @@ export function refresh() {
       }
       token = response.token;
       deadline = Date.now() + 1800000;
+      nextCheck = Date.now() + 300000;
       usePrefs.setState({
         account,
         checked: true,
@@ -247,6 +257,7 @@ export function refresh() {
           : {}),
       });
     } catch {
+      nextCheck = Date.now() + 15000;
       usePrefs.setState({
         checked: true,
         issue: "Account service unavailable. Reload to reconnect.",
@@ -264,7 +275,7 @@ export async function post<T = unknown>(
   if (loading) await loading;
   const res = await fetch("/api/v1/" + path, {
     method: "POST",
-    keepalive: path !== "account/delete",
+    keepalive: path !== "account/delete" && path !== "account/profile",
     signal: AbortSignal.timeout(20000),
     headers: { "Content-Type": "application/json", "X-CSRF-Token": token },
     body: JSON.stringify(data),
@@ -274,6 +285,7 @@ export async function post<T = unknown>(
     if (
       (res.status === 401 || res.status === 403) &&
       usePrefs.getState().account &&
+      !(path === "account/profile" && res.status === 401) &&
       path !== "account/password" &&
       path !== "account/delete"
     ) {

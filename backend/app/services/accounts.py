@@ -1,8 +1,9 @@
+import base64
 import hashlib
 import re
 import secrets
 import unicodedata
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from threading import BoundedSemaphore
 from typing import Annotated, Literal
 from uuid import UUID
@@ -124,6 +125,34 @@ class Profile(Input):
     display_name: Name
 
 
+class Details(Input):
+    birth_date: date | None = None
+    city: Name | None = None
+    country: Name | None = None
+    category: Literal["Cars", "Motorcycles"] | None = None
+    manufacturer: Name | None = None
+    portrait: str | None = Field(default=None, max_length=49152)
+
+    @model_validator(mode="after")
+    def validate_details(self):
+        if self.birth_date and not date(1900, 1, 1) <= self.birth_date <= datetime.now(UTC).date():
+            raise ValueError("Invalid birth date")
+        # Only fixed-size raw RGBA can cross the API. Never serve a user file.
+        if (
+            self.portrait is not None
+            and len(base64.b64decode(self.portrait, validate=True)) != 96 * 96 * 4
+        ):
+            raise ValueError("Expected 96px RGBA portrait")
+        return self
+
+
+class EditProfile(Profile):
+    details: Details | None = None
+    phone: Phone | None = None
+    email: Email | None = None
+    current: str = Field(default="", max_length=128)
+
+
 class Register(Profile, PhoneInput):
     phone: Phone
     email: Email
@@ -191,6 +220,12 @@ def cookie(req: Request, res: Response, key: str, value: str, age: int):
     )
 
 
+def guest_token(anon: str, raw: str) -> str:
+    # Bind the guest challenge to any stale cookie. A late GET must never
+    # set or clear the login cookie after a parallel tab rotates it.
+    return digest("csrf:" + anon + (":" + digest(raw) if raw else ""))
+
+
 def csrf(req: Request, db: Session):
     state = req.app.state
     raw = req.cookies.get(state.cookie, "")
@@ -203,7 +238,7 @@ def csrf(req: Request, db: Session):
         or not (
             secrets.compare_digest(digest(supplied), row.csrf_digest)
             if row
-            else bool(anon and secrets.compare_digest(supplied, digest("csrf:" + anon)) and not raw)
+            else bool(anon and secrets.compare_digest(supplied, guest_token(anon, raw)))
         )
     ):
         raise HTTPException(403, "Refresh the page and try again.")

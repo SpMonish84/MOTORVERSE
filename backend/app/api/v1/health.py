@@ -25,7 +25,7 @@ def ready(request: Request, response: Response) -> Health:
         if request.app.state.secure:
             with request.app.state.engine.connect() as conn:
                 if conn.scalars(text("SELECT version_num FROM alembic_version")).all() != [
-                    "mv0007"
+                    "mv0008"
                 ]:
                     response.status_code = 503
                     return Health(status="unavailable")

@@ -1,10 +1,25 @@
 import AxeBuilder from "@axe-core/playwright";
-import { test, expect } from "@playwright/test";
+import { test, expect, type BrowserContext } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 
 test("driver account, guest import, restore and logout isolation", async ({
   page: p,
+  browser,
+  baseURL,
 }) => {
+  async function isolate(context: BrowserContext) {
+    if (process.env.MV_ISOLATED === "1") {
+      await context.route("**/api/v1/**", async (route) => {
+        const url = new URL(route.request().url());
+        await route.fulfill({
+          response: await route.fetch({
+            url: "http://127.0.0.1:8110" + url.pathname + url.search,
+          }),
+        });
+      });
+    }
+  }
+  await isolate(p.context());
   const email = "mv-e2e-" + randomUUID() + "@example.test",
     password = "Az7!" + randomUUID().slice(0, 8);
   const shot = async (name: string) => {
@@ -77,9 +92,15 @@ test("driver account, guest import, restore and logout isolation", async ({
       ),
     ).toBeTruthy();
   }
-  await p.getByRole("navigation").getByText("builds", { exact: true }).click();
+  await expect(
+    p.getByRole("navigation").getByText("builds", { exact: true }),
+  ).toHaveCount(0);
+  await p.goto("/account/builds");
+  await expect(p).toHaveURL(/account\/garage$/);
   await button("Duplicate").click();
-  await expect(p.locator("article")).toHaveCount(2);
+  await expect(
+    p.locator("article").filter({ hasText: "Restore in Studio" }),
+  ).toHaveCount(2);
   await p.getByLabel("Build name").first().fill("Night run");
   await button("Rename").first().click();
   await expect(p.getByRole("heading", { name: "Night run" })).toBeVisible();
@@ -90,10 +111,68 @@ test("driver account, guest import, restore and logout isolation", async ({
   await button("Save build").click();
   await expect(p.getByText("Saved to your account.")).toBeVisible();
   await p.goto("/account/settings");
-  await p.getByLabel("Display name").fill("Sam");
+  await button("Edit profile").click();
+  await p.getByLabel("Full name").fill("Sam");
+  await p.getByLabel("City").fill("Bengaluru");
+  await p.getByLabel("Preferred vehicle category").selectOption("Cars");
+  const file = p.locator(".driver9 input[type=file]");
+  await file.setInputFiles({
+    name: "bad.png",
+    mimeType: "image/png",
+    buffer: Buffer.from("invalid"),
+  });
+  await expect(p.locator(".driver9 [role=alert]")).toBeVisible();
+  const png = await p.evaluate(
+    () => document.createElement("canvas").toDataURL().split(",")[1],
+  );
+  await file.setInputFiles({
+    name: "driver.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(png, "base64"),
+  });
+  await expect(button("Remove picture")).toBeVisible();
   await button("Save profile").click();
   await expect(p.getByText("Changes saved.")).toBeVisible();
+  await p.reload();
+  await expect(p.getByRole("img", { name: "Profile picture" })).toBeVisible();
+  await expect(p.getByText("Bengaluru", { exact: true })).toBeVisible();
+  await p.setViewportSize({ width: 320, height: 740 });
+  await button("Edit profile").click();
+  await button("Remove picture").click();
+  await button("Cancel").click();
+  await expect(p.getByRole("img", { name: "Profile picture" })).toBeVisible();
+  await button("Edit profile").click();
+  await button("Remove picture").click();
+  expect(
+    await p.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+  await button("Save profile").click();
+  await expect(p.getByText("Changes saved.")).toBeVisible();
+  await p.setViewportSize(desktop);
+  // A new browser context restores only durable cookies. No local/session storage.
+  const cookies = (await p.context().cookies()).filter(
+    (c) => c.expires > Date.now() / 1000,
+  );
+  expect(
+    cookies.some((c) => c.name.endsWith("mv_session") && c.httpOnly),
+  ).toBeTruthy();
+  const restored = await browser.newContext({
+    baseURL,
+    storageState: { cookies, origins: [] },
+  });
+  await isolate(restored);
+  const fresh = await restored.newPage();
+  await fresh.goto("/account/settings");
+  await expect(fresh.getByText("Bengaluru", { exact: true })).toBeVisible();
+  await expect(fresh.locator(".avatar9")).toHaveText("S");
+  await restored.close();
+  const tab = await p.context().newPage();
+  await tab.goto("/account");
+  await expect(tab.getByText(/Welcome, Sam/)).toBeVisible();
+  await expect(tab.locator(".hero9 a")).toHaveCount(0);
   await button("Log out").click();
+  await expect(tab).toHaveURL(/\/login$/);
+  await tab.close();
   await expect(p).toHaveURL(/\/login$/);
   await expect(button("Log in →")).toBeEnabled();
   await p.goto("/configurator");

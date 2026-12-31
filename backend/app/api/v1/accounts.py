@@ -6,6 +6,7 @@ from uuid import UUID
 import sqlalchemy as sa
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, Response
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models.catalog import builds as b
@@ -47,11 +48,10 @@ def bootstrap(req: Request, res: Response, db: DB):
         token = req.cookies[key]
         db.execute(s.update().where(s.c.id == user.sid).values(last_seen_at=sa.func.now()))
     else:
-        if key in req.cookies:
-            a.cookie(req, res, "", "", 0)
         token = req.cookies.get(key + "_guest") or secrets.token_urlsafe(32)
         a.cookie(req, res, "_guest", token, 3600)
-    return {"token": a.digest("csrf:" + token), "account": a.snapshot(db, user) if user else None}
+        return {"token": a.guest_token(token, req.cookies.get(key, "")), "account": None}
+    return {"token": a.digest("csrf:" + token), "account": a.snapshot(db, user)}
 
 
 @router.get("/account")
@@ -130,10 +130,48 @@ def delete_account(req: Request, res: Response, db: DB, user: User, data: a.Dele
     return {"ok": True}
 
 
+@router.get("/account/profile")
+def read_profile(db: DB, user: User):
+    row = db.execute(
+        sa.select(u.c.phone, u.c.created_at, u.c.profile).where(u.c.id == user.id)
+    ).one()
+    return {
+        "id": user.id,
+        "phone": row.phone,
+        "created_at": row.created_at,
+        "details": row.profile or {},
+    }
+
+
 @router.post("/account/profile")
-def profile(db: DB, user: User, data: a.Profile):
-    db.execute(u.update().where(u.c.id == user.id).values(display_name=data.display_name))
-    return data
+def profile(db: DB, user: User, data: a.EditProfile):
+    owner = u.c.id == user.id
+    values: dict = {"display_name": data.display_name}
+    if data.details is not None:
+        values["profile"] = data.details.model_dump(mode="json", exclude_none=True)
+    if (data.email and data.email != user.email) or (
+        data.phone and data.phone != db.scalar(sa.select(u.c.phone).where(owner))
+    ):
+        key = a.throttle(db, "password:" + str(user.id), 5)
+        a.verify(db, str(db.scalar(sa.select(u.c.password_hash).where(owner))), data.current)
+        db.execute(l.delete().where(l.c.bucket == key))
+        if data.email:
+            values["email_normalized"] = data.email
+        if data.phone:
+            values["phone"] = data.phone
+        values.update(
+            otp_digest=None, otp_sent_at=None, otp_attempts=0, reset_digest=None, reset_until=None
+        )
+        db.execute(
+            s.update()
+            .where(s.c.user_id == user.id, s.c.id != user.sid)
+            .values(revoked_at=sa.func.now())
+        )
+    try:
+        db.execute(u.update().where(owner).values(**values))
+    except IntegrityError as exc:
+        raise HTTPException(409, "Email or phone unavailable.") from exc
+    return {"ok": True}
 
 
 @router.post("/account/password")

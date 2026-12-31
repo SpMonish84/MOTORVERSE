@@ -29,7 +29,7 @@ def test_release_readiness(monkeypatch):
         revisions = connect.return_value.__enter__.return_value.scalars.return_value
         revisions.all.return_value = ["mv0006"]
         assert client.get("/api/v1/health/ready").status_code == 503
-        revisions.all.return_value = ["mv0007"]
+        revisions.all.return_value = ["mv0008"]
         assert client.get("/api/v1/health/ready").status_code == 200
 
 

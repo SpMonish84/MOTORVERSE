@@ -1,4 +1,6 @@
 "use client";
+import { AccountNav } from "./AccountNav";
+import Profile from "./Profile";
 import { BuildList } from "../configurator/Workshop";
 import { VehiclePhoto } from "../showroom/VehiclePhoto";
 import { ModelName } from "@/components/ModelName";
@@ -94,7 +96,7 @@ function Secret({
     </div>
   );
 }
-const pages = ["overview", "garage", "builds", "bookings", "settings"];
+
 export default function Account({ view }: { view: string }) {
   useLoadPrefs();
   const { account: user, checked, issue, saved, selected, update } = usePrefs();
@@ -296,46 +298,36 @@ export default function Account({ view }: { view: string }) {
     <main key={view} className="mv9 profile9">
       <Pending active={busy} label="Updating account" />
       {bar}
-      <nav aria-label="Account">
-        {pages.map((x) => (
-          <Link
-            key={x}
-            aria-current={view === x ? "page" : undefined}
-            href={x === "overview" ? "/account" : "/account/" + x}
-          >
-            {x}
-          </Link>
-        ))}
-      </nav>
+      <AccountNav view={view} />
       <div className="hero9">
         <small>Motorverse / Driver profile</small>
         <h1>
           {home
             ? "Welcome, " + user.display_name
-            : view === "builds"
-              ? "Saved builds"
-              : view === "garage"
-                ? "My garage"
-                : "Settings"}
+            : view === "garage"
+              ? "My garage"
+              : "Settings"}
           <span>.</span>
         </h1>
-        <div className="row9">
-          <Link href="/cars">Explore cars ↗</Link>
-          <Link href="/motorcycles">Motorcycles ↗</Link>
-          <Link className="startWorkshop" href="/configurator#workshop">
-            Build Custom Vehicle ↗
-          </Link>
-        </div>
+        {view === "garage" && (
+          <div className="row9">
+            <Link href="/cars">Explore cars ↗</Link>
+            <Link href="/motorcycles">Motorcycles ↗</Link>
+            <Link className="startWorkshop" href="/configurator#workshop">
+              Build Custom Vehicle ↗
+            </Link>
+          </div>
+        )}
       </div>
       {result}
-      {(view === "garage" || view === "builds") && <BuildList />}
+      {view === "garage" && <BuildList />}
       {home && (
         <>
           <div className="stats9">
             <Link href="/account/garage">
               <strong>{saved.length}</strong>Saved vehicles ↗
             </Link>
-            <Link href="/account/builds">
+            <Link href="/account/garage">
               <strong>{user.builds.length}</strong>Studio builds ↗
             </Link>
           </div>
@@ -438,7 +430,7 @@ export default function Account({ view }: { view: string }) {
             ))}
           </section>
         )}
-        {(home || view === "builds") && (
+        {(home || view === "garage") && (
           <section>
             <h2>{home ? "Recent builds" : "Studio collection"}</h2>
             {!user.builds.length && (
@@ -506,16 +498,7 @@ export default function Account({ view }: { view: string }) {
         )}
         {view === "settings" && (
           <>
-            <section>
-              <h2>Profile</h2>
-              <p>{user.email}</p>
-              <form onSubmit={submit("account/profile")}>
-                {name}
-                <button className="go9" disabled={busy}>
-                  Save profile
-                </button>
-              </form>
-            </section>
+            <Profile key={user.id} user={user} />
             <section>
               <h2>Security</h2>
               <form onSubmit={submit("account/password")}>

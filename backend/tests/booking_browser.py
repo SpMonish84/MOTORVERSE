@@ -35,7 +35,7 @@ def run():
             calendar(conn)
         db.dispose()
         env = dict(os.environ, POSTGRES_DB=name, MV_ISOLATED="1", MV_PYTHON=sys.executable)
-        tests = ["booking.spec.ts", "workshop.spec.ts"]
+        tests = ["booking.spec.ts", "workshop.spec.ts", "account.spec.ts"]
         if env.get("MOTORVERSE_YAMAHA_PILOT") == "1":
             tests = ["yamaha-pilot.spec.ts"]
         if env.get("MOTORVERSE_STUDIO_PILOTS") == "1":

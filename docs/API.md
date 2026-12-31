@@ -33,7 +33,8 @@ Use the same-origin proxy with cookies. GET /auth/csrf returns {token, account} 
 |---|---|
 |/auth/register, /auth/login|email, password and display_name for registration only. Returns id with 201 or 200|
 |/auth/logout, /auth/logout-all|Revoke current or all sessions|
-|/account/profile, /account/password|display_name or current and password|
+|/account/profile|display_name and optional details, phone, email. Changing login identifiers requires current password in current.|
+|/account/password|current and password|
 |/account/garage/{vehicle_id}, /account/garage/{vehicle_id}/remove|Save or remove bookmark|
 |/account/builds|name, slug (gt or r-sport), code (1. and eleven ordered choice digits). Repost to duplicate|
 |/account/builds/{id}/rename, /account/builds/{id}/delete|name for rename, empty for delete|
@@ -121,3 +122,7 @@ GET /api/v1/configurations/concepts/{slug} accepts r-sport or gt and returns a s
 GET /api/v1/workshop/assets lists approved model capabilities. All other workshop calls require a member session. Writes use the existing Origin and CSRF checks. GET /api/v1/workshop lists only the caller's summaries. GET /api/v1/workshop/{id} reads one owned build. POST to the collection creates an independent build, including a duplicate. POST to its ID updates the same vehicle with the current revision, returning 409 on stale edits. POST to /api/v1/workshop/{id}/delete deletes the owned row. Missing or foreign IDs return 404 for authenticated callers.
 
 Migration mv0006 adds workshop_builds with a user cascade, vehicle reference, timestamps, revision, name and JSONB config. Back up before downgrading because downgrade drops this table. Version 1 stores asset_version, component and material IDs, a photo basename, zoom, environment and ordered decals. Artwork supports 12 layers and one permission-confirmed PNG up to 1 MiB and 2048 pixels per side. The browser decodes to one 96 by 96 RGBA tile. The API accepts only its bounded base64 pixel data, never the original file. The existing 64 KiB JSON request limit remains. Up to 50 named builds per account are supported. Guest artwork is temporary until saved while signed in.
+
+## Phase 12M - Account refinement and quality audit (2026-12-31)
+
+GET /api/v1/account/profile requires an authenticated owner. It returns id, phone, created_at and details. POST /api/v1/account/profile keeps previous details when omitted. An explicit details object replaces the optional fields birth_date (YYYY-MM-DD), city, country, category (Cars or Motorcycles), manufacturer and portrait. The portrait is base64 of exactly 96 x 96 RGBA pixels. The browser verifies PNG or JPEG signatures and decoding, caps input at 2 MiB and discards file metadata. No public image URL exists. Removal, replacement and account erasure follow the user row. Contact changes recheck the password, clear recovery challenges and revoke other sessions.

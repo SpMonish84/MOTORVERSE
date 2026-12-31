@@ -73,7 +73,7 @@ class Sheet(BaseModel):
     year: int | None
     source: str
     checked: date
-    fields: dict[str, float | str]
+    fields: dict[str, int | float | str]
 
 
 def research() -> dict[str, Sheet]:

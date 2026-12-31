@@ -54,6 +54,15 @@ test("guest selection, reservation history and operator confirmation", async ({
   await p.getByText("Confirm reservation").click();
   await expect(p.getByText(/Simulated reservation/)).toBeVisible();
   await shot("confirmation");
+  const calendar = await p.getByText("Download calendar").getAttribute("href");
+  expect(
+    await p.evaluate(async (url) => (await fetch(url!)).text(), calendar),
+  ).toContain("BEGIN:VEVENT");
+  await p.evaluate(() => {
+    window.print = () => document.body.setAttribute("data-print", "ok");
+  });
+  await p.getByText("Print confirmation").click();
+  await expect(p.locator("body")).toHaveAttribute("data-print", "ok");
   await p
     .getByText(/My bookings/)
     .first()
@@ -95,6 +104,19 @@ test("guest selection, reservation history and operator confirmation", async ({
   await expect(p.locator("article")).toContainText("cancelled");
   await p.goto("/admin/activity");
   await expect(p.locator("article").first()).toContainText("confirmed");
+  for (const route of ["vehicles", "users", "slots"]) {
+    await p.goto("/admin/" + route);
+    await expect(p.locator("h1").first()).toBeVisible();
+  }
+  await p.goto("/book/ducati-panigale-v4");
+  await expect(p.getByText(/Simulated test ride/)).toBeVisible();
+  await p
+    .getByLabel("Location", { exact: true })
+    .selectOption({ label: "Delhi" });
+  await p.getByLabel("Date", { exact: true }).selectOption({ index: 1 });
+  await p.locator(".chip10").first().click();
+  await p.getByText("Confirm reservation").click();
+  await expect(p.getByText(/Simulated reservation/)).toBeVisible();
   await p.setViewportSize({ width: 375, height: 812 });
   expect(
     await p.evaluate(() => document.documentElement.scrollWidth),

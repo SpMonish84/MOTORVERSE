@@ -144,3 +144,11 @@ FastAPI OpenAPI on the audited revision exposed 59 operations across 57 paths, 3
 | POST | `/discovery/recommend` |
 | GET | `/vehicles/{slug}/similar` |
 | POST | `/discovery/selection` |
+
+## Phase 12M - Account refinement and quality audit (2026-12-31)
+
+[Route inventory](ROUTE_AUDIT.csv) records 357 guest HTTP checks against a local production frontend, including 105 detail routes, 105 booking entry points, 111 Studio routes, 12 Yamaha family routes, the protected account redirects, admin shells and a deliberate 404. A booking shell is not proof of eligibility. The owner-specific booking ID route was exercised in the disposable browser fixture. Search, engineering and the finder are embedded experiences. Guest API probes returned 401 for profile and admin overview, 404 for the local Yamaha GLB and zero public registry entries.
+
+The Chrome sweep covered all 105 detail pages split between 390 and 1440 CSS pixels plus public entry pages, image decoding, overflow, console errors, search, empty results and invalid routes. The initial 148 visits revealed cached error content on three archive routes. Reading request filters before fetching archive data corrected it. After an API-offline build, the 15 archive and motorsport pages passed at both widths. The route sweep was a smoke check, not exhaustive interaction testing. The projection tests and prior visual evidence are recorded in STUDIO_ASSETS.md.
+
+The database and API checks covered ownership, validation, concurrent slot competition, overlapping reservations, calendar export and cancelled bookings. Browser scenarios covered the car lifecycle, promotion and admin confirmation, a bike reservation, print handler invocation, settings at 320px, profile upload, removal, cancellation, refresh and logout across tabs. Local Gmail STARTTLS and three external inbox receipts were confirmed using the authorized test account and isolated records. No real dealership appointments were created.

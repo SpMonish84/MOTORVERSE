@@ -9,8 +9,9 @@ export default async function Page({
   params: Promise<{ section?: string[] }>;
 }) {
   const view = (await params).section?.join("/") ?? "overview";
+  if (view === "builds") redirect("/account/garage");
   const history = /^bookings(\/[a-f0-9-]{36})?$/.test(view);
-  if (!history && !["overview", "garage", "builds", "settings"].includes(view))
+  if (!history && !["overview", "garage", "settings"].includes(view))
     notFound();
   const jar = await cookies();
   if (!jar.has("mv_session") && !jar.has("__Host-mv_session"))

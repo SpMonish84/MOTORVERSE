@@ -174,3 +174,11 @@ Registered the Carrera 4S as a standalone local car. Chrome verified paint, rims
 ## Phase 12L - Advanced 3D Workshop (2026-12-31)
 
 Validated Carrera 4S and YZF-R1M pilots first, then the remaining four. Inspected both profiles with MOTORVERSE and 46 in Chrome on all six. Adjusted artwork around the Yamaha winglets, BMW badge and concept frame. Two focused Playwright tests passed including Garage round trips and blocked WebGL on Yamaha. Three focused backend tests passed. Checked direct placement, tab state and document width at 320, 390, 768 and 1440 CSS pixels. See STUDIO_ASSETS.md for the local capability matrix. Public asset clearance and deployment remain separate.
+
+## Phase 12M - Account refinement and quality audit (2026-12-31)
+
+Migrated local development to mv0008. Alembic check reported no drift and IDs were unchanged for vehicles, users, bookings, workshop builds and sessions. The disposable suite passed 112 tests at 93.23% coverage. A subsequent focused run passed 23 tests. Ruff, Pyright, ESLint, TypeScript and the clean production build passed. Five Playwright scenarios passed, followed by both updated account and booking scenarios including fresh-context session restoration. See FINAL_AUDIT.md and ROUTE_AUDIT.csv for the public route results.
+
+The old client forced a whole-page reload after a fixed interval. It now checks activity and revalidates with the server. Guest bootstrap binds the CSRF challenge to any stale cookie and never clears a newer authenticated cookie. The server still enforces the 30-minute idle and 12-hour absolute deadlines. These were verified failure paths in the implementation. A specific historical user logout could not be traced to one event. Production remains on hold.
+
+Both private pilot scenarios passed across all six models, including custom builds and Garage reopening. The first Carrera run exceeded a fixed delay during software rendering. The test now waits for the GLB transfer and loading UI before camera interaction.

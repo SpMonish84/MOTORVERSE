@@ -1,4 +1,5 @@
 "use client";
+import { AccountNav } from "../account/AccountNav";
 import { Pending } from "@/components/Pending";
 import { VehiclePhoto } from "../showroom/VehiclePhoto";
 import { ModelName } from "@/components/ModelName";
@@ -53,6 +54,7 @@ export const when = (time: string) => day(time) + " · " + hour(time) + " IST";
 export function useApi<T>(path: string, enabled = true) {
   return useQuery<T>({
     queryKey: [path],
+    refetchInterval: path.startsWith("availability/") ? 60000 : false,
     enabled,
     queryFn: async ({ signal }) => {
       const res = await fetch("/api/v1/" + path, {
@@ -218,7 +220,7 @@ function SelectSlot({ slug, initial, move }: Props) {
                 <option key={x}>{x}</option>
               ))}
             </select>
-            <h2>03 / Time</h2>
+            <h2>03 / Time (IST)</h2>
             <div className="row9">
               {options
                 .filter((x) => day(x.starts_at) === chosen)
@@ -315,7 +317,12 @@ function Summary() {
   );
 }
 export function HistoryPage({ id }: { id?: string }) {
-  return <Frame privatePage>{id ? <Details id={id} /> : <History />}</Frame>;
+  return (
+    <Frame privatePage>
+      <AccountNav view="bookings" />
+      {id ? <Details id={id} /> : <History />}
+    </Frame>
+  );
 }
 function History() {
   const [group, set] = useState("all"),
@@ -328,6 +335,10 @@ function History() {
       <h1>
         My bookings<span>.</span>
       </h1>
+      <p>
+        Demonstration reservations only. All times are in India Standard Time
+        (IST).
+      </p>
       <div className="row9">
         {["all", "upcoming", "completed", "cancelled", "past"].map((x) => (
           <button
@@ -351,7 +362,8 @@ function History() {
           <article className="card9" key={x.booking_id}>
             <VehiclePhoto slug={x.slug} view="garage" />
             <small>
-              {x.status} · {x.city}
+              Demo {x.kind === "car" ? "test drive" : "test ride"} / {x.status}{" "}
+              / {x.city}
             </small>
             <h2>
               <Link href={"/account/bookings/" + x.booking_id}>
