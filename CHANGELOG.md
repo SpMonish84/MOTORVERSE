@@ -136,3 +136,7 @@ Added an opt-in local R1M preview with eight editable material groups, fairing d
 ## Phase 12J — Local Studio pilots
 
 Added private Revuelto, Chiron, older-generation S1000RR and MOTORVERSE Sport Motorcycle previews, texture-preserving finish changes, side-projected livery layers and standalone Garage builds (migration mv0007).
+
+## Phase 12K — Porsche 911 Carrera 4S
+
+Added a local-only Carrera 4S with seven editable material groups, projected artwork, creator credit and CC BY-SA 4.0 attribution. Existing Garage storage and the GT3 RS catalogue entry are unchanged.

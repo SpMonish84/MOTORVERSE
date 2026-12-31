@@ -162,3 +162,7 @@ Integrated the private 14.59 MiB R1M with Studio and versioned Garage builds. Ch
 ## Phase 12J
 
 Added four opt-in local Studio models and independent Garage identities for the older BMW prototype and MOTORVERSE concept. Kept the 105 catalogue records, Yamaha pilot and production approval registry separate. See STUDIO_ASSETS.md for setup and limitations.
+
+## Phase 12K
+
+Registered the Carrera 4S as a standalone local car. Chrome verified paint, rims, calipers, glazing, projected stripe, camera, factory comparison and Garage create/reopen/edit/duplicate/delete at desktop and mobile widths. All six local pilots appeared in the registry.

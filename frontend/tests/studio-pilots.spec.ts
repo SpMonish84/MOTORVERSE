@@ -20,12 +20,17 @@ test("private pilots render, restore factory materials and round-trip Garage bui
       style: ".roomTools {visibility:hidden!important}",
     });
   };
-  for (const slug of [
+  const carrera = "porsche-911-carrera-4s";
+  const pilots = [
+    carrera,
     "bugatti-chiron",
     "lamborghini-revuelto",
     "motorverse-sport-motorcycle",
     "bmw-s1000rr-local-pilot",
-  ]) {
+  ];
+  const selected = process.env.MV_TEST_PILOT;
+  if (selected) expect(pilots).toContain(selected);
+  for (const slug of selected ? [selected] : pilots) {
     await test.step(slug, async () => {
       await p.setViewportSize({ width: 1280, height: 850 });
       const path = "/configurator/" + slug;
@@ -35,7 +40,18 @@ test("private pilots render, restore factory materials and round-trip Garage bui
       await p.goto(path);
       if (slug === "bugatti-chiron" || slug === "lamborghini-revuelto")
         await button("View local 3D pilot").click();
-      else
+      else if (slug === carrera) {
+        await expect(p.locator(".roomMain h1")).toContainText("911 Carrera 4S");
+        await expect(p.locator(".roomCredit")).toContainText(
+          "Karol Miklas / Lionsharp Studios",
+        );
+        await expect(
+          p.getByRole("link", { name: "CC BY-SA 4.0" }),
+        ).toHaveAttribute(
+          "href",
+          "https://creativecommons.org/licenses/by-sa/4.0/",
+        );
+      } else
         await expect(p.locator(".roomMain h1")).toContainText(
           /prototype|concept/,
         );
@@ -52,6 +68,19 @@ test("private pilots render, restore factory materials and round-trip Garage bui
         const frame = await shot();
         expect(frame.equals(prior), key).toBe(false);
         prior = frame;
+      }
+      if (slug === carrera) {
+        for (const [part, value] of [
+          ["Front caliper", "blue"],
+          ["Rear caliper", "scarlet"],
+          ["Windows", "clear"],
+          ["Headlight lenses", "amber"],
+        ]) {
+          await field(part).selectOption(value);
+          const frame = await shot();
+          expect(frame.equals(prior), part).toBe(false);
+          prior = frame;
+        }
       }
       await button("Add stripe").click();
       const stripe = await shot();
@@ -95,7 +124,19 @@ test("private pilots render, restore factory materials and round-trip Garage bui
           await select.selectOption({ index: 1 });
       }
       await field("Camera").selectOption("Profile");
-      await shot();
+      const profile = await shot();
+      if (slug === carrera) {
+        await canvas.hover();
+        await p.mouse.down();
+        await p.mouse.move(200, 350, { steps: 8 });
+        await p.mouse.up();
+        await p.waitForTimeout(1500);
+        const orbit = await shot();
+        expect(orbit.equals(profile)).toBe(false);
+        await canvas.hover();
+        await p.mouse.wheel(0, -300);
+        expect((await shot()).equals(orbit)).toBe(false);
+      }
       const name = p.getByLabel("Custom build name");
       await name.fill(slug);
       await button("Save custom build").click();
@@ -108,6 +149,12 @@ test("private pilots render, restore factory materials and round-trip Garage bui
         .first()
         .click();
       await expect(p).toHaveURL(new RegExp(path + "\\?build="));
+      if (slug === carrera) {
+        await expect(field("Headlight lenses")).toHaveValue("amber");
+        await expect(field("Windows")).toHaveValue("clear");
+        await expect(field("Rear caliper")).toHaveValue("scarlet");
+        await expect(field("Front caliper")).toHaveValue("blue");
+      }
       await expect(field("Front rim")).toHaveValue("gold");
       await expect(field("Rear rim")).toHaveValue("scarlet");
       await expect(

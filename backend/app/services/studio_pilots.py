@@ -8,15 +8,23 @@ from fastapi import Request
 
 from app.services import yamaha_pilot as yamaha
 
+CARRERA = "porsche-911-carrera-4s"
 BMW = "bmw-s1000rr-local-pilot"
 SPORT = "motorverse-sport-motorcycle"
 CHIRON = "bugatti-chiron"
 REVUELTO = "lamborghini-revuelto"
 STANDALONE = {
+    CARRERA: "Porsche 911 Carrera 4S",
     BMW: "BMW S1000RR older-generation prototype",
     SPORT: "MOTORVERSE Sport Motorcycle concept",
 }
 FILES = {
+    CARRERA: (
+        "97cf8ff269f93710cea8e0419add49b389ac94ecf81ebeb914c344d6d220ca03",
+        17558964,
+        "Karol Miklas / Lionsharp Studios",
+        "free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf",
+    ),
     BMW: (
         "262a5a3f0165bbdb1416ca051b6a7d7223046f89c32957661765f3b06a13f878",
         11104156,
@@ -57,6 +65,7 @@ GROUPS = {
     "Carbon trim": "CARBON",
     "Exhaust": "EXHAUST",
     "Windscreen": "WINDSCREEN",
+    "Headlight lenses": "HEADLIGHT_GLASS",
     "Windows": "WINDOW_TINT",
 }
 
@@ -88,6 +97,7 @@ def available(request: Request, slug: str) -> bool:
 def asset(slug: str) -> dict:
     digest, _, author, source = FILES[slug]
     enabled = {
+        CARRERA: {"WINDOW_TINT", "HEADLIGHT_GLASS"},
         REVUELTO: {"INTERIOR_ACCENT", "CARBON", "EXHAUST", "WINDOW_TINT", "MIRROR_PAINT"},
         CHIRON: {
             "INTERIOR_ACCENT",
@@ -109,6 +119,12 @@ def asset(slug: str) -> dict:
         choices = yamaha.PAINT
         if material.startswith(("RIM_", "CALIPER_")):
             choices = yamaha.RIMS | yamaha.PAINT
+        if material == "HEADLIGHT_GLASS":
+            choices = {
+                "clear": yamaha.finish("Clear", "#e4f0ff", 0.08, 0.09, 0.2),
+                "amber": yamaha.finish("Amber", "#ffb633", 0.12, 0.15, 0.56),
+                "smoke": yamaha.finish("Smoke", "#293040", 0.14, 0.18, 0.7),
+            }
         if material in ("WINDOW_TINT", "WINDSCREEN"):
             choices = yamaha.ASSET["materials"]["Windscreen"]["choices"]
         materials[label] = {"material": "MV_" + material, "choices": choices}
@@ -120,12 +136,13 @@ def asset(slug: str) -> dict:
         "source": "https://sketchfab.com/3d-models/" + source
         if source
         else "https://tevy.dev/models/sport-motorcycle",
-        "licence": "CC0 1.0" if slug == SPORT else "CC BY 4.0",
+        "licence": {SPORT: "CC0 1.0", CARRERA: "CC BY-SA 4.0"}.get(slug, "CC BY 4.0"),
         "components": {},
         "materials": materials,
         "artwork": {"mesh": "MV_PAINT_BODY", "uv": 0, "project": True},
         "forwardX": slug == CHIRON,
         "note": {
+            CARRERA: "Local Carrera 4S pilot. Exact model year unverified.",
             BMW: "Older-generation prototype. Exact year unverified. Illustrative materials.",
             SPORT: "MOTORVERSE concept. Original unbranded sport motorcycle.",
         }.get(slug, "Local pilot. Exact trim and factory colours unverified."),

@@ -35,7 +35,11 @@ def test_yamaha_is_local_only(monkeypatch, tmp_path):
     assert not workshop.visible_assets(request)
     monkeypatch.setenv("MOTORVERSE_STUDIO_PILOTS", "1")
     local = workshop.visible_assets(request)
-    assert set(local) == {pilots.BMW, pilots.SPORT, pilots.CHIRON, pilots.REVUELTO}
+    assert set(local) == {pilots.BMW, pilots.SPORT, pilots.CHIRON, pilots.REVUELTO, pilots.CARRERA}
+    carrera = local[pilots.CARRERA]
+    assert carrera["licence"] == "CC BY-SA 4.0"
+    assert "Headlight lenses" in carrera["materials"]
+    assert not carrera["components"]
     assert not pilots.available(request, "porsche-911-gt3-rs")
     assert "Spoiler" in local[pilots.CHIRON]["materials"]
     assert "Front caliper" not in local[pilots.SPORT]["materials"]

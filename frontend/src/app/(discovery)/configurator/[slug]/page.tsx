@@ -15,6 +15,7 @@ export default async function Page({
   }
   if (!/^[a-z0-9-]{1,100}$/.test(slug)) notFound();
   if (
+    slug === "porsche-911-carrera-4s" ||
     slug === "bmw-s1000rr-local-pilot" ||
     slug === "motorverse-sport-motorcycle"
   )

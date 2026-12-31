@@ -48,20 +48,29 @@ export default function Showroom() {
       </section>
     );
   const list = [...data.items];
-  for (const [slug, make, name, category] of [
+  for (const [slug, make, name, category, kind] of [
+    [
+      "porsche-911-carrera-4s",
+      "porsche",
+      "911 Carrera 4S",
+      "sports car",
+      "car",
+    ],
     [
       "bmw-s1000rr-local-pilot",
       "bmw",
       "S1000RR older-generation prototype",
       "prototype",
+      "bike",
     ],
     [
       "motorverse-sport-motorcycle",
       "motorverse",
       "Sport Motorcycle concept",
       "concept",
+      "bike",
     ],
-  ]) {
+  ] as const) {
     if (assets.data?.[slug]?.localPilot)
       list.push({
         id: slug,
@@ -69,7 +78,7 @@ export default function Showroom() {
         brand: make,
         name,
         category,
-        kind: "bike",
+        kind,
         model_year: null,
         road_legal: null,
         variant: null,
@@ -307,17 +316,21 @@ function Room({
                   </a>{" "}
                   <a
                     href={
-                      asset.licence === "CC0 1.0"
-                        ? "https://creativecommons.org/publicdomain/zero/1.0/"
-                        : "https://creativecommons.org/licenses/by/4.0/"
+                      asset.licence === "CC BY-SA 4.0"
+                        ? "https://creativecommons.org/licenses/by-sa/4.0/"
+                        : asset.licence === "CC0 1.0"
+                          ? "https://creativecommons.org/publicdomain/zero/1.0/"
+                          : "https://creativecommons.org/licenses/by/4.0/"
                     }
                   >
                     {asset.licence}
                   </a>{" "}
                   /{" "}
-                  {asset.note
-                    ? "Adapted geometry and material groups."
-                    : "Adapted static pose, geometry, finishes and UVs."}
+                  {asset.licence === "CC BY-SA 4.0"
+                    ? "Adapted under the same licence. Decoded Draco, converted textures to PNG, separated materials and omitted the shadow card."
+                    : asset.note
+                      ? "Adapted geometry and material groups."
+                      : "Adapted static pose, geometry, finishes and UVs."}
                 </>
               ) : (
                 asset.credit + " / " + asset.licence

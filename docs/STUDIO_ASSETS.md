@@ -85,3 +85,11 @@ Each path below is relative to `.cache/studio-assets/`. Open `/configurator/<fol
 The viewer uses the named material groups across all matching meshes. Overrides remove the cloned base colour map only. Factory view uses the unchanged original. Side projection uses the primary paint shell's bounds and a separate overlay with generated texture coordinates. Artwork can mirror on the opposite side, stretch on curves or break at panel gaps. No physical wrap or fitment accuracy is implied.
 
 With outbound mail disabled and TEST_URL set to the local frontend, run `python tests/booking_browser.py` with the new flag to exercise all four models against disposable PostgreSQL. Unset the new flag for the existing Yamaha scenario.
+
+## Phase 12K — Porsche 911 Carrera 4S
+
+Use the Phase 12J local flag and migration above. Keep `.cache/studio-assets/porsche-911-carrera-4s/porsche-911-carrera-4s.glb`, mapping, credits and previews private. Open `/configurator/porsche-911-carrera-4s` or choose Cars / Porsche / 911 Carrera 4S. This standalone Studio build has no catalogue ID. The GT3 RS remains photography-only. Set `MV_TEST_PILOT=porsche-911-carrera-4s` to run just this vehicle in the isolated Studio browser suite.
+
+[Original Carrera 4S](https://sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf) by [Karol Miklas / Lionsharp Studios](https://sketchfab.com/karolmiklas), supplied via [PlayCanvas](https://github.com/playcanvas/web-components/tree/main/examples/assets/models). The original and prepared model carry [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Preparation decoded Draco, converted WebP to PNG, split material groups and detached the shadow/credit card. Studio displays the attribution and licence. No endorsement is implied.
+
+The 17,558,964-byte GLB uses 12 mapped meshes for body paint, independent front/rear rims and calipers, window tint and headlight lens tint. Livery uses the shared side projection. Original clearcoat retained. Exact year unknown. No beam simulation or component swaps.

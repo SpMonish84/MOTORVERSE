@@ -90,3 +90,7 @@ The main fairing UV islands can fragment decals. No replacement parts or verifie
 ## Phase 12J
 
 Private pilots require local files and matching versions to reopen. BMW generation and material assignments are illustrative. Neither standalone motorcycle has a catalogue photograph. Side-projected graphics can mirror or stretch over curved panels. Porsche authorization remains outstanding.
+
+## Phase 12K
+
+The standalone Carrera 4S has no verified year or dedicated fallback photograph. Headlight changes affect only the lens tint. The GT3 RS remains subject to its separate authorization blocker.
