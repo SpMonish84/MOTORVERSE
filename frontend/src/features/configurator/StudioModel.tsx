@@ -468,6 +468,12 @@ function Vehicle(props: Props) {
     gl.domElement.addEventListener("webglcontextlost", fail);
     return () => gl.domElement.removeEventListener("webglcontextlost", fail);
   }, [gl, fail]);
+  // Windscreen views look down the length of the model. Leave extra room
+  // for the front tyre on pilots with a motorcycle tank.
+  let margin = props.asset.localPilot ? 0.7 : 1.2;
+  if (props.asset.localPilot && props.camera === "Windscreen")
+    margin = props.asset.surfaces?.includes("Tank") ? 1.16 : 0.94;
+
   return (
     <>
       <color
@@ -481,7 +487,7 @@ function Vehicle(props: Props) {
         fit
         clip
         observe
-        margin={props.asset.localPilot ? 0.7 : 1.2}
+        margin={margin}
         maxDuration={0}
       >
         <Center top>

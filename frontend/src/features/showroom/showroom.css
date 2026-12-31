@@ -151,6 +151,8 @@
   animation-delay: 0.16s;
 }
 .vehicle .actions {
+  flex-wrap: wrap;
+  overflow-wrap: normal;
   position: sticky;
   top: var(--bar);
   background: #131417;
@@ -399,16 +401,20 @@
     height: clamp(280px, 85vw, 520px);
   }
   .vehicle .actions {
-    gap: 12px;
-    justify-content: space-between;
+    gap: 0 14px;
+    justify-content: space-evenly;
     font-size: 14px;
     padding: 5px 12px;
   }
   .vehicle .actions .cardActions {
     gap: 6px;
   }
-  .vehicle .actions a:last-of-type {
-    display: none;
+  .vehicle .actions :is(a, button) {
+    white-space: nowrap;
+    gap: 5px;
+  }
+  .vehicle section[id] {
+    scroll-margin-top: 108px;
   }
   .overview dl {
     display: grid;
@@ -420,11 +426,9 @@
   }
 }
 @media (max-width: 430px) {
-  .vehicle .actions a[href="#ownership"] {
-    display: none;
-  }
   .vehicle .actions {
-    gap: 5px;
+    column-gap: 10px;
+    font-size: 13px;
   }
   .vehicle .actions .save {
     width: 44px;

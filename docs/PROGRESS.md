@@ -188,3 +188,7 @@ Both private pilot scenarios passed across all six models, including custom buil
 Restarted both local loopback APIs. Confirmed guest profile HTTP 401 on 8000, 8001 and through 3105, the six local pilots on 8001 and 3105, 105 unique slugs and Alembic mv0008 with no drift. Nine focused health, session, transport and Studio tests passed with one existing deprecation warning. No live email sent. The clean production Chrome sample confirmed partial evidence on two vehicles and a simulated test ride. See the [runbook](../infrastructure/production/README.md).
 
 All 296 manifest hashes matched. A clean public tree passed. Unlisted and altered files failed. Offline API validation accepted synthetic settings and rejected seven unsafe variants. Nginx 1.30.9 passed nginx -t offline with a disposable certificate. No systemd start, provider provisioning, production TLS/database, new restore drill or deployment was attempted.
+
+## Phase 13A.1 - Visual and functional audit (2027-01-01)
+
+Passed 23 focused backend tests, Ruff, Pyright, ESLint and TypeScript. Playwright runs passed for 15 discovery, home and navigation scenarios, five isolated account, booking, recovery and Garage scenarios, five public build checks including all 105 Studio selections, and two private pilot scenarios covering six models. These groups overlap. Updated account and booking screenshot assertions passed on subsequent isolated runs. The local clean build used public media fallbacks. See FINAL_AUDIT.md for route coverage, visual findings and limitations.

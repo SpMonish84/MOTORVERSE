@@ -136,9 +136,11 @@ test("driver account, guest import, restore and logout isolation", async ({
   await p.reload();
   await expect(p.getByRole("img", { name: "Profile picture" })).toBeVisible();
   await expect(p.getByText("Bengaluru", { exact: true })).toBeVisible();
+  await shot("profile");
   await p.setViewportSize({ width: 320, height: 740 });
   await button("Edit profile").click();
   await button("Remove picture").click();
+  await shot("profile-mobile");
   await button("Cancel").click();
   await expect(p.getByRole("img", { name: "Profile picture" })).toBeVisible();
   await button("Edit profile").click();

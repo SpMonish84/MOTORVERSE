@@ -14,7 +14,11 @@ def test_capacity_and_eligibility(database: sa.Engine):
     hour = timedelta(hours=1)
     start = datetime.now(UTC).replace(minute=0, second=0, microsecond=0) + 24 * hour
     with database.begin() as db:
-        dealer = db.execute(sa.select(m.dealers.c.id)).scalar_one()
+        dealer = db.execute(
+            sa.select(m.dealers.c.id).where(
+                m.dealers.c.name == "Demo Studio", m.dealers.c.city == "Pune"
+            )
+        ).scalar_one()
         users = [
             db.execute(
                 m.users.insert()

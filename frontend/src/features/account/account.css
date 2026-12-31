@@ -66,6 +66,7 @@
   min-height: 84px;
 }
 .bar9 a:first-child {
+  gap: 0;
   font: italic 900 1.28rem var(--font-display);
   letter-spacing: -0.075em;
   margin-right: auto;

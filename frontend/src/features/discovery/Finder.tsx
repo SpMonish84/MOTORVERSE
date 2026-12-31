@@ -108,7 +108,7 @@ export default function Finder() {
       >
         <h1>
           {questions[step]}
-          <em>.</em>
+          {!questions[step].endsWith("?") && <em>.</em>}
         </h1>
         {step === 0 && (
           <>

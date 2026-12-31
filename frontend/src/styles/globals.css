@@ -928,9 +928,9 @@ dialog dl {
     --space: 58px;
   }
   .hero {
-    height: max(640px, 100svh);
+    height: clamp(610px, 100svh, 395px + 73vw);
     display: block;
-    padding-top: max(108px, 14svh);
+    padding-top: clamp(108px, 14svh, 128px);
   }
   .heroCopy {
     margin: 0;
@@ -1232,4 +1232,23 @@ span.vehiclePhoto-thumb {
   .mvPending {
     transition: none;
   }
+}
+
+.missingPage {
+  min-height: 100svh;
+  padding: 60px var(--edge);
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 22px;
+  background: radial-gradient(ellipse at top right, #23262d, transparent 65%);
+}
+.missingPage nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+.missingPage .cta {
+  margin: 0;
 }

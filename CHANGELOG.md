@@ -156,3 +156,7 @@ Consolidated builds in Garage and added a private editable profile. Fixed sessio
 ## Phase 13A - Production preparation (2026-12-31)
 
 Added public-build CI checks, an expanded hash and rights inventory, environment templates, offline validation, a loopback systemd and Nginx deployment plan, resource estimates and migration, backup and rollback instructions. No public deployment or credential changes.
+
+## Phase 13A.1 - Visual and functional audit (2027-01-01)
+
+Corrected mobile catalogue and vehicle controls, homepage spacing, finder punctuation, account branding and Studio loading and windscreen framing. Added branded 404 recovery links and targeted layout, keyboard, account and admin regression checks.

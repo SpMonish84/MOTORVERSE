@@ -1,4 +1,5 @@
 .mvRoom {
+  min-height: calc(100svh - var(--bar));
   --lineG: 1px solid #ffffff21;
   background:
     radial-gradient(ellipse at 27% 28%, #21262d, transparent 55%), #090a0d;

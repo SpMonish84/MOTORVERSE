@@ -110,3 +110,7 @@ Release remains on hold. See DEPLOYMENT_READINESS.md for the hosted checks, PROD
 ## Phase 13A - Production preparation (2026-12-31)
 
 Hold public traffic pending provider, DNS, certificate, secret and media approval, an authorized catalogue dataset, least-privilege database grants and a production restore drill. Validate staging hardware, outbound SMTP 587, actual systemd and reverse proxy operation, cookie restoration and provider quotas. All six private GLBs, both videos and supplied references remain excluded. Specification gaps are unchanged.
+
+## Phase 13A.1 - Visual and functional audit (2027-01-01)
+
+Chrome software WebGL still emits a THREE.Clock deprecation warning. No dependency change was made. Keyboard, responsive and automated accessibility checks are not full assistive-technology certification. Media holds, incomplete specifications and hosted staging requirements remain unchanged.

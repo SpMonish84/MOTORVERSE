@@ -147,3 +147,68 @@ test("model words remain intact at four viewport sizes", async ({
     }
   }
 });
+
+test("vehicle actions keep labels intact and section anchors clear", async ({
+  page,
+}) => {
+  for (const path of [
+    "/cars/porsche-911-gt3-rs",
+    "/motorcycles/ducati-panigale-v4",
+  ]) {
+    await page.goto(path);
+    const actions = page.locator(".vehicle .actions");
+    await expect(actions).toBeVisible();
+    for (const width of [320, 390, 768, 1024, 1366, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 844 });
+      expect(
+        await actions.evaluate((el) => {
+          const controls = Array.from(el.querySelectorAll("a,button"));
+          return controls
+            .filter((c) => {
+              const box = c.getBoundingClientRect();
+              return (
+                box.left < 0 ||
+                box.right > innerWidth ||
+                box.height < 44 ||
+                c.scrollWidth > c.clientWidth + 1 ||
+                box.height > 50
+              );
+            })
+            .map((c) => c.textContent);
+        }),
+      ).toEqual([]);
+    }
+    await page.setViewportSize({ width: 320, height: 844 });
+    await actions.getByText("Specs", { exact: true }).click();
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            document
+              .querySelector("#specifications h2")!
+              .getBoundingClientRect().top -
+            document.querySelector(".vehicle .actions")!.getBoundingClientRect()
+              .bottom,
+        ),
+      )
+      .toBeGreaterThanOrEqual(0);
+  }
+});
+
+test("finder punctuation and keyboard recovery from missing routes", async ({
+  page,
+}) => {
+  await page.goto("/discover");
+  await expect(page.locator("main h1")).toHaveText("Which machines?");
+  const res = await page.goto("/missing-motorverse");
+  expect(res?.status()).toBe(404);
+  await expect(
+    page.getByRole("heading", { name: "Page not found." }),
+  ).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("link", { name: "Home", exact: true }),
+  ).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/$/);
+});

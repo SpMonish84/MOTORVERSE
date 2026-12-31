@@ -107,6 +107,12 @@ test("guest selection, reservation history and operator confirmation", async ({
   for (const route of ["vehicles", "users", "slots"]) {
     await p.goto("/admin/" + route);
     await expect(p.locator("h1").first()).toBeVisible();
+    // The only registered user may already have been promoted to admin.
+    const first = p.locator("article").first();
+    await expect(
+      route === "users" ? first.or(p.getByText("No matching records.")) : first,
+    ).toBeVisible();
+    await shot("admin-" + route);
   }
   await p.goto("/book/ducati-panigale-v4");
   await expect(p.getByText(/Simulated test ride/)).toBeVisible();
